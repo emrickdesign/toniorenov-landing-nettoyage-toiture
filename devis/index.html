@@ -1752,6 +1752,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       var dispo = hi.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       if (bureau) dispo = Math.min(520, parseFloat(cs.gridTemplateColumns) || dispo);
       h.style.fontSize = '100px';
+      // 29/11/2026 (Emrick) : h1-egal = la ligne 1 finit à la même largeur que la ligne 2.
+      var l1 = h.querySelector('.h1-l'), l2 = h.querySelector('.h1-sub');
+      if (h.classList.contains('h1-egal') && l1 && l2) {
+        l1.style.fontSize = '';
+        var w1 = l1.getBoundingClientRect().width, w2 = l2.getBoundingClientRect().width;
+        if (w1 && w2) {
+          var k = w2 / w1;
+          l1.style.fontSize = k.toFixed(4) + 'em';
+          var w1b = l1.getBoundingClientRect().width;
+          if (w1b) l1.style.fontSize = (k * w2 / w1b).toFixed(4) + 'em';
+        }
+      }
       var large = 0;
       h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) { large = Math.max(large, l.getBoundingClientRect().width); });
       if (!large) { h.style.fontSize = ''; return; }

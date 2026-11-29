@@ -584,7 +584,7 @@ PAGES = [
   desc="Couvreur à Boucau pour Bayonne, Anglet et Biarritz : fuite, tuile cassée, gouttière. Si la fuite revient sous 2 ans, Tonio revient gratuitement. Photos avant/après, prix du devis tenu.",
   img='/roof.jpg', pos='60% 40%', crop='40% 70%', alt="Couvreur sur toiture en tuiles canal, intervention Tonio Rénov' sur la Côte Basque",
   h1="<span class='h1-l'>Artisan couvreur Côte Basque</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Reprise gratuite 2&nbsp;ans</mark></span>",
-  h1_label="Artisan couvreur sur la Côte Basque, fuite et réparation de toiture : si la fuite revient sous 2 ans, Tonio revient gratuitement", ring_hero=True, form_titre_carte=True,
+  h1_label="Artisan couvreur sur la Côte Basque, fuite et réparation de toiture : si la fuite revient sous 2 ans, Tonio revient gratuitement", ring_hero=True, form_titre_carte=True, h1_egal=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
@@ -1112,7 +1112,7 @@ def render(p):
     offre = re.findall(r"<span class='h1-offre'>(.*?)</span>", p['h1'])
     n = max([len(x) for x in lignes] + [len(html.unescape(plain(re.sub(r'<s .*?</s>', '', o)))) * 1.4 for o in offre]) if lignes else 0
     h1_style = f' style="--n:{n:.0f}"' if n else ''
-    h1_cls = ' class="h1-b"' if lignes else ''
+    h1_cls = (' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
     h1 = f'<h1{h1_cls}{h1_style} aria-label="{p.get("h1_label") or plain(p["h1"])}">{h1_inner}</h1>'
     trust = [("award", "Plus de 500 chantiers", "sur la Côte Basque"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),
              ("shield", "Assurance RC Pro", "artisan assuré"), ("award", "Certifié RGE", "qualification reconnue"), p.get('last_trust')]
