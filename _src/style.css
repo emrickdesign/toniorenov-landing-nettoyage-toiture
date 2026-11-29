@@ -956,3 +956,10 @@ html.lb-ouvert,html.lb-ouvert body{overflow:hidden}
    Pas sur les cartes qui défilent ni sur la carte des villes : leur JS mesure leur largeur au chargement.
    Toutes les ancres des liens annexes (#devis, #avis, #zone, #devis-bas) sont au-dessus. */
 .faq-sec,.kw:not(.kw-cartes):not(.kw-carte){content-visibility:auto;contain-intrinsic-size:auto 800px}
+
+/* ===== 29/11/2026 (Emrick) : bouton d'appel en un seul mot (« Appeler ») = le mot en plus gros, le numéro dessous. ===== */
+.btn-stack.btn-court{--h:74px}
+.btn-stack.btn-court .btn-txt b{font-size:1.625rem;font-weight:800;letter-spacing:-.015em;line-height:1}
+.btn-stack.btn-court .btn-txt small{font-size:.9375rem;margin-top:4px}
+@media(max-width:560px){.btn-stack.btn-court{--h:70px}.btn-stack.btn-court .btn-txt b{font-size:1.5rem}.btn-stack.btn-court .btn-txt small{font-size:.875rem}}
+@media(max-width:360px){.btn-stack.btn-court .btn-txt b{font-size:1.375rem}}

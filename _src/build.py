@@ -583,10 +583,10 @@ PAGES = [
   title="Couvreur Bayonne, Anglet, Biarritz, Boucau : fuite et réparation de toiture · Tonio Rénov'",
   desc="Couvreur à Boucau pour Bayonne, Anglet et Biarritz : fuite, tuile cassée, gouttière. Si la fuite revient sous 2 ans, Tonio revient gratuitement. Photos avant/après, prix du devis tenu.",
   img='/roof.jpg', pos='60% 40%', crop='40% 70%', alt="Couvreur sur toiture en tuiles canal, intervention Tonio Rénov' sur la Côte Basque",
-  h1="<span class='h1-l'>Artisan couvreur Bayonne</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Reprise gratuite 2&nbsp;ans</mark></span>",
-  h1_label="Artisan couvreur à Bayonne, fuite et réparation de toiture : si la fuite revient sous 2 ans, Tonio revient gratuitement", ring_hero=True, form_titre_carte=True,
+  h1="<span class='h1-l'>Artisan couvreur Côte Basque</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Reprise gratuite 2&nbsp;ans</mark></span>",
+  h1_label="Artisan couvreur sur la Côte Basque, fuite et réparation de toiture : si la fuite revient sous 2 ans, Tonio revient gratuitement", ring_hero=True, form_titre_carte=True,
   sub="",
-  ghost="Appeler Tonio",
+  ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
   proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("check", "Prix du devis tenu")],
   offre_note="Pendant 2&nbsp;ans après l’intervention de Tonio",
@@ -1300,7 +1300,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="hero-copy">
       {h1}
       <div class="hero-cta fade" style="--d:2">
-        <a class="btn btn-primary btn-stack" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone","btn-ph")}<span class="btn-txt"><b>{p['ghost']}</b><small>{s['phone']}</small></span></a>
+        <a class="btn btn-primary btn-stack{' btn-court' if ' ' not in p['ghost'] else ''}" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone","btn-ph")}<span class="btn-txt"><b>{p['ghost']}</b><small>{s['phone']}</small></span></a>
       </div>
       <p class="hero-proof fade" style="--d:3">{proof}</p>
     </div>
