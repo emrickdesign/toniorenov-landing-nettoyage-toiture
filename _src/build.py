@@ -669,13 +669,15 @@ PAGES = [
   title="Réfection de toiture à Bayonne, Anglet, Biarritz : devis · Tonio Rénov'",
   desc="Réfection complète de toiture et toiture neuve à Bayonne, Anglet, Biarritz et Boucau : −30 % sur le devis ce mois-ci. Le prix du devis est le prix payé, photos du chantier, reprise gratuite si défaut.",
   img='/roof.jpg', pos='58% 40%', crop='50% 60%', alt="Toiture en tuiles canal à refaire, chantier de réfection par Tonio Rénov' sur la Côte Basque",
-  h1="<span class='h1-l'>Artisan couvreur</span><span class='h1-sub'>De la charpente à la couverture</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
+  h1="<span class='h1-l'>Artisan charpentier couvreur</span><span class='h1-sub'>Réparation, construction ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
+  # 30/11 (Emrick) : « Artisan charpentier couvreur / Réparation, construction ou rénovation », bouton « Appeler »,
+  # petites lignes centrées sous le bouton (proof_centre) + « Intervention dans toute la Côte Basque ».
   # 23/11 (Emrick) : « Artisan couvreur » en 1re ligne, pour les gens venus de « couvreur… » ou « toiture neuve ».
-  h1_label="Artisan couvreur, réfection de toiture ou toiture neuve, de la charpente à la couverture : −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True,
+  h1_label="Artisan charpentier couvreur : réparation, construction ou rénovation de toiture, −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True, proof_centre=True,
   sub="",
-  ghost="Appeler Tonio",
+  ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("tools", "Charpente et couverture"), ("check", "Prix du devis tenu"), ("image", "Photos du chantier"), ("search", "Réparer si ça suffit")],
+  proof=[("tools", "Charpente et couverture"), ("check", "Prix du devis tenu"), ("image", "Photos du chantier"), ("search", "Réparer si ça suffit"), ("pin", "Intervention dans toute la Côte Basque")],
   offre_mois=True,
   # 23/11 : mêmes photos que la galerie du bas, charpente comprise.
   ring=[("img/ring/charpente-interieure.jpg", "Charpente bois neuve, vue de l'intérieur"), ("img/ring/toiture-couverture-neuve.jpg", "Couverture neuve en tuiles et faîtage"),
@@ -1302,7 +1304,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="hero-cta fade" style="--d:2">
         <a class="btn btn-primary btn-stack{' btn-court' if ' ' not in p['ghost'] else ''}" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone","btn-ph")}<span class="btn-txt"><b>{p['ghost']}</b><small>{s['phone']}</small></span></a>
       </div>
-      <p class="hero-proof fade" style="--d:3">{proof}</p>
+      <p class="hero-proof fade{" proof-centre" if p.get("proof_centre") else ""}" style="--d:3">{proof}</p>
     </div>
     {ring_hero}
     {devis_haut}

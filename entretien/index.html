@@ -1000,6 +1000,11 @@ html.lb-ouvert,html.lb-ouvert body{overflow:hidden}
 @media(max-width:560px){.btn-stack.btn-court{--h:70px}.btn-stack.btn-court .btn-txt b{font-size:1.5rem}.btn-stack.btn-court .btn-txt small{font-size:.875rem}}
 @media(max-width:360px){.btn-stack.btn-court .btn-txt b{font-size:1.375rem}}
 
+/* 30/11/2026 (Emrick) : option proof_centre = petites lignes centrées sous le bouton d'appel,
+   y compris sur ordinateur (où le hero est aligné à gauche) ; en lignes souples, jamais en grille 2 colonnes. */
+.hero-proof.proof-centre{display:flex;flex-wrap:wrap;justify-content:center;text-align:center}
+@media(min-width:1060px){.hero-proof.proof-centre,.hero-proof.proof-centre:has(span:nth-child(4)){display:flex;justify-content:center;gap:10px 22px}}
+
 </style>
 </head>
 <body class="angles-droits"><!-- 25/11/2026 (Emrick) : modèle « ravalement » validé, angles droits + photos plus grandes sur toutes les pages -->
