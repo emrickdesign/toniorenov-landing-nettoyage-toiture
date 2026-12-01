@@ -12,7 +12,7 @@ SITE = dict(
     # Numéro de suivi Zadarma (pas le 06 direct) : les appels sont transférés à Tonio
     # et tracés dans l'espace client Potentieel. Changer ici = changer les 4 pages.
     name="Tonio Rénov'", phone="05 25 68 01 58", tel="+33525680158",
-    email="contact@toniorenov.fr", gtm="GTM-5VBQJ4RZ",
+    email="contact@toniorenov.fr", gtm="GTM-5VBQJ4RZ", prenom_rappel="Tonio",
     # Canonical : depuis le 27/11/2026 les annonces pointent sur potentieel.fr/tonio-renov/…
     # (avant : toniorenov.fr + chemin, qui renvoyait la page d'accueil du site de Tonio).
     # L'ancien sous-domaine nettoyage-toiture.toniorenov.fr reste en ligne et pointe ici via canonical.
@@ -102,10 +102,11 @@ def gallery_photos(path):
               (R + 'facade-apres.jpg', 'La même façade après Tonio'), (G + 'nettoyage-facade.jpg', 'Nettoyage de façade à Bayonne'),
               (R + 'facade-nettoyage.jpg', 'Nettoyage de façade en cours')]
     # 23/11 : les mêmes photos que l'anneau du haut (3 gardées + 7 nouveaux chantiers).
-    peinture = [(G + 'peinture-cheminee.jpg', 'Mur de cheminée peint en anthracite'), (G + 'peinture-sejour.jpg', 'Peinture & moulures à Anglet'),
-                (G + 'peinture-soubassement-vert.jpg', 'Soubassement, porte et escalier peints en vert'), (G + 'peinture-bleu.jpg', 'Peinture intérieure à Bayonne'),
+    # 01/12 (audit C2) : 4e élément = alt qui décrit le chantier et la commune (la légende visible ne change pas).
+    peinture = [(G + 'peinture-cheminee.jpg', 'Mur de cheminée peint en anthracite'), (G + 'peinture-sejour.jpg', 'Peinture & moulures à Anglet', '', 'Séjour à moulures repeint par Tonio à Anglet'),
+                (G + 'peinture-soubassement-vert.jpg', 'Soubassement, porte et escalier peints en vert'), (G + 'peinture-bleu.jpg', 'Peinture intérieure à Bayonne', '', 'Chambre repeinte en bleu clair à Bayonne'),
                 (G + 'peinture-appartement-blanc.jpg', 'Appartement entièrement repeint en blanc'), (G + 'peinture-mur-vert.jpg', 'Mur de salon repeint en vert sauge'),
-                (G + 'peinture-dressing.jpg', 'Peinture sur-mesure Côte Basque'), (G + 'peinture-couloir-bleu.jpg', 'Couloir avec un mur bleu canard'),
+                (G + 'peinture-dressing.jpg', 'Peinture sur-mesure Côte Basque', '', 'Dressing et murs repeints par Tonio'), (G + 'peinture-couloir-bleu.jpg', 'Couloir avec un mur bleu canard'),
                 (G + 'peinture-salle-de-bain.jpg', 'Salle de bain, mur repeint en terracotta'), (G + 'peinture-salon-creme.jpg', 'Salon repeint en crème')]
     if '/peinture' in path: return peinture
     # Ravalement (23/11, Emrick) : la paire avant / après côte à côte, étiquetée, puis les chantiers de ravalement.
@@ -132,12 +133,14 @@ def gallery_photos(path):
     if '/entretien' in path: return entretien
     # Fuite / réparation (23/11, Emrick) : galerie = photos de l'anneau, réparations seulement (jamais de démoussage).
     # Versions img/ring/ pour faîtage et réfection : celles de la galerie gardaient le badge « Travaux réalisés par ».
-    couvreur = [(G + 'toiture-noue-zinc.jpg', 'Noue en zinc et tuiles reprises par Tonio'),
-                (G + 'toiture-reparation-ecran.jpg', 'Réparation en cours : écran sous-toiture et liteaux neufs'),
-                (R + 'toiture-faitage.jpg', 'Faîtage et tuiles repris par Tonio'),
-                (G + 'toiture-reparation-egout.jpg', "Tuiles déposées pour reprendre l'écran sous-toiture"),
-                (R + 'toiture-refection.jpg', 'Tuiles reposées sur écran sous-toiture'),
-                (G + 'toiture-chantier.jpg', 'Tonio sur une toiture de la Côte Basque')]
+    # 01/12 (audit C2) : 4e élément = alt qui décrit la photo, différent de la légende. Commune de chaque chantier
+    # à demander à Tonio avant de l'écrire dans l'alt (aucune commune inventée).
+    couvreur = [(G + 'toiture-noue-zinc.jpg', 'Noue en zinc et tuiles reprises par Tonio', '', "Noue en zinc refaite entre deux pans de tuiles, chantier Tonio Rénov'"),
+                (G + 'toiture-reparation-ecran.jpg', 'Réparation en cours : écran sous-toiture et liteaux neufs', '', "Écran sous-toiture et liteaux neufs posés avant de reposer les tuiles, le long d'une noue en zinc"),
+                (R + 'toiture-faitage.jpg', 'Faîtage et tuiles repris par Tonio', '', "Faîtage en cours de reprise : tuiles faîtières posées une à une sur une toiture en tuiles"),
+                (G + 'toiture-reparation-egout.jpg', "Tuiles déposées pour reprendre l'écran sous-toiture", '', "Bas de toiture découvert le long de la gouttière, tuiles empilées sur l'échafaudage"),
+                (R + 'toiture-refection.jpg', 'Tuiles reposées sur écran sous-toiture', '', "Tuiles neuves posées rang par rang sur liteaux et écran sous-toiture"),
+                (G + 'toiture-chantier.jpg', 'Tonio sur une toiture de la Côte Basque', '', "Tonio debout sur la toiture d'une maison blanche, à côté de la cheminée")]
     if '/couvreur' in path: return couvreur
     # Réfection : même règle, les photos de l'anneau (aucune photo de démoussage).
     if '/refection-toiture' in path:
@@ -223,7 +226,7 @@ def tous_avis(*prio):
 OPT_TOIT = [("Tuiles", "Tuiles", "layers"), ("Ardoise", "Ardoise", "layers"), ("Zinc / bac acier", "Zinc / bac acier", "layers"), ("Je ne sais pas", "Je ne sais pas", "help")]
 OPT_SURF = [("Moins de 80 m²", "Moins de 80 m²", "home"), ("80 à 150 m²", "80 à 150 m²", "home"), ("Plus de 150 m²", "Plus de 150 m²", "home"), ("Je ne sais pas", "Je ne sais pas", "help")]
 FAQ_ZONE = ("Quelles villes couvrez-vous ?", "Boucau, Bayonne, Anglet, Biarritz, Bidart, Guéthary, Saint-Jean-de-Luz, Hendaye et les communes du Sud-Landes jusqu'à Capbreton.")
-FAQ_GARANTIE = ("Quelles garanties proposez-vous ?", "Tous nos chantiers sont couverts par notre garantie décennale et notre assurance RC Pro. Nous sommes artisan certifié RGE.")
+FAQ_GARANTIE = ("Quelles garanties proposez-vous ?", "Tous nos chantiers sont couverts par notre garantie décennale et notre assurance RC Pro.")
 TEL = SITE['phone']
 STEPS_TOIT = lambda s2, s3:[("Vous nous appelez", "Décrivez l'état de votre toiture, on cale une visite gratuite rapidement."), ("Diagnostic & devis", s2), ("Intervention", s3), ("Contrôle final", "Vérification tuile par tuile et nettoyage du chantier avant de repartir.")]
 
@@ -383,7 +386,7 @@ PAGES = [
   faq=[("En combien de temps intervenez-vous en cas de fuite ?", "On priorise systématiquement les urgences (fuite, infiltration) et on peut souvent intervenir sous 48h sur le secteur Bayonne / Côte Basque."),
        ("Et si la fuite abîme déjà la charpente ?", "C'est justement ce qu'on va regarder en premier. Plus l'eau stagne, plus le bois et l'isolation souffrent — on localise l'origine et on arrête l'infiltration avant de reprendre le reste."),
        ("Que faire en attendant votre arrivée ?", "Protégez l'intérieur avec un seau ou une bâche sous la fuite, et coupez l'électricité de la zone si l'eau s'en approche. On vous guide par téléphone si besoin."),
-       ("Quelles garanties proposez-vous ?", "Toutes nos réparations sont couvertes par notre garantie décennale et notre assurance RC Pro. Nous sommes artisan certifié RGE."),
+       ("Quelles garanties proposez-vous ?", "Toutes nos réparations sont couvertes par notre garantie décennale et notre assurance RC Pro."),
        FAQ_ZONE],
   cta=dict(t="Chaque minute compte face à une fuite", p="Appelez-nous, on évalue la situation <strong>tout de suite</strong>."),
  ),
@@ -634,50 +637,28 @@ PAGES = [
   faq=[("Je vais vraiment voir les photos de mon toit ?", "Oui. Tonio prend votre toit en photo avant de commencer et une fois le travail fini, puis vous les envoie par SMS ou WhatsApp. Vous voyez ce qui a été fait sans monter sur l'échelle."),
        ("Le prix peut-il changer pendant les travaux ?", "Le prix du devis est celui que vous payez. Si Tonio découvre autre chose une fois sur le toit, il vous envoie la photo et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
        ("Et si la fuite revient ?", "Appelez Tonio. La réparation est garantie à vie : si la fuite qu'il a réparée revient, il revient la reprendre gratuitement."),
-       ("Vous intervenez vite en cas de fuite ?", "Oui, les fuites passent en priorité. Tonio vous rappelle et intervient sous 24 h sur Bayonne et la Côte Basque."),
+       ("Vous intervenez en urgence en cas de fuite ?", "Oui, les fuites passent en priorité. Tonio vous rappelle et intervient sous 24 h à Bayonne, Anglet, Biarritz et sur toute la Côte Basque."),
        ("Vous êtes couvreur ou vous sous-traitez ?", "Tonio est couvreur et travaille lui-même. Pas de commercial, pas de sous-traitance : celui qui monte sur votre toit est celui qui a fait le devis."),
        ("Vous refaites aussi les toitures complètes ?", "Oui, Tonio fait aussi la réfection complète de toiture. Mais il commence par regarder ce qui peut être réparé : photos à l'appui, vous savez si une réparation suffit avant de parler de toiture neuve."),
-       ("Combien coûte une réparation de toiture ?", "Ça dépend de l'accès au toit, du nombre de tuiles à remplacer et de l'état du faîtage et des solins. Tonio vous donne le prix sur place, dans un devis gratuit, avant de commencer."),
-       ("Quelles garanties avez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux, et la réparation garantie à vie : si la fuite réparée revient, Tonio revient gratuitement."),
-       FAQ_ZONE],
+       ("Comment choisir un couvreur près de chez moi ?", "Demandez un devis écrit fait sur place après inspection, l'attestation d'assurance décennale et des photos du toit avant et après, puis lisez les avis Google. Chez Tonio Rénov', vous avez les quatre : devis gratuit, décennale, photos envoyées le jour même et avis Google à 5/5."),
+       ("Quelles garanties avez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux, et la réparation garantie à vie : si la fuite réparée revient, Tonio revient gratuitement.")],
+  # 01/12/2026 (audit niveau de qualité) : FAQ_ZONE retirée de cette page, les villes sont écrites en clair
+  # dans la 1re section de _src/seo/couvreur.json.
   cta=dict(t="Une fuite réparée sous 24 h, et garantie à vie", p="Tonio monte, prend les photos et vous donne <strong>un prix qu'il tient</strong>."),
-  # Sections de contenu sous la zone : une par famille de mots-clés actifs du groupe
-  # « Couvreur / urgence » (score de qualité : pertinence de la page de destination).
-  seo=[
-   dict(t="Couvreur à Bayonne, Anglet, Biarritz et Boucau",
-    p="Tonio Rénov' est une <strong>entreprise de couverture</strong> basée à Boucau. C'est Tonio qui se déplace dans chaque ville, sans sous-traitance.",
-    items=[("pin", "Couvreur à Bayonne", "Artisan couvreur à Bayonne pour la réparation de toiture, les tuiles cassées et le démoussage de toiture. Entreprise couvreur à Bayonne en direct : le devis toiture est gratuit et fait sur place, photos à l'appui. Couvreur zingueur à Bayonne pour les gouttières, le faîtage et les solins."),
-           ("alert", "Urgence toiture à Bayonne", f"Fuite de toiture à Bayonne, tuile envolée après un coup de vent : l'urgence couvreur à Bayonne, c'est le {TEL}. Dépannage toiture à Bayonne avec bâchage si la pluie approche, puis réparation de toiture."),
-           ("pin", "Couvreur à Anglet", "Artisan couvreur à Anglet, maisons et résidences. Entreprise couvreur à Anglet sans intermédiaire, devis couvreur à Anglet gratuit : réparation, tuiles, gouttières, fuite."),
-           ("pin", "Couvreur à Biarritz", "Artisan couvreur à Biarritz, sur des toitures exposées au vent et aux embruns. Entreprise couvreur à Biarritz, devis couvreur à Biarritz gratuit et détaillé."),
-           ("home", "Couvreur à Boucau", "Notre base. Couvreur à Boucau et à Tarnos : un artisan du quartier, joignable directement, qui connaît les toitures du secteur.")]),
-   dict(t="Urgence toiture : fuite, infiltration, tuile cassée",
-    p="Une <strong>fuite de toiture</strong> n'attend pas. Appelez : Tonio intervient en priorité, sous 24 h.",
-    items=[("drop", "Fuite toiture et infiltration d'eau", "Taches au plafond, goutte à goutte dans les combles : votre couvreur cherche d'où vient l'infiltration d'eau par la toiture (tuile, solin, faîtage, gouttière) et la répare. Une urgence fuite toiture passe en priorité."),
-           ("alert", "Dépannage toiture et bâchage d'urgence", "Toiture en urgence après une tempête : bâchage pour mettre la maison hors d'eau, puis réparation de toiture en urgence dès que la météo le permet."),
-           ("layers", "Tuile cassée, remplacement de tuiles", "Une tuile cassée ou glissée suffit à laisser passer l'eau. Remplacement de tuiles canal, de tuiles mécaniques ou d'ardoises, à l'identique."),
-           ("clock", "Urgence toiture 24h : ce qu'on vous promet", "Un appel ou une demande sur cette page, et Tonio vous rappelle sous 24 h. Il ne promet pas d'intervenir à toute heure : il promet de décrocher, de venir vite et de mettre votre toit hors d'eau.")]),
-   dict(t="Réparation de toiture : ce qui suffit, pas plus",
-    p="<strong>Artisan toiture</strong> : Tonio regarde d'abord ce qui peut être réparé. Il ne vous vend pas une toiture neuve quand une réparation suffit.",
-    items=[("tools", "Réparation de toiture", "Réparation de toiture sur les tuiles, le faîtage, les rives et les solins de cheminée. Le couvreur répare ce qui laisse passer l'eau, sans vous vendre une toiture neuve."),
-           ("search", "Rénovation de toiture : le bon diagnostic d'abord", "Avant de parler de rénovation de toiture, Tonio regarde ce qui peut être réparé. Photos à l'appui, vous savez si une réparation suffit. Si la couverture est vraiment à refaire, il vous le dit franchement."),
-           ("waves", "Toit en zinc, couvreur zingueur", "Toit en zinc, gouttières zinc ou alu, chéneaux, noues : un couvreur zingueur pose et soude le zinc à l'étain."),
-           ("shield-check", "Toiturier, couvreur, entreprise de couverture", "Toiturier, couvreur ou entreprise de couverture : c'est le même métier. Chez Tonio Rénov', le couvreur qui monte sur votre toit est celui qui signe le devis.")]),
-   dict(t="Devis couvreur gratuit et tarif de réparation de toiture",
-    p="<strong>Devis toiture gratuit</strong>, établi sur place après inspection. Le prix annoncé est le prix payé.",
-    items=[("search", "Ce qui fait le tarif d'une réparation de toiture", "L'accès au toit, le nombre de tuiles à remplacer, l'état du faîtage et des solins, le type de couverture. Le tarif de réparation de toiture se fixe sur ce que le couvreur voit, pas au téléphone."),
-           ("check", "Devis couvreur sans engagement", f"Remplissez le formulaire ou appelez le {TEL} : votre devis couvreur est gratuit, détaillé et sans engagement. Vous le signez quand vous voulez."),
-           ("pin", "Un couvreur à proximité", "Vous cherchez un couvreur à proximité ? Basé à Boucau, Tonio couvre Bayonne, Anglet, Biarritz, Bidart, Saint-Jean-de-Luz et le Sud-Landes : un artisan couvreur du coin, pas une plateforme.")]),
-  ],
+  # 01/12/2026 : l'ancienne clé seo=[…] (texte bourré de mots-clés, jamais rendu car seo/couvreur.json la remplace)
+  # est supprimée. Les sections du bas de cette page s'écrivent UNIQUEMENT dans _src/seo/couvreur.json.
  ),
  dict(
   out='refection-toiture/index.html', path='/refection-toiture/',
   # Nouvelle page du 18/11/2026 : groupe d'annonces « Réfection total toiture ». Tonio fait la réfection complète
   # et la toiture neuve. Brèche : la peur n°1 des gros chantiers est le devis qui grossit (« tout refaire, même la
   # charpente ») -> le prix du devis est le prix payé, photos à chaque étape, il vérifie d'abord si une réparation suffit.
-  title="Réfection de toiture à Bayonne, Anglet, Biarritz : devis · Tonio Rénov'",
-  desc="Réfection complète de toiture et toiture neuve à Bayonne, Anglet, Biarritz et Boucau : −30 % sur le devis ce mois-ci. Le prix du devis est le prix payé, photos du chantier, reprise gratuite si défaut.",
-  img='/roof.jpg', pos='58% 40%', crop='50% 60%', alt="Toiture en tuiles canal à refaire, chantier de réfection par Tonio Rénov' sur la Côte Basque",
+  # 01/12/2026 (audit niveau de qualité) : title et desc NON RENDUS, remplacés au build par "title" et "desc" de
+  # _src/seo/refection-toiture.json. Valeurs recopiées ici seulement pour rester cohérentes si le JSON disparaît.
+  title="Charpentier couvreur à Bayonne, réfection toiture · Tonio Rénov'",
+  desc="Entreprise de rénovation de toiture à Boucau : charpente, couverture ou toiture complète à Bayonne, Anglet, Biarritz. Devis gratuit, −30 % ce mois-ci.",
+  # 01/12 (C2) : alt neutre, la provenance de roof.jpg n'est pas documentée dans CREDITS.md.
+  img='/roof.jpg', pos='58% 40%', crop='50% 60%', alt="Toiture en tuiles canal sur la Côte Basque",
   h1="<span class='h1-l'>Artisan charpentier couvreur</span><span class='h1-sub'>Réparation, construction ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
   # 30/11 (Emrick) : « Artisan charpentier couvreur / Réparation, construction ou rénovation », bouton « Appeler »,
   # petites lignes centrées sous le bouton (proof_centre) + « Intervention dans toute la Côte Basque ».
@@ -693,84 +674,30 @@ PAGES = [
         ("img/ring/toiture-refection.jpg", "Réfection de toiture en cours par Tonio : écran sous-toiture, liteaux et tuiles neuves"), ("img/ring/charpente-preau.jpg", "Charpente bois d'une construction neuve"),
         ("img/ring/toiture-pose-tuiles-neuves.jpg", "Pose de tuiles neuves sur liteaux et écran"), ("img/ring/toiture-faitage.jpg", "Faîtage repris sur une toiture en tuiles neuves"),
         ("img/ring/toiture-refaite-rives.jpg", "Toiture refaite : tuiles, faîtage et rives"), ("img/ring/toiture-chantier.jpg", "Tonio sur une toiture de la Côte Basque")],
-  band=[("check", "Prix du devis tenu", "rien en plus sans accord écrit"), ("image", "Photos à chaque étape", "avant, pendant et après"),
-        ("search", "Réparer si ça suffit", "vérifié avant de tout refaire"), ("shield-check", "Reprise gratuite", "si défaut sur la zone refaite"),
-        ("shield", "Décennale + RC Pro", "artisan assuré"), ("home", "Artisan depuis 2009", "basé à Boucau")],
-  signs=dict(t="Réparer ou refaire ? Tonio regarde d'abord",
-    p="Refaire une toiture, c'est le plus gros chantier d'une maison. <strong>Avant de tout déposer, Tonio contrôle la couverture et la charpente</strong>, prend les photos et vous dit si une réparation suffit.",
-    items=[("drop", "Fuites qui reviennent", "Après plusieurs réparations qui ne tiennent pas, la couverture est souvent à bout. Tonio vous montre d'où vient l'eau et si la réfection est vraiment la solution."),
-           ("layers", "Tuiles fatiguées sur tout le toit", "Tuiles poreuses, cassées ou qui glissent un peu partout : réparer tuile par tuile ne suffit plus. Les photos vous montrent l'état de l'ensemble."),
-           ("search", "Charpente à contrôler", "Une couverture ancienne peut cacher une charpente touchée par l'eau. Tonio la contrôle et vous dit si elle doit être reprise, photos à l'appui."),
-           ("home", "Toiture neuve ou extension", "Une construction ou une extension a besoin d'une toiture complète. Tonio chiffre sur plans et sur place, avec un prix qu'il tient.")]),
-  method_steps=[("Vous appelez Tonio", "Vous lui décrivez votre toit et votre projet. Il passe chez vous rapidement, souvent le soir même ou le lendemain."),
-                ("Contrôle, photos et devis", "Tonio monte, contrôle la couverture et prend les photos. Si une réparation suffit, il vous le dit. Sinon, il chiffre la réfection et le prix du devis est le prix que vous payez."),
-                ("Dépose et couverture neuve", "Dépose de l'ancienne couverture, contrôle de la charpente, liteaux, écran sous-toiture, tuiles neuves, faîtage et zinguerie. Les photos du chantier vous sont envoyées."),
-                ("Nettoyage et photos après", "Le chantier est nettoyé avant que Tonio reparte, et les photos après vous sont envoyées. Un défaut sur la zone refaite : il revient gratuitement.")],
-  real=dict(t="Ce que Tonio vous promet, noir sur blanc", items=[
-    "Le prix du devis est le prix que vous payez. Rien en plus sans votre accord écrit",
-    "Les photos de votre toit, avant, pendant et après le chantier",
-    "Une réparation suffit ? Il vous le dit, photos à l'appui, au lieu de vous vendre une toiture neuve",
-    "Charpente seule, couverture seule ou toiture complète de la charpente à la couverture : Tonio fait les deux",
-    "L'état de la charpente contrôlé, et dit franchement s'il faut la reprendre",
-    "Pas de vendeur, pas de sous-traitance : Tonio vient, chiffre et travaille lui-même",
-    "Un défaut sur la zone refaite ? Tonio revient le reprendre gratuitement"]),
-  reviews=tous_avis('g_vp', 'g_lpp', 'g_m'), gal_t="Nos dernières toitures refaites",
+  # 01/12/2026 (audit niveau de qualité) : clés NON RENDUES vidées. band (caché par ring_hero) et seo (remplacé par
+  # _src/seo/refection-toiture.json) sont supprimés ; signs, method_steps, real et cta restent vides car render() les
+  # lit, mais rien n'en sort dans la page. Elles contenaient « reprise gratuite si défaut », promesse NON validée.
+  # Le contenu de signs est repris en texte visible dans la dernière section du JSON (« Les signes d'une toiture à refaire »).
+  # Les sections du bas de cette page s'écrivent UNIQUEMENT dans _src/seo/refection-toiture.json.
+  signs=dict(t="", items=[]), method_steps=[], real=dict(t="", items=[]), cta=dict(t="", p=""),
+  reviews=tous_avis('g_vp', 'g_lpp', 'g_m'), gal_t="Nos dernières toitures et charpentes refaites",
+  # 24/11 : formulaire court (prénom + téléphone). Les anciennes questions (q1, o1, q2, o2, q3, o3, etapes) ne sont plus lues.
   form=dict(t="Profitez des −30&nbsp;%", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
-    t2="Profitez des −30&nbsp;%, Tonio vous rappelle", q1="Quel est votre projet ?", q_coord="Où Tonio peut vous rappeler ?", rappel="des <mark>−30&nbsp;% sur le devis</mark>",
-    # 19/11 (Emrick) : refaire tout / refaire une partie / faire à neuf / à évaluer, puis le délai. Type de toiture retiré.
-    # 23/11 : + « Charpente seule » (Tonio fait aussi la charpente).
-    etapes=[('probleme', "Quel est votre projet ?", [("Refaire toute la toiture", "Refaire toute la toiture", "home"), ("Refaire une partie de la toiture", "Refaire une partie", "layers"), ("Faire une toiture neuve", "Faire une toiture neuve", "tools"), ("Charpente seule", "Charpente seule", "tools"), ("À évaluer, je ne sais pas encore", "À évaluer", "search")]),
-            ('delai', Q_DELAI, O_DELAI)],
-    o1=[("Refaire toute la toiture", "Refaire toute la toiture", "home"), ("Refaire une partie de la toiture", "Refaire une partie", "layers"), ("Faire une toiture neuve", "Faire une toiture neuve", "tools"), ("À évaluer, je ne sais pas encore", "À évaluer", "search")],
-    q2="Quel type de toiture avez-vous ?", o2=OPT_TOIT, q3="Surface approximative de la toiture ?", o3=OPT_SURF),
-  faq=[("Comment marchent les −30 % ?", "Pour toute demande faite avant la fin du mois, Tonio retire 30 % du montant de son devis. Le prix remisé est écrit noir sur blanc sur le devis, et c'est celui que vous payez."),
-       ("Le prix du devis peut-il changer pendant la réfection ?", "Le prix du devis est celui que vous payez. Si Tonio découvre autre chose une fois la couverture déposée, il vous envoie la photo et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
-       ("Allez-vous vraiment me dire si une réparation suffit ?", "Oui. Tonio commence par contrôler la couverture. Si une réparation suffit, il vous le dit, photos à l'appui, et vous ne payez pas une toiture neuve pour rien. S'il faut refaire, il vous montre pourquoi."),
-       ("Vais-je voir des photos de ma toiture ?", "Oui. Tonio prend votre toit en photo avant, pendant et après le chantier, et vous les envoie. Vous voyez l'ancienne couverture, l'état de la charpente et le travail fini sans monter sur l'échelle."),
-       ("Faites-vous aussi la charpente ?", "Oui. Tonio fait la charpente seule, la couverture seule, ou la toiture complète, de la charpente à la couverture. Un seul artisan et un seul devis pour tout le toit."),
-       ("Faut-il refaire la charpente avec la toiture ?", "Pas forcément. Tonio contrôle l'état de la charpente quand la couverture est déposée et vous dit si elle doit être reprise, photos à l'appui. S'il faut la reprendre, il le fait lui-même. Rien n'est ajouté au devis sans votre accord écrit."),
-       ("Que comprend une réfection complète de toiture ?", "La dépose de l'ancienne couverture, le contrôle de la charpente, les liteaux, l'écran sous-toiture, les tuiles neuves, le faîtage et la zinguerie, puis le nettoyage du chantier. Le devis détaille ce qui est prévu."),
-       ("Faites-vous aussi les toitures neuves et les constructions ?", "Oui, Tonio construit des toitures complètes, de la charpente à la couverture : maison neuve, extension, préau, couverture neuve. Il chiffre sur place ou sur plan, et le prix du devis est le prix que vous payez."),
-       ("Combien coûte la réfection d'une toiture ?", "Ça dépend de la surface, de la forme du toit, du type de tuiles et de l'état de la charpente. Tonio vous donne le prix sur place, dans un devis gratuit, avant de commencer, avec les 30 % de remise du mois déjà déduits. Ce prix est celui que vous payez."),
-       ("Combien de temps dure une réfection de toiture ?", "Ça dépend de la surface et de l'état de la charpente. Tonio vous en parle sur place, au moment du devis."),
-       ("Vous êtes couvreur ou vous sous-traitez ?", "Tonio fait la charpente et la couverture lui-même. Pas de commercial, pas de sous-traitance : celui qui monte sur votre toit est celui qui a fait le devis."),
-       ("Quelles garanties avez-vous ?", "Garantie décennale et assurance RC Pro sur les travaux, plus la reprise gratuite si un défaut apparaît sur la zone refaite."),
-       FAQ_ZONE],
-  cta=dict(t="−30 % sur votre devis de toiture, ce mois-ci", p="Tonio monte, prend les photos et vous donne <strong>un devis dont le prix est le prix payé</strong>."),
-  # Sections de contenu sous la zone : une par famille de mots-clés du groupe « Réfection total toiture »
-  # (score de qualité : pertinence de la page de destination).
-  seo=[
-   dict(t="Réfection de toiture à Bayonne, Anglet, Biarritz et Boucau",
-    p="Tonio Rénov' est une <strong>entreprise de couverture</strong> basée à Boucau. C'est Tonio, le couvreur, qui se déplace dans chaque ville, sans sous-traitance, pour la réfection de votre toiture.",
-    items=[("pin", "Réfection de toiture à Bayonne", "Couvreur pour la réfection de toiture à Bayonne : contrôle de la couverture, dépose, couverture neuve. Le devis est gratuit, fait sur place, et son prix est celui que vous payez."),
-           ("pin", "Réfection de toiture à Anglet", "Réfection de toiture à Anglet pour maisons et résidences : un artisan sans intermédiaire, qui vous envoie les photos du chantier."),
-           ("pin", "Réfection de toiture à Biarritz et sur la Côte Basque", "Les toitures de Biarritz, Bidart ou Saint-Jean-de-Luz subissent le vent et les embruns. Tonio contrôle l'ensemble de la couverture avant de vous dire s'il faut refaire."),
-           ("home", "Couvreur à Boucau et Tarnos", "Notre base. Un couvreur du quartier, joignable directement, qui connaît les toitures du secteur.")]),
-   dict(t="Refaire sa toiture : les étapes d'une réfection complète",
-    p="<strong>Refaire un toit</strong>, c'est déposer l'ancienne couverture et en poser une neuve. Voici ce que contient une réfection complète de toiture, étape par étape.",
-    items=[("layers", "Dépose de l'ancienne couverture", "Les anciennes tuiles sont déposées. Tonio prend les photos de ce que cache la couverture avant d'aller plus loin."),
-           ("search", "Contrôle de la charpente", "La charpente est contrôlée à nu. Tonio vous dit si elle est saine ou si elle doit être reprise, et vous le montre en photo avant tout ajout au devis."),
-           ("check", "Liteaux, écran sous-toiture et tuiles neuves", "Pose des liteaux, de l'écran sous-toiture, puis des tuiles neuves, rang après rang, avec le faîtage."),
-           ("waves", "Zinguerie et nettoyage du chantier", "Gouttières, rives et solins sont repris pour que l'eau s'écoule bien. Le chantier est nettoyé avant que Tonio reparte.")]),
-   dict(t="Rénovation de toiture, remplacement et changement de couverture",
-    p="<strong>Rénovation de toiture</strong>, remplacement de toiture : Tonio commence par regarder ce qui peut être gardé ou réparé, puis chiffre ce qui doit vraiment être refait.",
-    items=[("search", "Rénovation de toiture : réparer ou refaire", "Avant de parler de rénovation de toiture, Tonio contrôle la couverture. Photos à l'appui, vous savez si une réparation suffit ou si le toit est à refaire."),
-           ("layers", "Remplacement de toiture", "Remplacement de toiture partiel ou complet : tuiles canal, tuiles mécaniques ou ardoises, selon ce qui est posé chez vous."),
-           ("home", "Changer sa toiture", "Vous voulez changer votre toiture parce qu'elle fuit ou qu'elle est fatiguée ? Tonio vous dit franchement si c'est utile, et ce que le changement comprend."),
-           ("shield-check", "Un seul interlocuteur", "Le couvreur qui contrôle votre toit est celui qui signe le devis et qui travaille sur le chantier. Pas de vendeur entre vous et lui.")]),
-   dict(t="Toiture neuve, couverture neuve et construction de toiture",
-    p="Maison neuve, extension, couverture à remplacer : <strong>une toiture neuve</strong> se chiffre sur place ou sur plan, avec un prix que Tonio tient.",
-    items=[("home", "Construction de toiture", "Construction de toiture pour une maison neuve ou une extension : Tonio chiffre la couverture complète, du faîtage à la zinguerie."),
-           ("layers", "Couverture neuve", "Couverture neuve en tuiles : liteaux, écran sous-toiture, tuiles et faîtage posés par Tonio lui-même."),
-           ("tools", "Toiture neuve ou réfection ?", "Sur une maison existante, on parle de réfection : dépose puis couverture neuve. Sur une construction, c'est une toiture neuve. Tonio fait les deux."),
-           ("check", "Un devis détaillé", "Le devis indique ce qui est prévu, poste par poste. Le prix du devis est le prix payé, rien en plus sans votre accord écrit.")]),
-   dict(t="Prix, tarif et devis de réfection de toiture",
-    p="<strong>Devis gratuit</strong>, établi sur place après contrôle de la toiture. Le prix annoncé est le prix payé.",
-    items=[("search", "Ce qui fait le prix d'une réfection de toiture", "La surface, la forme du toit, le type de tuiles, l'accès au chantier et l'état de la charpente. Le prix de la réfection se fixe sur ce que Tonio voit, pas au téléphone."),
-           ("check", "Devis réfection de toiture gratuit", f"Remplissez le formulaire ou appelez le {TEL} : le devis de réfection de toiture est gratuit et sans engagement. Vous le signez quand vous voulez."),
-           ("shield-check", "Un prix qui ne grossit pas", "Le tarif écrit sur le devis est celui que vous payez. Si une surprise apparaît sur le chantier, Tonio vous envoie la photo et vous décidez, par écrit."),
-           ("pin", "Un couvreur à proximité", "Basé à Boucau, Tonio couvre Bayonne, Anglet, Biarritz, Bidart, Saint-Jean-de-Luz et le Sud-Landes : un couvreur du coin, pas une plateforme.")]),
-  ],
+    t2="Profitez des −30&nbsp;%, Tonio vous rappelle", q_coord="Où Tonio peut vous rappeler ?", rappel="des <mark>−30&nbsp;% sur le devis</mark>"),
+  # 01/12/2026 (audit niveau de qualité, B1/A4) : 8 questions propres à la page, toutes visibles. Doublons avec les
+  # sections du bas retirés, « reprise gratuite » retirée (non validée), communes écrites en phrases (FAQ_ZONE retirée).
+  # Ces 8 questions alimentent aussi le JSON-LD FAQPage (jsonld()).
+  faq=[("Comment marchent les −30 % ce mois-ci ?", "Pour toute demande envoyée avant la fin du mois, Tonio retire 30 % du montant de son devis. La remise est écrite sur le devis, et le prix remisé est celui que vous payez. La visite et le devis restent gratuits, sans engagement."),
+       ("Réfection ou rénovation de toiture : quelle différence ?", "Une réfection, c'est refaire toute la couverture : dépose des tuiles, liteaux et écran neufs, tuiles neuves, faîtage. Une rénovation peut être partielle : un pan de toit, le faîtage, la zinguerie ou quelques pièces de charpente. Tonio monte voir le toit et vous dit laquelle des deux il vous faut, photos à l'appui."),
+       ("Le prix du devis peut-il changer pendant la réfection de la toiture ?", "Non, le prix du devis est celui que vous payez. Si Tonio découvre autre chose une fois la couverture déposée, il vous envoie la photo et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
+       ("Combien de temps dure une réfection de toiture ?", "Ça dépend de la surface, de l'accès au toit et de l'état de la charpente. Tonio vous donne la durée prévue sur place, au moment du devis, pour que vous puissiez vous organiser."),
+       ("Vais-je voir des photos de mon toit ?", "Oui. Tonio photographie votre toit avant, pendant et après le chantier, et vous envoie les photos. Vous voyez l'ancienne couverture, l'état de la charpente et le travail fini sans monter à l'échelle."),
+       ("Est-ce Tonio qui fait les travaux ?", "Oui. Tonio fait la charpente et la couverture lui-même, sans commercial ni sous-traitant. Celui qui monte sur votre toit est celui qui a fait le devis."),
+       ("Quelles garanties avez-vous ?", "Les travaux de charpente et de couverture sont couverts par la garantie décennale et l'assurance RC Pro de Tonio Rénov'. L'attestation d'assurance se demande avec le devis, comme pour toute entreprise du bâtiment."),
+       ("Jusqu'où vous déplacez-vous ?", "Tonio part de Boucau. Côté Pays basque, il intervient à Bayonne, Anglet, Biarritz, Bidart, Guéthary, Saint-Jean-de-Luz, Hendaye, Urrugne, Arbonne et Arcangues. Côté Landes, à Tarnos, Ondres, Saint-Martin-de-Seignanx, Labenne et Capbreton.")],
+  # Paragraphe du pied de page propre à cette page (le texte commun parle aussi de façade et de peinture).
+  foot_p="Tonio Rénov', artisan charpentier couvreur à Boucau depuis 2009 : réfection et rénovation de toiture, charpente et toiture neuve à Bayonne, Anglet, Biarritz et dans le Sud-Landes. Devis gratuit, garantie décennale.",
+  # Sections de contenu sous la zone : uniquement dans _src/seo/refection-toiture.json (ancienne clé seo=[…] supprimée le 01/12).
  ),
  # Groupe 2 — Zinguerie / Faîtage : panier moyen 1500-4000 €, saison pré-hiver + post-tempête.
  dict(
@@ -809,9 +736,10 @@ PAGES = [
   out='peinture-interieure/index.html', path='/peinture-interieure/',
   # 20/11/2026 : les retouches faites à la main dans peinture-interieure/index.html (hero modèle B, formulaire,
   # FAQ) sont reportées ici : la page est de nouveau générée comme les autres (plus besoin de peinture_main.py).
-  title="Peintre à Bayonne, Anglet, Biarritz — peinture intérieure · Tonio Rénov'",
-  desc="Artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure de salon, chambre, appartement et maison. Entreprise de peinture, devis peintre gratuit, garantie décennale.",
-  img='/img/galerie-real-peinture-sejour.jpg', pos='50% 30%', crop='30% 58%', alt="Séjour aux moulures repeint par Tonio Rénov'",
+  # 01/12/2026 (audit niveau de qualité) : title et desc identiques à _src/seo/peinture-interieure.json (c'est le JSON qui fait foi).
+  title="Peintre en bâtiment à Bayonne, Anglet, Biarritz · Tonio Rénov'",
+  desc="Artisan peintre en bâtiment à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure, devis gratuit sur place, prix ferme et −30 % sur le devis ce mois-ci.",
+  img='/img/galerie-real-peinture-sejour.jpg', pos='50% 30%', crop='30% 58%', alt="Séjour à moulures repeint par Tonio Rénov' à Anglet",
   h1="<span class='h1-l'>Artisan peintre Côte Basque</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
   h1_label="Artisan peintre sur la Côte Basque, peinture intérieure en reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True,
   sub="",
@@ -829,49 +757,29 @@ PAGES = [
   signs=dict(t="", p="", items=[]),
   method_steps=[],
   real=dict(t="", items=[]),
-  reviews=tous_avis('g_lpp', 'g_me', 'g_m'), gal_t="Nos derniers chantiers de peinture",
-  form=dict(t="Profitez des −30&nbsp;%", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
+  reviews=tous_avis('g_lpp', 'g_me', 'g_m'), gal_t="Nos chantiers de peinture intérieure sur la Côte Basque",
+  form=dict(t="Profitez des −30&nbsp;%", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle lui-même <strong>sous 24h</strong> pour caler la visite et le devis gratuit.",
     t2="Profitez des −30&nbsp;%, Tonio vous rappelle", q1="Dans quel état sont les murs ?", q_coord="Où Tonio peut vous rappeler ?", rappel="des <mark>−30&nbsp;% sur le devis</mark>",
     etapes=[('toiture', "Dans quel état sont les murs ?", [("Peinture ancienne à refaire", "Peinture ancienne", "roller"), ("Murs abîmés, fissures à reboucher", "Murs abîmés", "crack"), ("Support neuf (plâtre, enduit frais)", "Support neuf", "layers"), ("Je ne sais pas, à évaluer", "À évaluer sur place", "help")]),
             ('delai', Q_DELAI, O_DELAI)], domaine="Peinture intérieure",
     o1=[], q2="", o2=[], q3="", o3=[]),
+  # 01/12/2026 (audit B1) : 8 questions, toutes visibles sur mobile, sans doublon avec les sections du bas
+  # (« pièce par pièce » est dans la carte « Quelles pièces peindre ? », les villes dans la section carte).
   faq=[("Comment marchent les −30 % ?", "Pour toute demande faite avant la fin du mois, Tonio retire 30 % du montant de son devis. Le prix remisé est écrit noir sur blanc sur le devis, et c'est celui que vous payez."),
+       ("Le devis de peintre est-il gratuit ?", "Oui. Tonio vient voir les pièces chez vous et vous laisse un devis gratuit et sans engagement. Vous le signez quand vous voulez, ou pas."),
        ("Le prix peut-il changer pendant les travaux ?", "Le prix du devis est celui que vous payez. Si Tonio découvre un mur plus abîmé que prévu, il vous le montre et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
-       ("Et si une finition ne me plaît pas ?", "Vous le dites à Tonio. Un défaut de finition (trace, coulure, reprise visible) est repris gratuitement."),
-       ("Vous travaillez pièce par pièce ou appartement complet ?", "Les deux. Pièce seule (chambre, salon) ou chantier complet avant emménagement. On s'adapte à votre présence sur place et à vos contraintes de date."),
+       ("Combien coûte la peinture d'une pièce ?", "Ça dépend de la surface, de l'état des murs et de la finition. Tonio passe voir la pièce et vous donne le prix dans un devis peinture gratuit, avant les travaux, avec les 30 % de remise du mois déjà déduits."),
        ("Combien de couches posez-vous ?", "Sur un support préparé : une sous-couche + deux couches de finition. C'est ce qui donne un rendu uniforme qui tient dans le temps, pas une seule couche qu'on repose dans 2 ans."),
        ("Vous bougez les meubles ?", "Pour une pièce vide, on prépare tout. Pour une pièce habitée, on protège les meubles sur place et on travaille autour — ou on les déplace ensemble si vous préférez."),
        ("Quelles peintures utilisez-vous ?", "Peintures professionnelles Tollens, en finition mate, satinée ou veloutée selon la pièce. On vous explique sur place laquelle convient à l'exposition et à l'usage."),
-       ("Combien coûte la peinture d'une pièce ?", "Ça dépend de la surface, de l'état des murs et de la finition. Tonio passe voir la pièce et vous donne le prix dans un devis peinture gratuit, avant les travaux, avec les 30 % de remise du mois déjà déduits."),
-       ("Quelles garanties proposez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux, plus la reprise gratuite des défauts de finition."),
-       FAQ_ZONE],
+       ("Quelles garanties proposez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux. Un défaut de finition (trace, coulure, reprise visible) est repris gratuitement.")],
   cta=dict(t="Un intérieur refait, c'est l'hiver qui change", p="<strong>Devis gratuit sous 24h</strong>, aucun engagement."),
-  seo=[
-   dict(t="Peintre à Bayonne, Anglet, Biarritz et Boucau",
-    p="Tonio Rénov' est une <strong>entreprise de peinture</strong> basée à Boucau. Le même artisan peintre vient chiffrer, puis peindre chez vous.",
-    items=[("pin", "Peintre à Bayonne", "Artisan peintre à Bayonne pour la peinture intérieure d'un salon, d'une chambre ou d'un appartement entier. Peintre en bâtiment à Bayonne et entreprise de peinture à Bayonne en direct, pour la rénovation peinture des maisons comme des appartements."),
-           ("pin", "Peintre à Anglet", "Artisan peintre à Anglet, en maison ou en appartement. Entreprise de peinture à Anglet sans sous-traitance, devis peintre à Anglet gratuit et fait sur place."),
-           ("pin", "Peintre à Biarritz", "Artisan peintre à Biarritz, pour des intérieurs qui vivent avec l'humidité de la côte. Entreprise de peinture à Biarritz, devis peintre à Biarritz gratuit."),
-           ("home", "Peintre à Boucau", "Notre base. Peintre à Boucau et à Tarnos : un artisan du quartier, joignable directement.")]),
-   dict(t="Peinture intérieure : salon, chambre, appartement, maison",
-    p="<strong>Peintre intérieur</strong> : murs, plafonds, boiseries et moulures, pièce par pièce ou toute la maison.",
-    items=[("home", "Peinture du salon et du séjour", "La pièce qu'on voit le plus. Peinture du salon avec préparation des murs, plafond compris, en finition mate ou veloutée."),
-           ("home", "Peinture d'appartement", "Appartement complet avant une vente, une location ou un emménagement : peinture de toutes les pièces, planning annoncé à l'avance."),
-           ("home", "Peinture intérieure de maison", "Peintre pour l'intérieur de la maison : chambres, couloirs, cage d'escalier, plafonds. Une entreprise de peinture intérieure qui protège le mobilier et repart propre."),
-           ("roller", "Refaire la peinture, rénovation peinture", "Murs jaunis, fissures, peinture qui s'écaille : refaire une peinture, c'est reboucher, poncer, passer une sous-couche, puis deux couches de finition."),
-           ("image", "Peintre décorateur", "Moulures, couleur d'accent, mur de tête de lit, teintes choisies selon la lumière de la pièce : la partie peintre décorateur du métier.")]),
-   dict(t="Un artisan peintre professionnel, pas une plateforme",
-    p="Trouver un <strong>artisan peintre</strong> sérieux, c'est trouver quelqu'un qui prépare avant de peindre.",
-    items=[("award", "Peintre professionnel en bâtiment", "Peintre en bâtiment : préparation des supports, peintures professionnelles Tollens, garantie décennale et RC Pro. Artisan certifié RGE."),
-           ("shield", "Trouver un artisan peintre de confiance", "5/5 sur 23 avis Google, un seul interlocuteur du devis à la fin du chantier, aucune sous-traitance."),
-           ("check", "Chantier propre, mobilier protégé", "Bâches, adhésifs, sols protégés, nettoyage chaque soir : vous continuez à vivre chez vous pendant les travaux de peinture.")]),
-   dict(t="Devis peinture gratuit et tarif au m²",
-    p="<strong>Devis peintre gratuit</strong>, établi sur place. Le prix des travaux de peinture est fixé avant le début du chantier.",
-    items=[("search", "Tarif peinture au m²", "Le prix au m2 dépend de l'état des murs (rebouchage, ponçage), du nombre de couches, de la hauteur sous plafond et de la finition. Votre devis peinture intérieure indique la surface à peindre et le prix des travaux de peinture au m2."),
-           ("layers", "Tarif peinture plafond au m²", "Un plafond se peint plus lentement qu'un mur : protection complète, travail en hauteur, deux couches. Son tarif de peinture au m2 est donc souvent un peu plus élevé."),
-           ("clock", "Taux horaire d'un peintre ou prix total", "Plutôt qu'un taux horaire qui laisse la facture ouverte, vous recevez un devis de travaux de peinture avec le prix total, avant de commencer."),
-           ("check", "Devis peinture sans engagement", f"Devis peinture gratuit et sans engagement : 6 questions dans le formulaire, ou un appel au {TEL}.")]),
-  ],
+  # 01/12/2026 : textes du gabarit adaptés à la peinture (zone et pied de page parlaient de toiture et de façade).
+  zone_lead="<strong>Artisan local</strong> : pas d'intermédiaire, pas de sous-traitance. Tonio peint lui-même chez vous, de Boucau à Bayonne, Anglet et Biarritz, jusqu'à Hendaye et Capbreton.",
+  foot_tag="Peinture, toiture &amp; façade · Boucau",
+  foot_txt="Artisan basé à Boucau depuis 2009 : peinture intérieure, toiture et façade à Bayonne, Anglet, Biarritz, sur la Côte Basque et dans le Sud-Landes. Devis gratuit, rappel sous 24 h, garantie décennale.",
+  # 01/12/2026 : ancien bloc seo=[…] supprimé (jamais rendu, le JSON existe ; il contenait « RGE » et « 23 avis », interdits).
+  # Les sections du bas s'écrivent UNIQUEMENT dans _src/seo/peinture-interieure.json.
  ),
  dict(
   out='devis/index.html', path='/devis/',
@@ -1000,51 +908,62 @@ def _ville_de(it):
         if v['nom'].lower() in it['q'].lower(): return v['nom']
     return None
 
-def _sec_carte(b, k):
-    """Carte des communes (vrais contours IGN via geo.api.gouv.fr, projection simple), un point par ville,
-    « Voir plus » ouvre la fiche de la ville (les textes score de qualité, présents dans la page)."""
+def _slug(t):
+    import unicodedata
+    t = unicodedata.normalize('NFD', t).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]+', '-', t).strip('-')
+
+def _id_attr(i): return f' id="{i}"' if i else ''
+
+def _sec_attrs(b, defaut=''):
+    """Ancre facultative d'une section du JSON (clé "id"), pour le menu d'ancres de la barre du haut."""
+    i = b.get('id') or defaut
+    return f' id="{i}"' if i else ''
+
+def _sec_carte(b, k, defaut_id=''):
+    """Carte des communes (vrais contours IGN via geo.api.gouv.fr, projection simple), un point par ville.
+    01/12/2026 (audit niveau de qualité, G6/A3) : les fiches de ville sont écrites en TEXTE VISIBLE sous la carte
+    (H3 + paragraphe), plus de popup cachée ni de dépliant. « Voir plus » sur la carte = lien vers la fiche."""
     W, H = CARTE['w'], CARTE['h']
     paths = ''.join(f'<path class="commune" d="{v["d"]}"/>' for v in CARTE['villes'])
     pts = ''.join(f'<circle class="pt-halo" cx="{v["cx"]}" cy="{v["cy"]}" r="13"/><circle class="pt" cx="{v["cx"]}" cy="{v["cy"]}" r="6"/>' for v in CARTE['villes'])
-    labs, pops = '', ''
+    labs, fiches, vus = '', [], set()
     for j, v in enumerate(CARTE['villes']):
         its = [it for it in b['items'] if _ville_de(it) == v['nom']]
         if not its: continue
-        pid = f'pop-{k}-{j}'
-        labs += (f'<button type="button" class="carte-lab" style="left:{v["cx"] / W * 100:.2f}%;top:{v["cy"] / H * 100:.2f}%" '
-                 f'aria-haspopup="dialog" aria-controls="{pid}"><b>{v["nom"]}</b><span>Voir plus {ic("arrow")}</span></button>')
-        corps = ''.join(f'<h3>{it["q"]}</h3><p>{it["a"]}</p>' for it in its)
-        pops += (f'<div class="carte-pop" id="{pid}" role="dialog" aria-label="{v["nom_complet"]}" hidden>'
-                 f'<button type="button" class="pop-x" aria-label="Fermer">{ic("plus")}</button>'
-                 f'<p class="pop-ville">{ic("pin")}{v["nom_complet"]} · {str(v["surface_km2"]).replace(".", ",")} km²</p>{corps}</div>')
-    # Questions qui ne citent aucune ville de la carte (« autour de moi », ville hors carte) : dépliants sous la carte
-    hors = [it for it in b['items'] if _ville_de(it) is None]
-    reste = ('<div class="kw-acc carte-reste">' + ''.join(f'<details><summary><h3>{it["q"]}</h3>{ic("plus")}</summary><p>{it["a"]}</p></details>' for it in hors) + '</div>') if hors else ''
-    return f'''<section class="sec sec-nuit kw kw-carte">
+        fid = f'ville-{k}-{j}'
+        labs += (f'<a class="carte-lab" href="#{fid}" style="left:{v["cx"] / W * 100:.2f}%;top:{v["cy"] / H * 100:.2f}%">'
+                 f'<b>{v["nom"]}</b><span>Voir plus {ic("arrow")}</span></a>')
+        for n, it in enumerate(its):
+            fiches.append((fid if n == 0 else '', it)); vus.add(id(it))
+    # Questions qui ne citent aucune ville de la carte (« autour de moi », ville hors carte) : dans la même liste visible
+    fiches += [('', it) for it in b['items'] if id(it) not in vus]
+    lis = ''.join(f'<li class="sign"{_id_attr(fid)}><span class="sign-ic">{ic(it.get("ic", "pin"))}</span><div><h3>{it["q"]}</h3><p>{it["a"]}</p></div></li>' for fid, it in fiches)
+    return f'''<section class="sec sec-nuit kw kw-carte"{_sec_attrs(b, defaut_id)}>
   <div class="wrap">
     <div class="sec-head center">{h2(b['h2'])}<p class="lead">{b['lead']}</p></div>
     <div class="carte">
       <svg class="carte-svg" viewBox="0 0 {W} {H}" role="img" aria-label="Carte des communes : {', '.join(v['nom_complet'] for v in CARTE['villes'])}">{paths}{pts}</svg>
       {labs}
-      {pops}
     </div>
-    {reste}
+    <ul class="kw-list carte-fiches">{lis}</ul>
   </div>
 </section>
 '''
 
-def _sec_cartes(b):
-    """Cartes à faire défiler : photo en haut avec une étiquette, le dépliant (H3 + texte) dessous, pied avec le logo."""
+def _sec_cartes(b, defaut_id=''):
+    """Cartes à faire défiler : photo en haut avec une étiquette, le texte (H3 + paragraphe, visible) dessous, pied avec le logo.
+    "alt" du JSON = description de la photo (01/12 : ne plus recopier le H3)."""
     tel = f'tel:{SITE["tel"]}'
     lis = ''
     for it in b['items']:
-        img = f'<img src="/{it["img"]}" alt="{it.get("alt", plain(it["q"]))}" loading="lazy" decoding="async">' if it.get('img') else ''
+        img = pic('/' + it['img'], it.get('alt', plain(it['q'])), TAILLES_CARTE) if it.get('img') else ''
         tag = f'<span class="co-tag">{ic(it.get("ic", "check"))}{it["tag"]}</span>' if it.get('tag') else ''
         lis += (f'<li class="co"><div class="co-img">{img}{tag}</div><div class="co-body"><h3>{it["q"]}</h3><p>{it["a"]}</p></div>'
                 f'<div class="co-foot"><span class="co-logo">{mark(False)}</span>'
                 f'<span><b>{SITE["name"]}</b><small>{it.get("foot", "Devis gratuit sur place")}</small></span>'
                 f'<a class="co-go" href="{tel}" aria-label="Appeler Tonio au {SITE["phone"]}">{ic("phone")}</a></div></li>')
-    return f'''<section class="sec sec-light kw kw-cartes">
+    return f'''<section class="sec sec-light kw kw-cartes"{_sec_attrs(b, defaut_id)}>
   <div class="wrap">
     <div class="sec-head center">{h2(b['h2'])}<p class="lead">{b['lead']}</p></div>
     <ul class="cartes" data-carousel="all">{lis}</ul>
@@ -1054,18 +973,49 @@ def _sec_cartes(b):
 
 def kw_sections(p):
     """Sections score de qualité, écrites à partir des mots-clés du groupe d'annonces (_src/seo/<page>.json).
-    Chaque section choisit son affichage avec "mode" : "carte" (carte des villes + fiches), "cartes" (cartes photo
-    qui défilent), "sombre" (dépliants sur le bleu du haut de page), sinon dépliants clairs. H2/H3 = mots-clés exacts."""
+    Chaque section choisit son affichage avec "mode" :
+      "carte"        carte des villes + une fiche visible par ville (H3 + paragraphe) dessous ;
+      "cartes"       cartes photo qui défilent (texte visible) ;
+      "liste"        lignes visibles (icône + H3 + paragraphe), fond clair — composant .kw-list/.sign ;
+      "liste-sombre" les mêmes lignes visibles sur le bleu foncé ;
+      "etapes"       « comment on intervient » en 3 à 5 étapes numérotées visibles (composant .steps), fond bleu foncé ;
+      "sombre"       dépliants fermés sur le bleu (ancien rendu : texte caché derrière un clic, à éviter, audit du 01/12) ;
+      sans mode      dépliants fermés clairs (même remarque).
+    Clé facultative "id" par section = ancre (menu de la barre du haut). Sans "id", la 1re section reçoit id="prestations".
+    Clé facultative "ic" par item = icône (sinon check, pin pour la carte). H2/H3 = mots-clés en français naturel."""
     d = seo_json(p)
     if d:
         out = []
         for k, b in enumerate(d['sections']):
             mode = b.get('mode')
-            if mode == 'carte': out.append(_sec_carte(b, k)); continue
-            if mode == 'cartes': out.append(_sec_cartes(b)); continue
+            defaut = 'prestations' if k == 0 else ''
+            if mode == 'carte': out.append(_sec_carte(b, k, defaut)); continue
+            if mode == 'cartes': out.append(_sec_cartes(b, defaut)); continue
+            att = _sec_attrs(b, defaut)
+            if mode == 'etapes':
+                steps = ''.join(f'<li class="step"><span class="step-n">{n + 1}</span><h3>{it["q"]}</h3><p>{it["a"]}</p></li>' for n, it in enumerate(b['items']))
+                out.append(f'''<section class="sec sec-dark kw kw-etapes"{att}>
+  <div class="wrap">
+    <div class="sec-head center">{h2(b['h2'], 'on-dark')}<p class="lead">{b['lead']}</p></div>
+    <ol class="steps">{steps}</ol>
+  </div>
+</section>
+''')
+                continue
+            if mode in ('liste', 'liste-sombre'):
+                rows = ''.join(f'<li class="sign"><span class="sign-ic">{ic(it.get("ic", "check"))}</span><div><h3>{it["q"]}</h3><p>{it["a"]}</p></div></li>' for it in b['items'])
+                fond = 'sec-dark' if mode == 'liste-sombre' else 'sec-light'
+                out.append(f'''<section class="sec {fond} kw kw-liste"{att}>
+  <div class="wrap">
+    <div class="sec-head center">{h2(b['h2'])}<p class="lead">{b['lead']}</p></div>
+    <ul class="kw-list">{rows}</ul>
+  </div>
+</section>
+''')
+                continue
             rows = ''.join(f'<details><summary><h3>{it["q"]}</h3>{ic("plus")}</summary><p>{it["a"]}</p></details>' for it in b['items'])
             fond = 'sec-dark' if mode == 'sombre' else 'sec-light'
-            out.append(f'''<section class="sec {fond} kw kw-acc-sec">
+            out.append(f'''<section class="sec {fond} kw kw-acc-sec"{att}>
   <div class="wrap">
     <div class="sec-head center">{h2(b['h2'])}<p class="lead">{b['lead']}</p></div>
     <div class="kw-acc">{rows}</div>
@@ -1074,12 +1024,13 @@ def kw_sections(p):
 ''')
         return ''.join(out)
     out = []
-    for b in p.get('seo', []):
+    for k, b in enumerate(p.get('seo', [])):
+        att = ' id="prestations"' if k == 0 else ''
         if all(len(x) == 4 for x in b['items']):   # (icône, titre, texte, photo) : cartes photo qui défilent
-            out.append(_sec_cartes(dict(h2=b['t'], lead=b['p'], items=[dict(q=t, a=d, ic=i, img=im, tag=plain(t)) for i, t, d, im in b['items']])))
+            out.append(_sec_cartes(dict(h2=b['t'], lead=b['p'], items=[dict(q=t, a=d, ic=i, img=im, tag=plain(t)) for i, t, d, im in b['items']]), 'prestations' if k == 0 else ''))
             continue
         rows = ''.join(f'<li class="sign"><span class="sign-ic">{ic(i)}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for i, t, d in b['items'])
-        out.append(f'''<section class="sec sec-light kw">
+        out.append(f'''<section class="sec sec-light kw"{att}>
   <div class="wrap">
     <div class="sec-head center">{h2(b['t'])}<p class="lead">{b['p']}</p></div>
     <ul class="kw-list">{rows}</ul>
@@ -1100,6 +1051,100 @@ def typo_fr(html):
         out.append(part if part.startswith('<') else fix(part))
     return ''.join(out)
 
+# ----------------------------- Images responsives (01/12/2026, audit niveau de qualité G1/G2) -----------------------------
+# Chaque photo locale est déclinée au build en WebP (qualité 78) dans img/webp/ : 320, 480, 800, 1200 px (sans dépasser
+# l'original). Rendu : <picture><source type="image/webp" srcset sizes><img src="…jpg"></picture> (repli JPEG).
+WEBP_DIR = os.path.join(ROOT, 'img', 'webp')
+LARGEURS = (320, 480, 800, 1200)
+TAILLES_GAL = '(max-width:759px) 88vw, (max-width:1180px) 48vw, 560px'
+TAILLES_PAIRE = '(max-width:759px) 44vw, (max-width:1180px) 24vw, 280px'
+TAILLES_ANNEAU = '(max-width:1059px) 150px, 240px'
+TAILLES_CARTE = '(max-width:899px) 80vw, 320px'
+_WEBP = {}
+def webp_variantes(src):
+    """src = '/img/ring/x.jpg' → [(url, largeur)] des versions WebP, créées si absentes ou plus vieilles que l'original."""
+    if src in _WEBP: return _WEBP[src]
+    rel = src.lstrip('/'); f = os.path.join(ROOT, rel); out = []
+    if os.path.exists(f) and re.search(r'\.(jpe?g|png)$', rel, re.I):
+        try:
+            from PIL import Image, ImageOps
+            base = re.sub(r'\.(jpe?g|png)$', '', rel, flags=re.I)
+            base = (base[4:] if base.startswith('img/') else base).replace('/', '-')
+            with Image.open(f) as im0:
+                im = ImageOps.exif_transpose(im0).convert('RGB')
+                W, H = im.size
+                for w in [x for x in LARGEURS if x < W * 0.92] + [W]:
+                    nom = f'{base}-{w}.webp'; dst = os.path.join(WEBP_DIR, nom)
+                    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(f):
+                        os.makedirs(WEBP_DIR, exist_ok=True)
+                        (im if w == W else im.resize((w, round(H * w / W)), Image.LANCZOS)).save(dst, 'WEBP', quality=78, method=6)
+                    out.append((f'/img/webp/{nom}', w))
+        except Exception as e:
+            print('webp ignoré pour', src, ':', e); out = []
+    _WEBP[src] = out
+    return out
+
+def srcset(src): return ', '.join(f'{u} {w}w' for u, w in webp_variantes(src))
+
+def pic(src, alt, sizes, attrs='loading="lazy" decoding="async"', extra=''):
+    """Une photo : <img> JPEG d'origine (repli) dans un <picture> qui propose les versions WebP à la bonne taille."""
+    img = f'<img src="{src}" alt="{alt}"{extra} {attrs}>'
+    ss = srcset(src)
+    return f'<picture><source type="image/webp" srcset="{ss}" sizes="{sizes}">{img}</picture>' if ss else img
+
+def premiere_phrase(a):
+    """FAQ (audit B1/G6, 01/12) : la 1re phrase de la réponse reste visible sans clic, la suite va dans le dépliant.
+    Si la 1re phrase est très courte (« Oui. »), on garde aussi la suivante. Renvoie (chapô, suite)."""
+    for m in re.finditer(r'[.!?…](?=\s+[A-ZÀÂÇÉÈÊÎÔÛ«0-9])', a):
+        c = m.end(); t = a[:c]
+        if t.count('<') != t.count('>'): continue
+        if len(plain(t)) >= 28: return t.strip(), a[c:].strip()
+    return a.strip(), ''
+
+def _cls(c): return f' class="{c}"' if c else ''
+
+FAQ_VISIBLES = 8   # au-delà, les questions passent derrière « Voir les autres questions » sur mobile
+def faq_html(items):
+    out = []
+    for k, (q, a) in enumerate(items):
+        chapo, suite = premiere_phrase(a)
+        cache = k >= FAQ_VISIBLES
+        t = f'<span class="faq-t"><h3 class="faq-q">{q}</h3><span class="faq-chapo">{chapo}</span></span>'
+        if suite:
+            out.append(f'<details{_cls("faq-cache" if cache else "")}><summary>{t}{ic("plus")}</summary><p>{suite}</p></details>')
+        else:
+            out.append(f'<div class="faq-item{" faq-cache" if cache else ""}">{t}</div>')
+    return ''.join(out)
+
+# Données structurées (C1/G10) : aucun effet prouvé sur le niveau de qualité, cohérence entreprise + bonus SEO.
+# Pas d'aggregateRating : les avis viennent de la fiche Google (consignes Google : pas d'avis repris d'un autre site,
+# et les avis « sur soi-même » d'une LocalBusiness ne donnent pas d'étoiles).
+SCHEMA_TYPE = {'peinture-interieure': 'HousePainter', 'ravalement': 'HomeAndConstructionBusiness',
+               'nettoyage-facade': 'HomeAndConstructionBusiness', 'devis': 'HomeAndConstructionBusiness'}
+def jsonld(p=None, url=None, faq=None):
+    s = SITE
+    rue, cp_ville = s['adresse'].split(', ', 1)
+    biz = {'@context': 'https://schema.org',
+           '@type': (p or {}).get('schema_type') or (SCHEMA_TYPE.get(p['out'].split('/')[0], 'RoofingContractor') if p else 'HomeAndConstructionBusiness'),
+           'name': s['name'], 'url': url, 'telephone': s['tel'], 'email': s['email'],
+           'image': s['base'] + ((p or {}).get('img') or '/roof.jpg'), 'foundingDate': '2009',
+           'address': {'@type': 'PostalAddress', 'streetAddress': rue, 'postalCode': cp_ville.split(' ', 1)[0],
+                       'addressLocality': cp_ville.split(' ', 1)[1], 'addressCountry': 'FR'},
+           'areaServed': [{'@type': 'City', 'name': z} for z in ZONES]}
+    blocs = [biz]
+    if faq:
+        blocs.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': html.unescape(plain(q)), 'acceptedAnswer': {'@type': 'Answer', 'text': html.unescape(plain(a))}} for q, a in faq]})
+    return ''.join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for b in blocs)
+
+# Pied de page et page « L'entreprise » : les pages de campagne publiées sous potentieel.fr/tonio-renov/.
+PRESTATIONS = [('couvreur', 'Fuite et réparation de toiture'), ('refection-toiture', 'Réfection de toiture et charpente'),
+               ('entretien', 'Nettoyage de toiture'), ('ravalement', 'Ravalement et peinture de façade'),
+               ('nettoyage-facade', 'Nettoyage de façade'), ('peinture-interieure', 'Peinture intérieure')]
+FOOT_TAG = "Toiture, façade &amp; peinture · Boucau"
+FOOT_TXT = ("Artisan couvreur et peintre basé à Boucau depuis 2009 : réparation, réfection et nettoyage de toiture, charpente, "
+            "façade et peinture intérieure, sur la Côte Basque et le sud des Landes. Devis gratuit, garantie décennale.")
+
 def grand(src):
     """data-full = version 1000 px de la photo (img/galerie-real-…) pour la fenêtre d'agrandissement, si elle existe."""
     nom = src.rsplit('/', 1)[-1]
@@ -1107,13 +1152,17 @@ def grand(src):
         return f' data-full="/img/galerie-real-{nom}"'
     return ''
 
+def _full(src): return grand(src) or f' data-full="{src}"'
+
 def gal_li(g):
-    """Une carte de la galerie. ('PAIRE', [(src, alt, étiquette) × 2], légende) = avant / après côte à côte."""
+    """Une carte de la galerie. (src, légende[, étiquette[, alt]]) ; ('PAIRE', [(src, alt, étiquette) × 2], légende) = avant / après côte à côte.
+    01/12 : 4e élément facultatif = alt qui décrit la photo (sinon la légende) ; versions WebP + srcset ; data-full = grande version."""
     if g[0] == 'PAIRE':
-        moities = ''.join(f'<div class="gal-moitie"><img src="/{src}" alt="{alt}" loading="lazy" decoding="async"><span class="ba-tag">{tag}</span></div>' for src, alt, tag in g[1])
+        moities = ''.join(f'<div class="gal-moitie">{pic("/" + src, alt, TAILLES_PAIRE, extra=_full("/" + src))}<span class="ba-tag">{tag}</span></div>' for src, alt, tag in g[1])
         return f'      <li class="gal-pair">{moities}<figcaption>{g[2]}</figcaption></li>' + chr(10)
-    tag = f'<span class="ba-tag">{g[2]}</span>' if len(g) > 2 else ''
-    return f'      <li><img src="/{g[0]}" alt="{g[1]}" loading="lazy" decoding="async">{tag}<figcaption>{g[1]}</figcaption></li>' + chr(10)
+    tag = f'<span class="ba-tag">{g[2]}</span>' if len(g) > 2 and g[2] else ''
+    alt = g[3] if len(g) > 3 and g[3] else g[1]
+    return f'      <li>{pic("/" + g[0], alt, TAILLES_GAL, extra=_full("/" + g[0]))}{tag}<figcaption>{g[1]}</figcaption></li>' + chr(10)
 
 def render(p):
     s = SITE
@@ -1125,9 +1174,9 @@ def render(p):
     h1_style = f' style="--n:{n:.0f}"' if n else ''
     h1_cls = (' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
     h1 = f'<h1{h1_cls}{h1_style} aria-label="{p.get("h1_label") or plain(p["h1"])}">{h1_inner}</h1>'
-    trust = [("award", "Plus de 500 chantiers", "sur la Côte Basque"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),
-             ("shield", "Assurance RC Pro", "artisan assuré"), ("award", "Certifié RGE", "qualification reconnue"), p.get('last_trust')]
-    trust[0] = ("home", trust[0][1], trust[0][2])
+    # 01/12/2026 : ni « 500 chantiers » ni « RGE » (promesses non prouvées, adspolicy 6020955), même en repli.
+    trust = [("home", "Artisan depuis 2009", "basé à Boucau"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),
+             ("shield", "Assurance RC Pro", "artisan assuré")] + ([p['last_trust']] if p.get('last_trust') else [])
     if p.get('band'): trust = p['band']
     proof = ''.join(f'<span>{ic(i)}{t}</span>' for i, t in p.get('proof', [("check", "Visite gratuite"), ("shield", "Sans engagement")]))
     rarete = '' if p.get('rarete') is False else '<p class="rarete reveal on-dark" style="--d:1.5"><em>Tonio prend 6 à 8 nouveaux chantiers par mois pour garder la qualité, pas à la chaîne.</em></p>'
@@ -1138,9 +1187,13 @@ def render(p):
     # 12 emplacements (6 colonnes × 2) : les photos tournent en boucle s'il y en a moins.
     if p.get('ring'):
         ph = [(('' if r[0].startswith('/') else '/') + r[0], r[1], r[2] if len(r) > 2 else '') for r in p['ring']]
+        # 01/12 (G2) : seule la 1re colonne se charge tout de suite (et en priorité s'il n'y a pas de photo de fond), le reste en différé.
+        def anneau_attrs(c, k):
+            if c == 0 and k == 0: return ('fetchpriority="high" ' if p.get('fond') else '') + 'decoding="async" draggable="false"'
+            return ('' if c == 0 else 'loading="lazy" ') + 'decoding="async" draggable="false"'
         cols = ''.join(
             f'<div class="ring3d-col" style="--a:{c * 30}deg">'
-            + ''.join(f'<div class="ring3d-v"><img src="{ph[(c + 6 * k) % len(ph)][0]}" alt="{ph[(c + 6 * k) % len(ph)][1]}"{grand(ph[(c + 6 * k) % len(ph)][0])} decoding="async" draggable="false">' + (f'<span class="ba-tag">{ph[(c + 6 * k) % len(ph)][2]}</span>' if ph[(c + 6 * k) % len(ph)][2] else '') + '</div>' for k in (0, 1))
+            + ''.join(f'<div class="ring3d-v">{pic(ph[(c + 6 * k) % len(ph)][0], ph[(c + 6 * k) % len(ph)][1], TAILLES_ANNEAU, attrs=anneau_attrs(c, k), extra=grand(ph[(c + 6 * k) % len(ph)][0]))}' + (f'<span class="ba-tag">{ph[(c + 6 * k) % len(ph)][2]}</span>' if ph[(c + 6 * k) % len(ph)][2] else '') + '</div>' for k in (0, 1))
             + '</div>' for c in range(6))
         ring_in = f'<div class="ring3d"><div class="ring3d-scene"><div class="ring3d-rot">{cols}</div></div></div>'
         band_html = '' if p.get('ring_hero') else f'<section class="ring-sec" aria-label="Chantiers réalisés par Tonio">{ring_in}</section>'
@@ -1156,9 +1209,11 @@ def render(p):
         revs.append(f'<figure class="rev{big}">{stars()}<blockquote class="rev-q">« {r["q"]} »</blockquote><button type="button" class="rev-more" hidden>Lire la suite</button><figcaption class="rev-who"><span class="rev-av">{r["i"]}</span><span><b>{r["n"]}</b><small>{r["v"]}</small></span></figcaption></figure>')
     f = p['form']
     prog = '<i></i>' * 6
-    # Mobile : 7 questions visibles, les autres derrière « Voir les autres questions » (la section tient dans un écran)
-    faq = ''.join(('<details class="faq-cache">' if k >= 7 else '<details>') + f'<summary>{q}{ic("plus")}</summary><p>{a}</p></details>' for k, (q, a) in enumerate(p['faq']))
-    faq_plus = f'<button type="button" class="faq-plus">Voir les {len(p["faq"]) - 7} autres questions</button>' if len(p['faq']) > 7 else ''
+    # 01/12/2026 (audit B1/G6) : question + 1re phrase de la réponse visibles, la suite dans le dépliant.
+    # Mobile : 8 questions visibles, les autres derrière « Voir les autres questions ».
+    faq = faq_html(p['faq'])
+    reste = len(p['faq']) - FAQ_VISIBLES
+    faq_plus = f'<button type="button" class="faq-plus">{"Voir la dernière question" if reste == 1 else f"Voir les {reste} autres questions"}</button>' if reste > 0 else ''
     zones = ''.join(f'<li class="{"base" if z=="Boucau" else ""}">{ic("pin")}{z}</li>' for z in ZONES)
     def rangee(villes, sens):
         lis = ''.join(f'<li class="{"base" if z == "Boucau" else ""}" data-ville="{z}">{ic("pin")}{z}</li>' for z in villes)
@@ -1223,7 +1278,7 @@ def render(p):
             # elle passe juste au-dessus du formulaire (mobile : entre l'anneau de photos et le formulaire).
             avis_l = (f'<p class="google-badge form-avis fade" style="--d:3">'
                       '<span class="g-logo" aria-hidden="true"><b style="color:#4285F4">G</b><b style="color:#DB4437">o</b><b style="color:#F4B400">o</b><b style="color:#4285F4">g</b><b style="color:#0F9D58">l</b><b style="color:#DB4437">e</b></span>'
-                      f'{stars()}<span><b>5/5</b> · <b>{p.get("avis", "23")} avis</b></span></p>')
+                      f'{stars()}<span><b>5/5</b> · <b>{p.get("avis", str(len(AVIS_GOOGLE)))} avis</b></span></p>')
             return f'''<div class="hero-form" id="{ident}">
       {avis_l}
       {corps}
@@ -1232,6 +1287,7 @@ def render(p):
             return f'''<section class="sec sec-light devis" id="{ident}">
   <div class="wrap">
     {corps}
+    <p class="alt-call form-note">{s['prenom_rappel']} vous rappelle lui-même sous 24 h, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
     <p class="alt-call">Vous préférez en parler ? Appelez-nous au <a href="{tel}">{s['phone']}</a></p>
   </div>
 </section>'''
@@ -1244,12 +1300,23 @@ def render(p):
   <div class="wrap">
     <div class="sec-head center">{titre}<p class="lead">{f['sub']}{f'<br><span class="offre-fin">Offre valable jusqu’au {fin}.</span>' if p.get('offre_mois') else ''}</p></div>
     {corps}
+    <p class="alt-call form-note">{s['prenom_rappel']} vous rappelle lui-même sous 24 h, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
     <p class="alt-call">Vous préférez en parler ? Appelez-nous au <a href="{tel}">{s['phone']}</a></p>
   </div>
 </section>'''
 
     # Le formulaire du haut est dans le hero : texte et boutons à gauche, formulaire à droite
     # sur ordinateur ; en dessous du titre et des boutons d'appel sur mobile.
+    # 01/12 (G1) : photo de fond du hero = LCP. Préchargée en WebP à la taille de l'écran ; rien à précharger sur fond uni.
+    if p.get('fond'): preload_hero = ''
+    elif srcset(p['img']): preload_hero = f'<link rel="preload" as="image" type="image/webp" imagesrcset="{srcset(p["img"])}" imagesizes="100vw" fetchpriority="high">\n'
+    else: preload_hero = f'<link rel="preload" as="image" href="{p["img"]}" fetchpriority="high">\n'
+    kw_html = kw_sections(p)
+    # Navigation légère (A5/G7, billet Google du 05/02/2025) : ancres de la page, sans 2e bouton d'appel.
+    nav = [('#prestations', 'Prestations', 'tn-plus')] if 'id="prestations"' in kw_html else []
+    nav += [('#photos', 'Réalisations', 'tn-plus'), ('#avis', 'Avis', ''), ('#zone', 'Zone', 'tn-moyen'), ('#faq', 'FAQ', ''), ('#devis-bas', 'Contact', 'tn-plus')]
+    topnav = '<nav class="topnav" aria-label="Sur cette page">' + ''.join(f'<a{_cls(c)} href="{h}">{t}</a>' for h, t, c in nav) + '</nav>'
+    presta = ''.join(f'<li><a href="/{d}/"' + (' aria-current="page"' if p['path'] == f'/{d}/' else '') + f'>{t}</a></li>' for d, t in PRESTATIONS)
     devis_haut = devis_bloc('haut', f['t'], 'devis', hero=True)
     devis_bas = devis_bloc('bas', h2(f['t2']), 'devis-bas')
 
@@ -1284,7 +1351,7 @@ gtag('config', 'AW-18220615555');
 <meta property="og:image" content="{s['base']}{p['img']}">
 <link rel="canonical" href="{s['base']}{p['path']}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preload" as="image" href="{p['img']}" fetchpriority="high">
+{preload_hero}{jsonld(p, s['base'] + p['path'], p['faq'])}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
@@ -1302,11 +1369,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- Barre du haut retirée le 22/11/2026 (Emrick) : le H1 et le formulaire remontent. -->
 
 <!-- 25/11/2026 (Emrick) : l'entreprise dans une petite barre blanche en haut (non collante), pour séparer du hero. -->
-<header class="topbar"><div class="topbar-in"><a class="brand topbar-brand" href="#top" aria-label="{s['name']}, artisan à Boucau depuis 2009">{mark(False)}<span><b>{s['name']}</b><small>Artisan à Boucau depuis 2009</small></span></a></div></header>
+<!-- 01/12/2026 (audit niveau de qualité A5) : logo = lien vers la page « L'entreprise » (/tonio-renov/), + petites ancres de la page. À VALIDER PAR EMRICK. -->
+<header class="topbar"><div class="topbar-in"><a class="brand topbar-brand" href="/" aria-label="{s['name']}, artisan à Boucau depuis 2009">{mark(False)}<span><b>{s['name']}</b><small>Artisan à Boucau depuis 2009</small></span></a>{topnav}</div></header>
 
 <main id="top"{' class="form-bleu"' if p.get('form_bleu') else ''}>
 <section class="hero{(' fond-uni fond-' + p['fond']) if p.get('fond') else ''}">
-  {'' if p.get('fond') else f'<div class="hero-bg"><img src="{p["img"]}" alt="{p["alt"]}" width="1024" height="1024" fetchpriority="high" decoding="async" style="--pos:{p["pos"]}"></div>'}
+  {'' if p.get('fond') else '<div class="hero-bg">' + pic(p["img"], p["alt"], '100vw', attrs='width="1024" height="1024" fetchpriority="high" decoding="async"', extra=f' style="--pos:{p["pos"]}"') + '</div>'}
   <div class="hero-in">
     <div class="hero-copy">
       {h1}
@@ -1343,7 +1411,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <section class="sec sec-light zone-sec" id="zone" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-head center">{zone_h2}<p class="lead"><strong>Artisan local</strong> : pas d'intermédiaire, pas de sous-traitance. On connaît les toitures et les façades du secteur, exposées au vent et aux embruns.</p></div>
+    <div class="sec-head center">{zone_h2}<p class="lead">{p.get('zone_lead', "<strong>Artisan local</strong> : pas d'intermédiaire, pas de sous-traitance. On connaît les toitures et les façades du secteur, exposées au vent et aux embruns.")}</p></div>
     <form class="ville-cherche" data-prenom="Tonio" role="search" action="#" autocomplete="off">
       <label class="sr-only" for="ville-q">Chercher ma ville</label>
       {ic("search", "vc-ic")}<input id="ville-q" type="search" placeholder="Chercher ma ville" enterkeyhint="search" spellcheck="false">
@@ -1354,19 +1422,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 {devis_bas}
 <!-- Sections score de qualité (mots-clés de la campagne) : toujours sous le dernier formulaire. -->
-<section class="sec sec-dark faq-sec">
+<section class="sec sec-dark faq-sec" id="faq">
   <div class="wrap">
     <div class="sec-head center">{faq_h2}<p class="lead reveal" style="--d:1">Une autre question ? Appelez-nous au <a href="{tel}"><strong>{s['phone']}</strong></a>.</p></div>
     <div class="faq-list">{faq}</div>{faq_plus}
   </div>
 </section>
-{kw_sections(p)}</main>
+{kw_html}</main>
 
 <footer>
   <div class="wrap foot">
-    <div><a class="brand" href="#top">{mark()}<span><b>{s['name']}</b><small>Toiture &amp; façade · Boucau</small></span></a><p>Artisan basé à Boucau, spécialisé en entretien de toiture et en peinture, intervenant sur Bayonne, la Côte Basque et les Sud-Landes. Intervention rapide, devis gratuit, garantie décennale.</p></div>
-    <div><h4>Contact</h4><ul><li><a class="tel-foot" href="{tel}">{s['phone']}</a></li><li><a href="mailto:{s['email']}">{s['email']}</a></li><li>Boucau (64), Pays basque</li></ul></div>
-    <div><h4>Prestations</h4><ul><li>Démoussage de toiture</li><li>Traitement hydrofuge</li><li>Entretien de toiture</li><li>Ravalement &amp; peinture de façade</li></ul></div>
+    <div><a class="brand" href="#top">{mark()}<span><b>{s['name']}</b><small>{p.get('foot_tag', FOOT_TAG)}</small></span></a><p>{p.get('foot_txt') or p.get('foot_p') or FOOT_TXT}</p></div>
+    <div><h4>Contact</h4><ul class="foot-liens"><li><a class="tel-foot" href="{tel}">{s['phone']}</a></li><li><a href="mailto:{s['email']}">{s['email']}</a></li><li><a href="/">L'entreprise</a></li><li>Boucau (64), Pays basque</li></ul></div>
+    <nav aria-label="Prestations"><h4>Prestations</h4><ul class="foot-liens">{presta}<li><a href="/devis/">Tous nos travaux, devis gratuit</a></li></ul></nav>
   </div>
   <div class="wrap foot-bottom"><span>© 2026 {s['name']} — Tous droits réservés</span><span class="foot-legal"><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a><a href="https://toniorenov.fr">toniorenov.fr</a></span><span class="foot-id">{s['legal_nom']}, {s['legal_forme']} · SIRET {s['siret'].replace(' ', '&nbsp;')} · {s['adresse']}</span></div>
 </footer>
@@ -1476,7 +1544,71 @@ PAGES_POTENTIEEL = ['couvreur', 'refection-toiture', 'entretien', 'ravalement', 
 
 def prefixer(page):
     page = re.sub(r'(\s(?:href|src|data-full|action|poster)=")/(?!/)', r'\1' + PREFIXE + '/', page)
-    return page.replace('href="' + PREFIXE + '/"', 'href="' + PREFIXE + '/devis/"')   # pas de page d'accueil sous /tonio-renov/
+    # srcset / imagesrcset : chaque URL de la liste
+    page = re.sub(r'(\s(?:srcset|imagesrcset)=")([^"]*)"',
+                  lambda m: m.group(1) + re.sub(r'(^|,\s*)/(?!/)', lambda n: n.group(1) + PREFIXE + '/', m.group(2)) + '"', page)
+    # 01/12/2026 : /tonio-renov/ n'est plus redirigé vers /devis/ : c'est la page « L'entreprise » (page_entreprise()).
+    return page
+
+def page_entreprise():
+    """Page « L'entreprise » publiée à potentieel.fr/tonio-renov/ (01/12/2026, audit A5/G7) : le logo et le pied de page
+    des LP y mènent (page qui répond 200 et présente l'entreprise). Rien d'inventé : identité légale, prestations, zone."""
+    s = SITE
+    tel = f'<a href="tel:{s["tel"]}">{s["phone"]}</a>'
+    mail = f'<a href="mailto:{s["email"]}">{s["email"]}</a>'
+    liens = ''.join(f'<li><a href="/{d}/">{t}</a></li>' for d, t in PRESTATIONS)
+    villes = ', '.join(ZONES[:-1]) + ' et ' + ZONES[-1]
+    url = s['base'] + '/'
+    corps = f'''<p>{s['name']} est l’entreprise de {s['legal_nom']}, artisan installé à Boucau (64) depuis 2009. Tonio vient lui-même voir vos travaux, fait le devis et réalise le chantier : toiture, charpente, façade et peinture, sur la Côte Basque et le sud des Landes.</p>
+<h2>Nos prestations</h2>
+<ul>{liens}<li><a href="/devis/">Tous nos travaux : demander un devis gratuit</a></li></ul>
+<h2>Où intervient Tonio ?</h2>
+<p>{villes}.</p>
+<h2>Nous contacter</h2>
+<p>Téléphone : {tel} · E-mail : {mail}<br>Adresse : {s['adresse']}</p>
+<p>Devis gratuit. Travaux couverts par la garantie décennale et l’assurance RC Pro.</p>
+<h2>Informations légales</h2>
+<p>{s['legal_nom']}, {s['legal_forme']} · SIREN {s['siren']} · SIRET {s['siret']}. Voir les <a href="/mentions-legales/">mentions légales</a> et la page <a href="/confidentialite/">confidentialité</a>.</p>'''
+    page = page_legale(f"{s['name']}, artisan couvreur et peintre à Boucau", corps)
+    page = page.replace('<meta name="robots" content="noindex, follow">',
+                        '<meta name="description" content="' + s['name'] + ', artisan à Boucau depuis 2009 : réparation, réfection et nettoyage de toiture, charpente, façade et peinture intérieure sur la Côte Basque et le sud des Landes. Devis gratuit, garantie décennale.">\n'
+                        f'<link rel="canonical" href="{url}">\n' + jsonld(None, url), 1)
+    page = page.replace(f"<title>{s['name']}, artisan couvreur et peintre à Boucau · {s['name']}</title>", f"<title>{s['name']} · artisan couvreur et peintre à Boucau</title>", 1)
+    return typo_fr(page)
+
+# Plan du site de potentieel.fr : bloc Tonio entre deux repères (le blog réécrit le sien de la même façon).
+SITEMAP = os.path.join(os.path.dirname(POTENTIEEL), 'sitemap.xml')
+def sitemap_potentieel():
+    if not os.path.exists(SITEMAP): print('sitemap.xml absent, sauté'); return
+    import datetime
+    jour = datetime.date.today().isoformat()
+    urls = [''] + [d + '/' for d, _ in PRESTATIONS] + ['devis/']
+    bloc = '  <!-- tonio-renov:debut -->\n' + ''.join(
+        f'  <url>\n    <loc>{SITE["base"]}/{u}</loc>\n    <lastmod>{jour}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{"0.5" if u else "0.4"}</priority>\n  </url>\n' for u in urls) + '  <!-- tonio-renov:fin -->\n'
+    sm = open(SITEMAP, encoding='utf-8').read()
+    if '<!-- tonio-renov:debut -->' in sm:
+        sm = re.sub(r'  <!-- tonio-renov:debut -->.*?<!-- tonio-renov:fin -->\n', lambda m: bloc, sm, flags=re.S)
+    else:
+        sm = sm.replace('</urlset>', bloc + '</urlset>', 1)
+    open(SITEMAP, 'w', encoding='utf-8').write(sm)
+    print('sitemap.xml : bloc tonio-renov à jour (' + str(len(urls)) + ' URL)')
+
+def controle_promesses(nom, page):
+    """G9/A4 : une même page ne doit pas dire deux choses différentes sur la garantie ou le délai. Alerte au build
+    (texte visible + title + meta, sans scripts ni styles). Mettre STRICT = True pour bloquer le build."""
+    t = re.sub(r'(?s)<script.*?</script>|<style.*?</style>', ' ', page)
+    t = html.unescape(re.sub(r'<(?:title|meta)[^>]*?(?:content="([^"]*)")?[^>]*>', lambda m: ' ' + (m.group(1) or '') + ' ', t))
+    t = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', t)).replace('\u00a0', ' ')
+    pb = []
+    if re.search(r'garantie à vie|garantie[^.]{0,25}à vie', t, re.I) and re.search(r'(reprise|garantie|garanti)[^.]{0,40}\b2 ans\b', t, re.I):
+        pb.append('« garantie à vie » et une garantie de « 2 ans »')
+    if re.search(r'(intervention|intervient|intervenir|passe|déplace)[^.]{0,40}sous 24 ?h', t, re.I) and re.search(r'(intervention|intervient|intervenir|passe|déplace)[^.]{0,40}(sous|souvent sous) 48 ?h', t, re.I):
+        pb.append('intervention « sous 24 h » et « sous 48 h »')
+    for x in pb:
+        msg = f'PROMESSES CONTRADICTOIRES sur {nom} : {x}'
+        if STRICT: raise SystemExit(msg)
+        print('  ATTENTION', msg)
+STRICT = False
 
 def publier_potentieel():
     import shutil
@@ -1486,10 +1618,12 @@ def publier_potentieel():
         src = os.path.join(ROOT, d, 'index.html'); dst = os.path.join(POTENTIEEL, d, 'index.html')
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         open(dst, 'w', encoding='utf-8').write(prefixer(open(src, encoding='utf-8').read()))
+    open(os.path.join(POTENTIEEL, 'index.html'), 'w', encoding='utf-8').write(prefixer(page_entreprise()))
+    sitemap_potentieel()
     for f in ('favicon.svg', 'roof.jpg', 'facade.jpg'):
         shutil.copy2(os.path.join(ROOT, f), os.path.join(POTENTIEEL, f))
     shutil.copytree(os.path.join(ROOT, 'img'), os.path.join(POTENTIEEL, 'img'), dirs_exist_ok=True)
-    print('copié sous', POTENTIEEL, ':', ', '.join(PAGES_POTENTIEEL))
+    print('copié sous', POTENTIEEL, ':', ', '.join(PAGES_POTENTIEEL), "+ index.html (L'entreprise)")
 
 if __name__ == '__main__':
     for p in PAGES:
@@ -1498,8 +1632,10 @@ if __name__ == '__main__':
         if d and d.get('desc'): p['desc'] = d['desc']
         target = os.path.join(ROOT, p['out'])
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        open(target, 'w', encoding='utf-8').write(avec_dims(typo_fr(mois_courant(render(p)))))
+        page = avec_dims(typo_fr(mois_courant(render(p))))
+        open(target, 'w', encoding='utf-8').write(page)
         print('écrit', p['out'], f'{os.path.getsize(target)//1024} Ko')
+        if p['out'].split('/')[0] in PAGES_POTENTIEEL: controle_promesses(p['out'], page)
     fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/>'
            '<g transform="translate(4 15) scale(.0968)"><g transform="translate(-395 -438)">'
            '<polygon fill="#152c48" points="704,442 1008,695 934,695 704,505 476,695 400,695 505,607 505,514 562,514 562,558"/>'

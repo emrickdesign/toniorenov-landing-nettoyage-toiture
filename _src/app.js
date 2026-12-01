@@ -318,8 +318,12 @@
     } catch (e) {}
   }
 
-  /* 1. Page vue */
-  send('pageview', { title: document.title });
+  /* 1. Page vue. 01/12/2026 (audit vitesse G4) : envoyée quand le navigateur est libre (au plus tard 3 s),
+     pour ne pas concurrencer l'affichage ; si on quitte la page avant, elle part juste avant page_exit. */
+  var VUE_SENT = false;
+  function vue(beacon) { if (VUE_SENT) return; VUE_SENT = true; send('pageview', { title: document.title }, beacon); }
+  if ('requestIdleCallback' in window) requestIdleCallback(function () { vue(); }, { timeout: 3000 });
+  else setTimeout(function () { vue(); }, 1500);
 
   /* 2. Scroll : 10 paliers de 10% pour voir précisément jusqu'où on descend */
   var SEUILS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
@@ -466,6 +470,7 @@
   function partir(cause) {
     if (EXIT_SENT) return;
     EXIT_SENT = true;
+    vue(true);
     send('page_exit', {
       cause: cause || 'unload',
       time_on_page_s: Math.round((Date.now() - START) / 1000),
@@ -740,31 +745,8 @@
   input.form && input.form.addEventListener('submit', function (e) { e.preventDefault(); maj(); input.blur(); });
 })();
 
-/* ---------- Carte des communes : « Voir plus » ouvre la fiche de la ville, un clic à côté la ferme ---------- */
-(function () {
-  var cartes = document.querySelectorAll('.carte'); if (!cartes.length) return;
-  function fermer(c) {
-    c.querySelectorAll('.carte-pop').forEach(function (p) { p.hidden = true; });
-    c.querySelectorAll('.carte-lab').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
-  }
-  cartes.forEach(function (c) {
-    c.querySelectorAll('.carte-lab').forEach(function (b) {
-      b.setAttribute('aria-expanded', 'false');
-      b.addEventListener('click', function (e) {
-        e.stopPropagation();
-        var p = document.getElementById(b.getAttribute('aria-controls')), ouvert = p && !p.hidden;
-        fermer(c);
-        if (p && !ouvert) { p.hidden = false; b.setAttribute('aria-expanded', 'true'); var x = p.querySelector('.pop-x'); if (x) x.focus({ preventScroll: true }); }
-      });
-    });
-    c.querySelectorAll('.carte-pop').forEach(function (p) {
-      p.addEventListener('click', function (e) { e.stopPropagation(); });
-      var x = p.querySelector('.pop-x'); if (x) x.addEventListener('click', function () { fermer(c); });
-    });
-  });
-  document.addEventListener('click', function () { cartes.forEach(fermer); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cartes.forEach(fermer); });
-})();
+/* Carte des communes : depuis le 01/12/2026, les fiches de ville sont visibles sous la carte et « Voir plus » est un
+   simple lien d'ancre (#ville-…) : plus de popup, plus de JS. */
 
 /* ---------- FAQ : « Voir les autres questions » (mobile) ---------- */
 (function () {

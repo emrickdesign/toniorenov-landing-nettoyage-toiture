@@ -968,3 +968,63 @@ html.lb-ouvert,html.lb-ouvert body{overflow:hidden}
    y compris sur ordinateur (où le hero est aligné à gauche) ; en lignes souples, jamais en grille 2 colonnes. */
 .hero-proof.proof-centre{display:flex;flex-wrap:wrap;justify-content:center;text-align:center}
 @media(min-width:1060px){.hero-proof.proof-centre,.hero-proof.proof-centre:has(span:nth-child(4)){display:flex;justify-content:center;gap:10px 22px}}
+
+/* =====================================================================
+   01/12/2026 : audit niveau de qualité Google Ads (gabarit commun, RAPPORT-QS-PAGE.md)
+   ===================================================================== */
+/* Photos en <picture> (versions WebP) : le <picture> ne crée pas de boîte, les règles sur img restent valables */
+picture{display:contents}
+/* Anneau du hero : hauteur réservée avant que app.js pose --e (évite le décalage au chargement, G2) */
+.ring-hero{--e:.39}
+@media(min-width:1060px){.ring-hero{--e:.75}}
+
+/* Barre du haut : logo vers « L'entreprise » + petites ancres de la page (A5/G7). Non collante, pas de 2e bouton d'appel. */
+.topbar-in{justify-content:space-between;gap:12px}
+.topnav{display:flex;align-items:center;gap:0 18px;font-size:.8125rem;font-weight:600;white-space:nowrap;min-width:0}
+.topnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--texte);text-decoration:none}
+.topnav a:hover{color:var(--tuile-fonce);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:759px){.topbar-in{justify-content:space-between}.topnav{gap:0 12px}.topnav .tn-plus{display:none}}
+@media(max-width:389px){.topnav .tn-moyen{display:none}}
+@media(max-width:339px){.topnav{display:none}.topbar-in{justify-content:center}}
+
+/* FAQ : question + 1re phrase visibles, la suite dans le dépliant (B1/G6) */
+.faq-t{display:block;min-width:0}
+.faq-q{margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+.faq-chapo{display:block;margin-top:6px;font-weight:400;font-size:.9375rem;letter-spacing:0;line-height:1.5;color:var(--texte-2)}
+.sec-dark .faq-chapo{color:rgba(255,255,255,.78)}
+.faq-sec summary{align-items:flex-start}
+.faq-sec summary .ic{flex:none;margin-top:2px}
+.faq-item{border-top:1px solid var(--ciel-2);padding:16px 0}
+.faq-item:last-child{border-bottom:1px solid var(--ciel-2)}
+.sec-dark .faq-item{border-color:rgba(255,255,255,.14)}
+.faq-item .faq-q{font-weight:700;font-size:1.0313rem;letter-spacing:-.015em;line-height:1.3}
+.faq-list:not(.tout) .faq-cache{display:none}
+@media(min-width:1060px){.faq-list .faq-cache{display:block!important}.faq-sec .faq-list>:nth-last-child(2){border-bottom:1px solid rgba(255,255,255,.14)}}
+
+/* Sections de mots-clés visibles (modes « liste », « liste-sombre », « carte ») sur fond foncé */
+.sec-dark .sign,.sec-nuit .sign{border-color:rgba(255,255,255,.14)}
+.sec-dark .sign h3,.sec-nuit .sign h3{color:#fff}
+.sec-dark .sign p,.sec-nuit .sign p{color:rgba(255,255,255,.8)}
+.sec-dark .sign-ic{background:rgba(255,255,255,.1);color:#ffcf4a}
+.sec-nuit .sign-ic{background:#10314f;color:#ffcf4a}
+/* Carte des villes : fiches visibles sous la carte, « Voir plus » = lien vers la fiche */
+a.carte-lab{text-decoration:none}
+.carte-fiches{grid-column:1/-1;width:100%}
+.carte-fiches .sign{scroll-margin-top:16px}
+/* Mode « etapes » : « comment on intervient », même composant que l'ancienne méthode */
+.kw-etapes .steps{margin-top:clamp(28px,4vw,48px)}
+.kw-etapes .steps::after{display:none}
+
+/* Formulaire du bas : qui rappelle, sous quel délai, à quoi servent les données (B2) */
+.alt-call.form-note{max-width:52ch;margin-inline:auto;font-size:.875rem;line-height:1.45}
+.alt-call.form-note a{color:var(--texte-2);font-weight:600;text-decoration:underline;white-space:normal}
+
+/* Pied de page : liens vers les prestations, zones tactiles de 48 px (B4/G8) */
+.foot ul.foot-liens{gap:0}
+.foot ul.foot-liens a,.foot-legal a{display:inline-flex;align-items:center;min-height:48px}
+.foot ul.foot-liens li:not(:has(a)){padding-block:12px}
+.foot a[aria-current="page"]{color:#fff;font-weight:700}
+/* Contrastes relevés par Lighthouse (G8) */
+.foot-id{color:rgba(255,255,255,.62)}
+.sec-nuit .lead strong,.sec-nuit .lead a{color:#fff}
+.zone-sec .lead strong{color:var(--marine)}

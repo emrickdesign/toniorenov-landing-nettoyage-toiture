@@ -1,30 +1,46 @@
 {
- "title": "Couvreur Bayonne, Anglet : réparation toiture, fuite · Tonio Rénov'",
- "desc": "Réparation toiture et recherche de fuite toiture à Bayonne, Anglet, Biarritz, Boucau : devis gratuit, prix tenu, reprise gratuite 2 ans si la fuite revient.",
+ "title": "Couvreur Bayonne, Anglet : fuite, réparation toiture · Tonio Rénov'",
+ "desc": "Couvreur à Boucau pour Bayonne, Anglet, Biarritz : fuite de toiture, tuile cassée, gouttière zinc. Intervention sous 24 h, devis gratuit, réparation garantie à vie.",
  "sections": [
   {
-   "h2": "Un couvreur de Boucau pour toute la Côte Basque",
-   "lead": "Tonio Rénov' est basé à Boucau et se déplace lui-même. À Bayonne, Anglet ou Biarritz, ce sont les mêmes conditions : <strong>devis gratuit</strong> et prix tenu.",
+   "h2": "Couvreur à Bayonne, Anglet, Biarritz et alentours",
+   "lead": "Tonio est <strong>artisan couvreur</strong> à Boucau depuis 2009 et se déplace lui-même dans le Pays basque (64) et le sud des Landes. Partout, les mêmes conditions : devis gratuit, prix tenu, intervention sous 24 h en cas de fuite.",
    "items": [
     {
-     "q": "À Bayonne, à quelques minutes de Boucau",
-     "a": "Bayonne est à quelques minutes de Boucau, la base de Tonio. Il y intervient pour les tuiles, le faîtage et les gouttières, et comme il est couvreur zingueur, il soude aussi le zinc. Une fuite passe en priorité. Le devis est gratuit et fait sur place."
+     "q": "Couvreur à Bayonne, à quelques minutes de Boucau",
+     "a": "Bayonne est à quelques minutes de Boucau, la base de Tonio. Il y répare les tuiles, le faîtage et les solins. Comme il est aussi zingueur, il reprend les gouttières, les chéneaux et les noues en zinc. Une fuite de toiture à Bayonne passe en priorité."
     },
     {
-     "q": "À Anglet, sans intermédiaire",
-     "a": "Tonio vient lui-même, pour les maisons comme pour les résidences : fuite, tuiles déplacées, gouttières. Il n'y a pas d'intermédiaire entre vous et lui. Il cherche l'origine de la fuite, prend des photos avant et après, tient le prix du devis et reprend gratuitement pendant 2 ans si la fuite revient."
+     "q": "Couvreur à Anglet, sans intermédiaire",
+     "a": "Maisons ou résidences, Tonio vient lui-même : fuite, tuiles déplacées, gouttières. Il cherche l'origine de la fuite, prend des photos avant et après, tient le prix du devis, et sa réparation est garantie à vie : si la fuite revient, il revient gratuitement."
     },
     {
-     "q": "À Biarritz, des toitures exposées au vent",
+     "q": "Couvreur à Biarritz, des toits exposés au vent",
      "a": "Les toitures de Biarritz prennent le vent et les embruns de plein fouet, et une tuile déplacée suffit à faire entrer l'eau. En cas de fuite, Tonio monte voir, trouve l'origine et chiffre la réparation sur place. Le devis est gratuit et détaillé, ligne par ligne."
     },
     {
-     "q": "À Boucau, la base de Tonio",
-     "a": "Tonio est un artisan couvreur du quartier, joignable directement, qui connaît les toitures du secteur. Pour un devis, une fuite ou une réparation, c'est lui qui décroche et lui qui vient."
+     "q": "Artisan couvreur à Boucau, la base de Tonio",
+     "a": "Tonio est un artisan couvreur du quartier, joignable directement, qui connaît les toitures du secteur. C'est aussi d'ici qu'il part vers Tarnos et Ondres, juste de l'autre côté de la limite des Landes."
     },
     {
-     "q": "Un couvreur près de chez vous",
-     "a": "Basé à Boucau, Tonio intervient à Bayonne, Anglet, Biarritz, Bidart, Saint-Jean-de-Luz et dans le Sud-Landes. C'est un artisan du coin, pas une plateforme."
+     "q": "Couvreur à Bidart et Guéthary",
+     "a": "Entre Biarritz et Saint-Jean-de-Luz, les toits prennent les embruns et les coups de vent d'ouest. Tonio contrôle d'abord les tuiles de rive et le faîtage, les premiers à bouger, et vous envoie les photos avant de chiffrer."
+    },
+    {
+     "q": "Couvreur à Saint-Jean-de-Luz et Urrugne",
+     "a": "Beaucoup de maisons y sont couvertes en tuiles canal posées à l'ancienne. Une tuile canal qui glisse suffit à faire entrer l'eau : Tonio la recale ou la remplace à l'identique, sans toucher au reste si le toit est sain."
+    },
+    {
+     "q": "Couvreur à Hendaye",
+     "a": "Jusqu'à Hendaye, Tonio vient faire le devis gratuitement sur place. Pour une fuite, il met d'abord la maison hors d'eau si la pluie approche, puis il répare."
+    },
+    {
+     "q": "Couvreur à Capbreton et Labenne",
+     "a": "Côté Landes, les aiguilles de pin bouchent les gouttières et les noues. L'eau déborde alors sous les tuiles ou coule le long du mur. Tonio dégage, reprend le zinc si besoin et vous montre les photos."
+    },
+    {
+     "q": "Un couvreur autour de chez vous",
+     "a": "Basé à Boucau, Tonio intervient à Bayonne, Anglet, Biarritz, Bidart, Saint-Jean-de-Luz, Hendaye, Tarnos, Ondres, Labenne et Capbreton. C'est un artisan du coin, joignable en direct, pas une plateforme qui revend votre demande."
     }
    ],
    "mode": "carte"
@@ -34,95 +50,108 @@
    "lead": "Avec une <strong>toiture qui fuit</strong>, il faut d'abord trouver par où l'eau entre. Tonio le cherche sur place, vous montre les photos, puis répare seulement ce qui laisse passer l'eau.",
    "items": [
     {
-     "q": "Une fuite : que faire en premier ?",
-     "a": "Vous avez une tache au plafond ou des gouttes dans les combles ? Appelez Tonio ou remplissez le formulaire. Il vous rappelle sous 24 h et monte chercher l'origine de la fuite. Toit, solin, faîtage ou gouttière : il contrôle tout avant de vous parler de prix.",
+     "q": "Un toit qui fuit : que faire en premier ?",
+     "a": "Une tache au plafond, des gouttes dans les combles ? Placez une bassine et coupez l'électricité de la pièce si l'eau approche d'un plafonnier. Appelez ensuite Tonio ou remplissez le formulaire : il intervient sous 24 h et cherche par où l'eau entre, tuile, solin, faîtage ou gouttière.",
      "img": "img/ring/toiture-chantier.jpg",
+     "alt": "Tonio debout sur le toit d'une maison blanche, sous un ciel chargé de pluie",
      "tag": "Premier geste",
      "ic": "alert"
     },
     {
      "q": "Comment Tonio cherche l'origine d'une fuite",
-     "a": "Tonio contrôle la couverture sur place, tuile par tuile. Il prend en photo l'endroit où l'eau passe et vous le montre. Cette recherche vient toujours avant le devis, jamais après : vous savez ce qui est abîmé avant de décider quoi que ce soit.",
+     "a": "Tonio contrôle la couverture sur place, tuile par tuile. Il prend en photo l'endroit où l'eau passe et vous le montre. Cette recherche vient toujours avant le devis, jamais après : vous savez ce qui est abîmé avant de décider quoi que ce soit. La fuite n'est pas toujours juste au-dessus de la tache : l'eau peut courir sur l'écran sous-toiture ou sur un chevron avant de goutter.",
      "img": "img/ring/toiture-faitage.jpg",
+     "alt": "Tuiles faîtières posées une à une sur le faîtage d'un toit en tuiles",
      "tag": "Recherche de fuite",
      "ic": "search"
     },
     {
-     "q": "Fuite franche ou infiltration lente ?",
-     "a": "Quand l'eau coule au plafond, c'est une fuite franche. Une infiltration est plus lente : une auréole qui grandit, une odeur d'humidité dans les combles. Dans les deux cas, Tonio contrôle toute la toiture et cherche le point précis par où l'eau passe avant de réparer.",
-     "img": "img/ring/toiture-refection.jpg",
+     "q": "Fuite par forte pluie ou infiltration lente ?",
+     "a": "Un toit qui ne fuit que par forte pluie ou par vent de côté a souvent un point faible précis : solin décollé, tuile qui a glissé, noue encombrée qui déborde. Une infiltration lente se voit plutôt à une auréole qui grandit ou à une odeur d'humidité dans les combles. Dans les deux cas, Tonio cherche le point exact avant de réparer.",
+     "img": "img/ring/toiture-reparation-ecran.jpg",
+     "alt": "Écran sous-toiture et liteaux neufs posés avant de reposer les tuiles",
      "tag": "Infiltration",
      "ic": "drop"
     },
     {
-     "q": "D'où vient l'eau ?",
-     "a": "Une fuite vient souvent d'une tuile fendue, du solin de la cheminée ou du faîtage. Elle n'est pas toujours juste au-dessus de la tache, c'est pour ça que Tonio monte voir. Si l'eau coule le long du mur, c'est plutôt la gouttière qui déborde ou qui est percée.",
-     "img": "img/galerie-real-zinguerie-faitage.jpg",
-     "tag": "Gouttière",
+     "q": "Une fuite de gouttière ou de chéneau",
+     "a": "Si l'eau coule le long du mur ou goutte à un raccord, c'est la gouttière : joint ouvert, zinc percé, pente insuffisante ou descente bouchée. Tonio la dégage, ressoude le zinc à l'étain ou remplace le morceau abîmé.",
+     "img": "img/ring/toiture-reparation-egout.jpg",
+     "alt": "Bas de toiture en cours de reprise le long de la gouttière, vu depuis l'échafaudage",
+     "tag": "Fuite de gouttière",
      "ic": "waves"
     },
     {
      "q": "Et si la fuite revient ?",
-     "a": "Si la fuite que Tonio a réparée revient dans les 2 ans, il revient la reprendre gratuitement. Vous l'appelez au même numéro et il remonte voir. Vous gardez aussi les photos avant et après de la réparation, envoyées le jour même.",
+     "a": "La réparation de Tonio est garantie à vie : si la fuite qu'il a réparée revient, il revient la reprendre gratuitement. Vous l'appelez au même numéro, et vous gardez les photos avant et après, envoyées le jour même.",
      "img": "img/galerie-real-toiture-chantier.jpg",
-     "tag": "Reprise gratuite 2 ans",
+     "alt": "Tonio sur le faîtage d'une maison, à côté de la cheminée",
+     "tag": "Réparation garantie à vie",
      "ic": "shield-check"
     }
    ],
    "mode": "cartes"
   },
   {
-   "h2": "Urgence toiture : Tonio vous rappelle sous 24 h",
-   "lead": "Une fuite, c'est une urgence. Qu'il s'agisse d'une toiture qui fuit ou d'une tuile envolée par le vent, Tonio vous rappelle sous 24 h et intervient souvent sous 48 h sur Bayonne et la Côte Basque.",
+   "h2": "Couvreur en urgence : intervention sous 24 h",
+   "lead": "Une fuite, c'est une urgence. Toiture qui fuit, tuile envolée, gouttière arrachée : Tonio vous rappelle vite et <strong>intervient sous 24 h</strong> sur Bayonne et la Côte Basque.",
    "items": [
     {
-     "q": "Après un coup de vent",
-     "a": "Après un coup de vent, c'est souvent une tuile déplacée qui fait entrer l'eau. Appelez directement : Tonio vous rappelle sous 24 h et monte faire la recherche de fuite. Il contrôle toiture, solins et gouttières, vous montre les photos, puis vous remet un devis de réparation. Il est basé à Boucau, à quelques minutes de Bayonne."
+     "q": "Dépannage de toiture après un coup de vent",
+     "a": "Après une tempête, c'est souvent une tuile déplacée ou un faîtage qui bouge qui fait entrer l'eau. Pour un dépannage, appelez directement : Tonio intervient sous 24 h, contrôle toiture, solins et gouttières, vous montre les photos, puis répare.",
+     "ic": "alert"
     },
     {
-     "q": "D'abord mettre la maison hors d'eau",
-     "a": "Un dépannage commence par mettre la maison hors d'eau : si la pluie approche, Tonio bâche. La réparation suit dès que la météo le permet, avec les photos avant et après. Une tuile envolée sur votre toiture ? Urgence ou pas, il vous rappelle sous 24 h."
+     "q": "Urgence fuite de toiture : d'abord hors d'eau",
+     "a": "Si la pluie approche, Tonio bâche d'abord pour mettre la maison hors d'eau. La réparation suit dès que la météo le permet, avec les photos avant et après.",
+     "ic": "drop"
     },
     {
-     "q": "Une entreprise ouverte 24 h sur 24 ?",
-     "a": "Tonio ne promet pas de venir à toute heure : il promet de décrocher, de vous rappeler sous 24 h et de venir vite. Tonio Rénov' n'est pas une grosse entreprise. Urgence ou petite réparation, c'est lui qui répond."
+     "q": "Un devis urgent pour une fuite",
+     "a": "En urgence aussi, le devis est gratuit et écrit. Tonio vous donne le prix sur place avant de réparer, et ce prix ne bouge plus. Rien ne s'ajoute sans votre accord.",
+     "ic": "check"
     },
     {
-     "q": "Pourquoi appeler Tonio en direct",
-     "a": "Urgence ou simple contrôle, c'est Tonio qui décroche et c'est lui qui monte sur le toit, sans commercial ni sous-traitance. C'est un artisan joignable en direct, du premier appel jusqu'à la réparation."
+     "q": "Une entreprise de toiture ouverte 24 h sur 24 ?",
+     "a": "Non, et Tonio ne le promet pas. Il promet de décrocher, de vous rappeler vite et d'intervenir sous 24 h. Tonio Rénov' n'est pas une grosse entreprise : urgence ou petite réparation, c'est lui qui répond et lui qui monte.",
+     "ic": "clock"
     }
    ],
-   "mode": "sombre"
+   "mode": "liste-sombre"
   },
   {
    "h2": "Réparation de toiture : ce qui suffit, pas plus",
    "lead": "Tonio reprend ce qui laisse passer l'eau, pas plus. Si une simple <strong>réparation de toiture</strong> suffit, il vous le dit, photos à l'appui.",
    "items": [
     {
-     "q": "Une tuile cassée, remplacée à l'identique",
+     "q": "Réparation de tuile cassée, à l'identique",
      "a": "Une seule tuile cassée suffit à laisser passer l'eau. Tonio la remplace à l'identique, en tuile canal ou mécanique, après avoir contrôlé le reste du toit. Inutile de refaire toute la toiture pour autant.",
      "img": "img/ring/toiture-refection.jpg",
+     "alt": "Tuiles neuves posées rang par rang sur liteaux et écran sous-toiture",
      "tag": "Tuile cassée",
      "ic": "layers"
     },
     {
-     "q": "Le faîtage : ce que Tonio reprend",
+     "q": "Réparation du faîtage",
      "a": "Sur le faîtage, le mortier s'effrite avec le temps et les tuiles finissent par bouger. Tonio les reprend avant que l'eau n'atteigne la charpente, et vous montre les photos avant et après. Il chiffre après avoir vu l'état du faîtage sur place, dans un devis gratuit.",
      "img": "img/ring/toiture-faitage.jpg",
+     "alt": "Faîtage en cours de reprise, tuiles faîtières alignées sur la ligne de crête",
      "tag": "Faîtage",
      "ic": "home"
     },
     {
-     "q": "Une gouttière en zinc, soudée à l'étain",
+     "q": "Réparation de gouttière en zinc, soudée à l'étain",
      "a": "Tonio est couvreur zingueur : il pose les gouttières en zinc et les soude à l'étain. Il reprend aussi les noues en zinc. Réparer une gouttière qui déborde ou qui fuit protège votre façade, car l'eau ne coule plus le long du mur.",
-     "img": "img/galerie-real-zinguerie-faitage.jpg",
+     "img": "img/ring/toiture-noue-zinc.jpg",
+     "alt": "Noue en zinc refaite entre deux pans de tuiles, chantier Tonio Rénov'",
      "tag": "Gouttière zinc",
      "ic": "waves"
     },
     {
-     "q": "Réparer ou refaire la toiture ?",
-     "a": "Tonio regarde d'abord ce qui peut être gardé. Si la couverture tient encore, mieux vaut réparer. Vous décidez après avoir vu les photos. Si elle est vraiment à refaire, il vous le dit franchement.",
+     "q": "Réparer ou rénover la toiture ?",
+     "a": "Tonio regarde d'abord ce qui peut être gardé. Si la couverture tient encore, mieux vaut réparer, et vous décidez après avoir vu les photos. Si elle est vraiment à refaire, Tonio Rénov' est aussi une entreprise de rénovation de toiture : il vous le dit franchement et chiffre <a href=\"/refection-toiture/\">la réfection complète</a>.",
      "img": "img/galerie-real-refection-toiture.jpg",
+     "alt": "Toiture en cours de réfection : liteaux, écran sous-toiture et tuiles neuves",
      "tag": "Réparer ou refaire",
      "ic": "tools"
     }
@@ -130,27 +159,53 @@
    "mode": "cartes"
   },
   {
-   "h2": "Devis gratuit : le prix annoncé est tenu",
-   "lead": "Tonio se déplace gratuitement pour chaque <strong>devis de toiture</strong>. Le prix annoncé est le prix payé, rien ne s'ajoute sans votre accord écrit.",
+   "h2": "Réparation de toiture : comment Tonio intervient",
+   "lead": "Chez Tonio Rénov', celui qui fait le devis est celui qui monte sur votre toit. De l'appel aux photos après, voici comment ça se passe.",
+   "items": [
+    {
+     "q": "Vous appelez Tonio",
+     "a": "Vous décrivez ce que vous voyez. En cas de fuite, il intervient sous 24 h."
+    },
+    {
+     "q": "Photos et devis gratuit",
+     "a": "Tonio monte, prend en photo tuiles, faîtage, gouttières et solins, vous les montre et vous donne un prix sur place."
+    },
+    {
+     "q": "Réparation",
+     "a": "Il répare ce qui laisse passer l'eau, pas plus. S'il découvre autre chose, il vous envoie la photo et vous décidez."
+    },
+    {
+     "q": "Contrôle et photos après",
+     "a": "Contrôle tuile par tuile, chantier nettoyé, et les photos après vous arrivent le jour même."
+    }
+   ],
+   "mode": "etapes"
+  },
+  {
+   "h2": "Devis couvreur gratuit : le prix annoncé est tenu",
+   "lead": "Tonio se déplace gratuitement pour chaque <strong>devis de couvreur</strong>. Le prix annoncé est le prix payé, rien ne s'ajoute sans votre accord écrit.",
    "items": [
     {
      "q": "Ce qui fait le prix d'une réparation",
      "a": "Le prix dépend de l'accès au toit, du nombre de tuiles à remplacer, de l'état du faîtage et des solins, et du type de couverture. Il n'y a donc pas de tarif unique. Tonio monte voir avant de vous donner un prix ferme, jamais au téléphone.",
      "img": "img/ring/toiture-chantier.jpg",
+     "alt": "Tonio sur le toit d'une maison, près de la cheminée, sous un ciel gris",
      "tag": "Prix au cas par cas",
      "ic": "search"
     },
     {
-     "q": "Comment le faîtage est chiffré",
-     "a": "Le prix se fixe sur la longueur du faîtage et l'état du mortier, que Tonio vérifie sur place. Le devis est gratuit, et le prix écrit dessus est celui que vous payez.",
-     "img": "img/ring/toiture-faitage.jpg",
-     "tag": "Chiffré sur place",
+     "q": "Un devis d'artisan couvreur, pas de commercial",
+     "a": "Pas de vendeur ni de plateforme : c'est Tonio, l'artisan couvreur, qui monte, chiffre et répare. Vous avez un seul interlocuteur, du devis jusqu'après les travaux.",
+     "img": "img/ring/toiture-reparation-egout.jpg",
+     "alt": "Tuiles déposées pour reprendre l'écran sous-toiture, outils de Tonio sur l'échafaudage",
+     "tag": "Sans intermédiaire",
      "ic": "check"
     },
     {
      "q": "Un devis gratuit et sans engagement",
      "a": "Tonio vient chez vous faire le devis gratuitement et sans engagement. Remplissez le formulaire ou appelez-le directement. Vous signez le devis quand vous voulez, et son prix ne bouge plus.",
      "img": "img/galerie-real-toiture-chantier.jpg",
+     "alt": "Tonio debout sur la toiture d'une maison blanche, ciel nuageux",
      "tag": "Devis gratuit",
      "ic": "shield-check"
     }

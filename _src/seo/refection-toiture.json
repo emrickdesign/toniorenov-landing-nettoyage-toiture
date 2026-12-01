@@ -1,38 +1,51 @@
 {
- "title": "Réfection toiture, charpente : Bayonne, Anglet, Biarritz · Tonio Rénov'",
- "desc": "Réfection toiture à Bayonne, Anglet, Biarritz et Boucau : charpente, couverture ou toiture complète. −30 % sur le devis ce mois-ci, prix du devis tenu.",
+ "title": "Charpentier couvreur à Bayonne, réfection toiture · Tonio Rénov'",
+ "desc": "Entreprise de rénovation de toiture à Boucau : charpente, couverture ou toiture complète à Bayonne, Anglet, Biarritz. Devis gratuit, −30 % ce mois-ci.",
  "sections": [
   {
    "h2": "Une réfection de toiture sur toute la Côte Basque",
    "lead": "Tonio Rénov' est une <strong>entreprise de couverture</strong> et de charpente basée à Boucau. Pour votre <strong>réfection de toiture</strong> à Bayonne, Anglet ou Biarritz, c'est Tonio qui se déplace, sans sous-traitance.",
+   "id": "zone-villes",
    "items": [
     {
-     "q": "À Bayonne, de l'autre côté de l'Adour",
-     "a": "Tonio part de Boucau, de l'autre côté de l'Adour. Il fait le devis gratuit sur place, et son prix est le prix payé. Tout chantier commence par le contrôle de la couverture."
+     "q": "Rénovation de toiture à Bayonne",
+     "a": "Boucau touche Bayonne : il n'y a que l'Adour à traverser. Tonio vient lui-même, contrôle la charpente et la couverture, puis vous dit si une rénovation partielle suffit ou s'il faut une réfection complète. Vous cherchez plutôt un charpentier à Bayonne pour une charpente seule ? C'est aussi son métier, avec le même devis gratuit fait sur place."
     },
     {
-     "q": "À Anglet, sans intermédiaire",
-     "a": "Tonio contrôle la couverture avant de proposer de tout refaire. Il vient lui-même, sans intermédiaire, aux mêmes conditions qu'à Bayonne : devis gratuit, prix tenu. Le chantier est photographié avant, pendant et après."
+     "q": "Charpentier à Anglet",
+     "a": "Comme charpentier à Anglet, Tonio regarde d'abord le bois : une poutre ou un chevron touché par l'eau se voit souvent seulement une fois les tuiles déposées. Il vous envoie la photo et vous décidez. Pour une rénovation de toiture à Anglet, il pose ensuite les liteaux, l'écran sous-toiture et les tuiles neuves lui-même."
     },
     {
-     "q": "À Biarritz, on regarde tout le toit",
-     "a": "Tonio regarde l'ensemble de la couverture avant de vous dire s'il faut tout refaire. Il applique les mêmes conditions qu'à Bayonne : devis gratuit, prix tenu. Le chantier se fait photos à l'appui."
+     "q": "Réfection de toiture à Biarritz",
+     "a": "Près de l'océan, le vent et les embruns fatiguent les tuiles et la zinguerie. Avant de parler de réfection, Tonio monte voir l'ensemble du toit et vous montre en photos ce qui tient encore et ce qui doit être refait. Vous recevez ensuite un devis écrit, et le prix du devis est le prix payé."
     },
     {
-     "q": "À Boucau, la base de Tonio",
-     "a": "C'est le secteur le plus proche de Tonio. Vous appelez directement l'artisan qui monte sur le toit. Même devis gratuit et même prix tenu qu'ailleurs, avec les photos du chantier."
+     "q": "Boucau et Tarnos : l'artisan du quartier",
+     "a": "Tonio Rénov' est basé à Boucau, à deux pas de Tarnos. Pour une charpente à reprendre ou un toit à refaire, vous appelez directement l'artisan qui fera le chantier. Il passe voir le toit, prend les photos et vous remet le devis.",
+     "ic": "home"
+    },
+    {
+     "q": "Charpentier à Capbreton et dans le Sud-Landes",
+     "a": "Côté Landes, Tonio va jusqu'à Capbreton, en passant par Tarnos, Ondres et Labenne. Charpente seule, couverture seule ou toiture complète : le déroulé ne change pas, avec une visite gratuite, les photos du toit et un devis au prix ferme."
+    },
+    {
+     "q": "Un charpentier couvreur à proximité",
+     "a": "Vous avez tapé « charpentier couvreur autour de moi » ? Si vous habitez entre Hendaye et Capbreton, Tonio se déplace chez vous depuis Boucau. Ce n'est pas une plateforme de mise en relation : vous parlez directement à celui qui montera sur le toit.",
+     "ic": "search"
     }
    ],
    "mode": "carte"
   },
   {
    "h2": "Refaire sa toiture : les étapes du chantier",
-   "lead": "<strong>Refaire une toiture</strong>, c'est le plus gros chantier d'une maison. Tonio commence par contrôler le toit, puis il chiffre seulement ce qui doit vraiment être refait.",
+   "lead": "<strong>Refaire une toiture</strong>, c'est le plus gros chantier d'une maison. Avant de rénover une toiture ou de la refaire entièrement, Tonio contrôle le toit, puis il chiffre seulement ce qui doit vraiment être refait.",
+   "id": "prestations",
    "items": [
     {
      "q": "Refaire une toiture : que comprend le chantier ?",
-     "a": "Tonio dépose l'ancienne couverture et contrôle la charpente. Ensuite il pose les liteaux, l'écran sous-toiture, les tuiles neuves, le faîtage et la zinguerie, puis il nettoie le chantier avant de partir. Le devis détaille chaque poste, pour que vous sachiez ce que vous payez.",
+     "a": "Les travaux de toiture commencent par la dépose de l'ancienne couverture et le contrôle de la charpente. Tonio pose ensuite les liteaux, l'écran sous-toiture, les tuiles neuves, le faîtage et la zinguerie, puis il nettoie le chantier avant de partir. Le devis détaille chaque poste.",
      "img": "img/galerie-real-toiture-pose-tuiles-neuves.jpg",
+     "alt": "Pose de tuiles neuves sur liteaux et écran sous-toiture",
      "tag": "Le chantier",
      "ic": "home"
     },
@@ -40,6 +53,7 @@
      "q": "Faut-il refaire le toit ou réparer ?",
      "a": "Avant toute réfection du toit, Tonio contrôle la couverture. Si une réparation suffit, il vous le dit, photos à l'appui, et vous ne payez pas une toiture neuve pour rien. S'il faut vraiment tout refaire, il vous montre pourquoi sur les photos.",
      "img": "img/ring/toiture-refection.jpg",
+     "alt": "Réfection en cours : écran sous-toiture, liteaux et tuiles neuves",
      "tag": "Réparer ou refaire",
      "ic": "search"
     },
@@ -47,13 +61,15 @@
      "q": "Et la charpente, faut-il la reprendre ?",
      "a": "La charpente se contrôle une fois la couverture déposée. Tonio vous dit si elle doit être reprise et vous envoie les photos. S'il faut la reprendre, il le fait lui-même, puisqu'il fait la charpente comme la couverture. Rien n'est ajouté au devis sans votre accord écrit.",
      "img": "img/galerie-real-charpente-interieure.jpg",
+     "alt": "Charpente bois neuve vue de l'intérieur",
      "tag": "Charpente",
      "ic": "tools"
     },
     {
-     "q": "Une maison ancienne : ce qui peut être gardé",
-     "a": "Sur une maison ancienne, Tonio regarde d'abord ce qui peut être gardé, puis il chiffre seulement le reste. La rénovation se prépare toujours sur place, quel que soit le type de toit.",
+     "q": "Rénovation d'une toiture ancienne",
+     "a": "Sur une toiture ancienne, tout n'est pas à jeter : une charpente saine se garde, et des tuiles en bon état peuvent parfois être reposées. Tonio fait le tri sur place, photos à l'appui, puis chiffre seulement ce qui doit être refait.",
      "img": "img/ring/toiture-faitage.jpg",
+     "alt": "Faîtage repris sur une toiture en tuiles",
      "tag": "Toiture ancienne",
      "ic": "layers"
     }
@@ -61,84 +77,100 @@
    "mode": "cartes"
   },
   {
-   "h2": "Ce qui fait le prix d'une toiture neuve",
-   "lead": "Le prix se donne après une visite, c'est pour ça qu'il n'est pas affiché ici. <strong>Ce mois-ci, −30 % sur le devis.</strong>",
+   "h2": "Devis de rénovation de toiture : un prix ferme après visite",
+   "lead": "Le prix se donne après une visite, c'est pour ça qu'il n'est pas affiché ici. <strong>−30 % sur le devis ce mois-ci</strong> pour toute demande envoyée avant <span data-fin-mois>la fin du mois</span>.",
+   "id": "devis-toiture",
    "items": [
     {
-     "q": "Quel prix pour refaire une toiture ?",
-     "a": "Le prix dépend de la surface, de la forme du toit, du type de tuiles et de l'état de la charpente. Tonio vous le donne sur place, dans un devis gratuit, avec les 30 % de remise du mois déjà déduits. Ce prix est celui que vous payez.",
+     "q": "Ce que contient un devis de réfection de toiture",
+     "a": "La surface, la forme du toit, le type de tuiles, l'accès et l'état de la charpente font le prix. Tonio relève tout sur place, puis détaille chaque poste par écrit : dépose, charpente, liteaux, écran, tuiles, faîtage et zinguerie. Vous savez ce que vous payez avant de signer.",
      "img": "img/galerie-real-toiture-couverture-neuve.jpg",
-     "tag": "−30 % ce mois-ci",
+     "alt": "Couverture neuve en tuiles avec faîtage",
+     "tag": "Le devis",
      "ic": "check"
+    },
+    {
+     "q": "Un devis de toiture complète, charpente comprise",
+     "a": "Pour une rénovation complète de la toiture, charpente et couverture tiennent sur un seul devis, puisque Tonio fait les deux. Si une pièce de charpente doit être changée une fois les tuiles déposées, il vous envoie la photo. Rien n'est ajouté sans votre accord écrit.",
+     "img": "img/ring/toiture-refection.jpg",
+     "alt": "Écran sous-toiture et liteaux neufs pendant une réfection",
+     "tag": "Toiture complète",
+     "ic": "tools"
+    },
+    {
+     "q": "Devis charpentier couvreur : gratuit et sans engagement",
+     "a": "La visite et le devis ne coûtent rien et ne vous engagent à rien. Tonio vous rappelle sous 24 h, passe voir le toit et vous remet le devis pour refaire votre toiture. Vous prenez le temps de comparer avant de signer.",
+     "img": "img/ring/charpente-preau.jpg",
+     "alt": "Charpente bois d'un préau en construction",
+     "tag": "Devis gratuit",
+     "ic": "shield-check"
     },
     {
      "q": "Pourquoi une visite d'abord ?",
      "a": "Deux toits qui se ressemblent n'ont pas le même prix, car l'état de la couverture et de la charpente ne se voit qu'en montant. Un chiffre donné sans visite n'est jamais fiable. Tonio contrôle, prend les photos, puis donne un prix ferme, avec 30 % retirés pour toute demande avant la fin du mois.",
      "img": "img/ring/toiture-chantier.jpg",
+     "alt": "Chantier de toiture en tuiles sur la Côte Basque",
      "tag": "Visite gratuite",
      "ic": "search"
-    },
-    {
-     "q": "Et s'il y a une surprise en cours de chantier ?",
-     "a": "Le prix écrit sur le devis gratuit est celui que vous payez. Si une surprise apparaît une fois la couverture déposée, Tonio vous envoie la photo et vous décidez, par écrit.",
-     "img": "img/ring/toiture-refection.jpg",
-     "tag": "Devis gratuit",
-     "ic": "shield-check"
-    },
-    {
-     "q": "Pourquoi pas de prix au m² en ligne ?",
-     "a": "Un prix au m² donné sans voir le toit ne dit rien de votre maison. Le chiffrage change avec le type de tuiles, la pente, l'accès et l'état de la charpente. Tonio vous donne un prix ferme après sa visite, gratuite et sans engagement.",
-     "img": "img/galerie-real-toiture-chantier.jpg",
-     "tag": "Le chiffrage",
-     "ic": "layers"
     }
    ],
    "mode": "cartes"
   },
   {
-   "h2": "Toiture et charpente : un seul artisan",
-   "lead": "Tonio est <strong>couvreur</strong> : toiture, charpente ou zinguerie, celui qui contrôle votre toit est celui qui signe le devis et qui fait le chantier.",
+   "h2": "Entreprise de rénovation de toiture : qui fait le chantier ?",
+   "lead": "Tonio Rénov' est une <strong>entreprise de toiture</strong> à taille d'artisan : Tonio fait le devis et le chantier lui-même, de la charpente à la couverture.",
+   "id": "entreprise",
    "items": [
     {
-     "q": "Qui monte sur votre toit ?",
-     "a": "Depuis 2009, Tonio est artisan couvreur. Toiture neuve, réfection complète ou charpente seule, il fait le travail lui-même depuis Boucau. Pas de commercial ni de sous-traitance : la personne qui vous répond au téléphone est celle qui monte sur votre toit."
+     "q": "Une entreprise de couverture depuis 2009",
+     "a": "Tonio Rénov' existe depuis 2009 et travaille depuis Boucau. Ce n'est pas une plateforme qui revend votre demande : vous appelez, Tonio vient voir le toit, fait le devis puis les travaux.",
+     "ic": "home"
     },
     {
-     "q": "Un couvreur près de chez vous",
-     "a": "Tonio est basé à Boucau et intervient à Bayonne, Anglet, Biarritz, Bidart, Saint-Jean-de-Luz et jusqu'à Capbreton. C'est un artisan du coin qui se déplace lui-même, pas une plateforme. Il passe voir votre toit et fait le devis gratuit sur place."
+     "q": "Entreprise de construction de toiture",
+     "a": "Maison neuve, extension, préau : Tonio construit la toiture complète, de la charpente à la couverture. Il chiffre sur plan ou sur place, et le prix du devis est celui que vous payez.",
+     "ic": "tools"
     },
     {
-     "q": "Une fuite ou des tuiles cassées : réparer d'abord ?",
-     "a": "Tonio est aussi votre couvreur : réparation, toiture complète ou charpente seule. Quand une réparation suffit, il répare, et il ne propose la réfection que si elle est vraiment nécessaire, photos à l'appui. Le devis est gratuit et fait sur place."
+     "q": "Toiture neuve ou réfection ?",
+     "a": "Sur une maison existante, on parle de réfection : l'ancienne couverture est déposée puis remplacée. Sur une construction ou une extension, c'est une toiture neuve, charpente comprise. Tonio fait les deux.",
+     "ic": "layers"
     },
     {
-     "q": "Comment choisir son entreprise ?",
-     "a": "Pour comparer les entreprises de votre secteur, posez trois questions : qui monte sur le toit, est-ce que le prix du devis est le prix payé, est-ce que vous recevez des photos. Chez Tonio, la réponse est lui, oui et oui."
+     "q": "Comment choisir une entreprise de toiture ?",
+     "a": "Posez trois questions avant de signer : qui monte sur le toit, est-ce que le prix du devis est le prix payé, est-ce que vous recevrez des photos du chantier. Chez Tonio Rénov', c'est lui, oui et oui.",
+     "ic": "search"
     }
    ],
-   "mode": "sombre"
+   "mode": "liste-sombre"
   },
   {
-   "h2": "Un seul artisan, de la charpente à la couverture",
-   "lead": "Chez Tonio Rénov', le même artisan est <strong>charpentier</strong> et couvreur. Toiture complète, charpente seule ou couverture seule : un seul interlocuteur pour tout le toit.",
+   "h2": "Charpente et couverture : le même artisan",
+   "lead": "Chez Tonio Rénov', le même artisan est <strong>charpentier et couvreur</strong>. Charpente seule, couverture seule ou toiture complète : un seul interlocuteur pour tout le toit.",
+   "id": "charpente",
    "items": [
     {
-     "q": "Qui vient chez vous pour la charpente ?",
-     "a": "Que vous soyez à Anglet, Bayonne ou Biarritz, c'est Tonio qui vient lui-même depuis Boucau. Il regarde la charpente et la couverture, vous montre les photos et vous dit ce qui doit être repris sur la toiture. Entreprise créée en 2009, Tonio Rénov' ne sous-traite pas : celui qui fait le devis fait le chantier."
+     "q": "Les signes d'une toiture à refaire",
+     "a": "Des fuites qui reviennent malgré les réparations, des tuiles poreuses ou cassées un peu partout, un faîtage qui bouge, des traces d'humidité dans les combles. Un seul de ces signes ne veut pas dire tout refaire : Tonio monte vérifier avant de conseiller une réfection.",
+     "ic": "alert"
     },
     {
-     "q": "Un charpentier près de chez vous",
-     "a": "Souvent, la toiture fuit, s'affaisse ou doit être refaite. Tonio intervient autour de Boucau, à Bayonne, Anglet, Biarritz et dans les communes proches. Il passe voir le toit gratuitement avant de chiffrer quoi que ce soit."
+     "q": "Quand la charpente doit être reprise",
+     "a": "Une charpente se contrôle à nu, une fois les tuiles déposées. Bois abîmé par l'eau, chevron fendu, pente qui s'affaisse : Tonio vous envoie la photo, explique ce qu'il faut changer et attend votre accord écrit avant d'ajouter quoi que ce soit au devis.",
+     "ic": "search"
     },
     {
-     "q": "Une rénovation complète : toiture et charpente sur un seul devis",
-     "a": "Pour une rénovation complète, Tonio dépose l'ancienne couverture, contrôle la charpente puis pose la nouvelle toiture. Tout tient sur un seul devis. Si une pièce de charpente doit être changée, il vous envoie la photo, et rien n'est ajouté sans votre accord écrit."
+     "q": "Les matériaux posés",
+     "a": "Charpente bois, liteaux, écran sous-toiture, puis tuiles canal, tuiles mécaniques ou ardoises selon ce qui est posé chez vous, avec le faîtage et la zinguerie. Le devis indique les matériaux prévus, poste par poste.",
+     "ic": "layers"
     },
     {
-     "q": "Devis de réfection : comment ça se passe ?",
-     "a": "Le devis est gratuit et se fait sur place : Tonio monte voir le toit, mesure, puis vous remet un devis écrit. Le prix écrit est le prix payé, et l'offre du mois retire 30 % du devis. Remplissez le formulaire, Tonio vous rappelle sous 24 h."
+     "q": "La zinguerie refaite avec le toit",
+     "a": "Une réfection complète reprend aussi la zinguerie : gouttières, rives, solins et noues, pour que l'eau s'écoule bien. Tonio la pose lui-même, comme la charpente et la couverture.",
+     "ic": "waves"
     }
-   ]
+   ],
+   "mode": "liste"
   }
  ]
 }

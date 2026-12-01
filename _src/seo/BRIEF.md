@@ -69,5 +69,21 @@ avec l'offre de la page si elle existe et explique ce qui fait varier le prix ; 
 }
 ```
 
-HTML autorisé dans `lead` et `a` : `<strong>` seulement. Échappe les guillemets JSON.
+HTML autorisé dans `lead` et `a` : `<strong>` et `<a href="/…/">` vers une autre page Tonio
+(chemin absolu, build.py ajoute /tonio-renov à la publication). Échappe les guillemets JSON.
+
+### Mise à jour du 01/12/2026 (audit niveau de qualité, `RAPPORT-QS-PAGE.md`)
+
+Le texte caché derrière un clic (dépliant fermé, popup) ne compte pas comme visible pour Google.
+Modes d'affichage d'une section (clé `"mode"`) :
+- `"liste"` (fond clair) ou `"liste-sombre"` (bleu foncé) : lignes VISIBLES icône + H3 + paragraphe.
+  Icône facultative par item : `"ic": "pin" | "check" | "clock" | "drop" | …` (noms de ICONS dans build.py).
+- `"etapes"` : « comment on intervient », 3 à 5 étapes numérotées visibles (`q` = titre court, `a` = 1 à 2 phrases).
+- `"carte"` : carte des villes ; chaque fiche de ville (H3 + paragraphe) est maintenant écrite en clair sous la carte.
+- `"cartes"` : cartes photo qui défilent (texte visible). Mettre `"alt"` = description de la photo, pas le H3.
+- `"sombre"` ou sans mode : dépliants fermés. À ne plus utiliser pour du contenu à mots-clés.
+Clé facultative `"id"` par section = ancre (sinon la 1re section reçoit `id="prestations"`, cible du menu du haut).
+Plafond anti-bourrage du rapport : chaque tournure de mot-clé 1 à 2 fois dans une vraie phrase ou un vrai sous-titre.
+Dans la FAQ (`faq` du dictionnaire), la 1re phrase de chaque réponse est affichée sans clic : elle doit répondre seule.
+Au plus 8 questions (au-delà, elles sont repliées sur mobile).
 Vérifie la couverture avec : `python3 _src/seo/verifier.py <page>`.
