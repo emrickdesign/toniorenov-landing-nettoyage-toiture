@@ -599,6 +599,18 @@
   });
 })();
 
+/* « −30 % en décembre » : le mois est écrit au build ; si la page est vue un autre mois, on remet le mois en cours. */
+(function () {
+  var bati = document.documentElement.getAttribute('data-mois');
+  var mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+  var cur = mois[new Date().getMonth()];
+  if (!bati || bati === cur) return;
+  var re = new RegExp('en([\\s\\u00a0])' + bati, 'g');
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+  while ((n = w.nextNode())) if (n.nodeValue.indexOf(bati) > -1) n.nodeValue = n.nodeValue.replace(re, 'en$1' + cur);
+  document.querySelectorAll('[aria-label]').forEach(function (el) { var v = el.getAttribute('aria-label'); if (v.indexOf(bati) > -1) el.setAttribute('aria-label', v.replace(re, 'en$1' + cur)); });
+})();
+
 /* Fin d'offre : « jusqu'au 30 novembre » = dernier jour du mois en cours, recalculé à chaque visite. */
 (function () {
   var els = document.querySelectorAll('[data-fin-mois]');

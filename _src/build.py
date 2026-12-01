@@ -181,6 +181,15 @@ def split_words(html, start=0):
         else: out.append(' ')
     return ''.join(out), i
 
+# 01/12/2026 (Emrick) : « −30 % ce mois-ci » s'écrit avec le nom du mois (« −30 % en décembre »).
+# Écrit au build ; app.js remplace le mois si la page est vue un autre mois (data-mois sur <html>).
+MOIS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre']
+def mois_courant(page):
+    import datetime
+    m = MOIS_FR[datetime.date.today().month - 1]
+    page = page.replace('<html lang="fr">', f'<html lang="fr" data-mois="{m}">', 1)
+    return page.replace('ce&nbsp;mois-ci', f'en&nbsp;{m}').replace('ce mois-ci', f'en {m}')
+
 def plain(html): return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', html)).strip()
 def h2(html, extra=''):
     inner, _ = split_words(html)
@@ -581,21 +590,21 @@ PAGES = [
   # Positionnement B de l'analyse de marché du 16/11/2026 (analyses-marche/tonio-renov/RAPPORT.md) :
   # photos avant/après de SON toit, prix du devis tenu, reprise si défaut, pas de vendeur.
   title="Couvreur Bayonne, Anglet, Biarritz, Boucau : fuite et réparation de toiture · Tonio Rénov'",
-  desc="Couvreur à Boucau pour Bayonne, Anglet et Biarritz : fuite, tuile cassée, gouttière. Si la fuite revient sous 2 ans, Tonio revient gratuitement. Photos avant/après, prix du devis tenu.",
+  desc="Couvreur à Boucau pour Bayonne, Anglet et Biarritz : fuite, tuile cassée, gouttière. Intervention sous 24 h, réparation garantie à vie. Photos avant/après, garantie décennale.",
   img='/roof.jpg', pos='60% 40%', crop='40% 70%', alt="Couvreur sur toiture en tuiles canal, intervention Tonio Rénov' sur la Côte Basque",
-  h1="<span class='h1-l'>Artisan couvreur Côte Basque</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Reprise gratuite 2&nbsp;ans</mark></span>",
-  h1_label="Artisan couvreur sur la Côte Basque, fuite et réparation de toiture : si la fuite revient sous 2 ans, Tonio revient gratuitement", ring_hero=True, form_titre_carte=True, h1_egal=True,
+  h1="<span class='h1-l'>Artisan couvreur Côte Basque</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Intervention sous 24&nbsp;h</mark></span>",
+  h1_label="Artisan couvreur sur la Côte Basque, fuite et réparation de toiture : intervention sous 24 h, réparation garantie à vie", ring_hero=True, form_titre_carte=True, h1_egal=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("check", "Prix du devis tenu")],
-  offre_note="Pendant 2&nbsp;ans après l’intervention de Tonio",
+  proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("shield-check", "Réparation garantie à vie")],
+  offre_note="Réparation garantie à vie",
   # 23/11 : réparations uniquement, + 3 photos envoyées par Emrick (noue zinc, écran sous-toiture refait).
   ring=[("img/ring/toiture-noue-zinc.jpg", "Noue en zinc et tuiles reprises par Tonio"), ("img/ring/toiture-reparation-ecran.jpg", "Réparation en cours : écran sous-toiture et liteaux neufs"),
         ("img/ring/toiture-faitage.jpg", "Faîtage et tuiles repris par Tonio"), ("img/ring/toiture-reparation-egout.jpg", "Tuiles déposées pour reprendre l'écran sous-toiture"),
         ("img/ring/toiture-refection.jpg", "Tuiles reposées par Tonio sur un écran sous-toiture"), ("img/ring/toiture-chantier.jpg", "Tonio sur une toiture de la Côte Basque")],
   band=[("image", "Photos avant/après", "envoyées le jour même"), ("check", "Prix du devis tenu", "rien en plus sans votre accord"),
-        ("shield-check", "Reprise gratuite", "si défaut sur la zone réparée"), ("shield", "Décennale + RC Pro", "artisan assuré"),
+        ("shield-check", "Garantie à vie", "sur la réparation"), ("shield", "Décennale + RC Pro", "artisan assuré"),
         ("home", "Artisan depuis 2009", "basé à Boucau")],
   signs=dict(t="Ce que vous ne voyez pas depuis le jardin",
     p="Vu d'en bas, un toit a souvent l'air en bon état. <strong>Là-haut, Tonio prend en photo ce qui laisse passer l'eau</strong> et vous le montre avant de chiffrer. Vous savez ce qui est abîmé, et ce qui ne l'est pas.",
@@ -610,13 +619,13 @@ PAGES = [
   real=dict(t="Ce que Tonio vous promet, noir sur blanc", items=[
     "Les photos avant/après de votre toit, envoyées le jour même",
     "Le prix du devis est le prix que vous payez. Rien en plus sans votre accord écrit",
-    "La fuite revient dans les 2 ans ? Tonio revient la reprendre gratuitement",
+    "La fuite revient ? La réparation est garantie à vie : Tonio revient la reprendre gratuitement",
     "Pas de vendeur : Tonio vient, chiffre et répare lui-même",
     "Une réparation suffit ? Il vous le dit, photos à l'appui, au lieu de vous vendre une toiture neuve",
     "Un seul numéro, du devis jusqu'après les travaux"]),
   reviews=tous_avis('g_vp', 'g_ml', 'g_m'), gal_t="Nos dernières réparations de toiture",
-  form=dict(t="Profitez de la reprise gratuite 2 ans", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
-    t2="Profitez de la reprise gratuite 2 ans, Tonio vous rappelle", q1="Quel est votre besoin ?", q_coord="Où Tonio peut vous rappeler ?", rappel="de la <mark>reprise gratuite 2&nbsp;ans</mark>",
+  form=dict(t="Une intervention sous 24 h", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
+    t2="Intervention sous 24 h, Tonio vous rappelle", q1="Quel est votre besoin ?", q_coord="Où Tonio peut vous rappeler ?", rappel="de l’<mark>intervention sous 24&nbsp;h</mark>",
     # 19/11 (Emrick) : « Quel type de toiture ? » retiré.
     etapes=[('probleme', "Quel est votre besoin ?", [("Fuite active / infiltration", "Fuite / infiltration", "drop"), ("Tuiles déplacées / cassées", "Tuiles déplacées / cassées", "layers"), ("Faîtage ou solins à reprendre", "Faîtage / solins", "waves"), ("Contrôle complet de toiture", "Contrôle complet", "search")]),
             ('delai', Q_DELAI, O_DELAI)],
@@ -624,14 +633,14 @@ PAGES = [
     q2="Quel type de toiture avez-vous ?", o2=OPT_TOIT, q3="Surface approximative de la toiture ?", o3=OPT_SURF),
   faq=[("Je vais vraiment voir les photos de mon toit ?", "Oui. Tonio prend votre toit en photo avant de commencer et une fois le travail fini, puis vous les envoie par SMS ou WhatsApp. Vous voyez ce qui a été fait sans monter sur l'échelle."),
        ("Le prix peut-il changer pendant les travaux ?", "Le prix du devis est celui que vous payez. Si Tonio découvre autre chose une fois sur le toit, il vous envoie la photo et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
-       ("Et si la fuite revient ?", "Appelez Tonio. Pendant 2 ans après son intervention, si la fuite qu'il a réparée revient, il revient la reprendre gratuitement."),
-       ("Vous intervenez vite en cas de fuite ?", "Oui, les fuites passent en priorité. Tonio vous rappelle sous 24 h et intervient souvent sous 48 h sur Bayonne et la Côte Basque."),
+       ("Et si la fuite revient ?", "Appelez Tonio. La réparation est garantie à vie : si la fuite qu'il a réparée revient, il revient la reprendre gratuitement."),
+       ("Vous intervenez vite en cas de fuite ?", "Oui, les fuites passent en priorité. Tonio vous rappelle et intervient sous 24 h sur Bayonne et la Côte Basque."),
        ("Vous êtes couvreur ou vous sous-traitez ?", "Tonio est couvreur et travaille lui-même. Pas de commercial, pas de sous-traitance : celui qui monte sur votre toit est celui qui a fait le devis."),
        ("Vous refaites aussi les toitures complètes ?", "Oui, Tonio fait aussi la réfection complète de toiture. Mais il commence par regarder ce qui peut être réparé : photos à l'appui, vous savez si une réparation suffit avant de parler de toiture neuve."),
        ("Combien coûte une réparation de toiture ?", "Ça dépend de l'accès au toit, du nombre de tuiles à remplacer et de l'état du faîtage et des solins. Tonio vous donne le prix sur place, dans un devis gratuit, avant de commencer."),
-       ("Quelles garanties avez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux, plus la reprise gratuite pendant 2 ans si la fuite réparée revient."),
+       ("Quelles garanties avez-vous ?", "Garantie décennale et assurance RC Pro sur tous les travaux, et la réparation garantie à vie : si la fuite réparée revient, Tonio revient gratuitement."),
        FAQ_ZONE],
-  cta=dict(t="Une fuite réparée, et la reprise gratuite pendant 2 ans", p="Tonio monte, prend les photos et vous donne <strong>un prix qu'il tient</strong>."),
+  cta=dict(t="Une fuite réparée sous 24 h, et garantie à vie", p="Tonio monte, prend les photos et vous donne <strong>un prix qu'il tient</strong>."),
   # Sections de contenu sous la zone : une par famille de mots-clés actifs du groupe
   # « Couvreur / urgence » (score de qualité : pertinence de la page de destination).
   seo=[
@@ -643,7 +652,7 @@ PAGES = [
            ("pin", "Couvreur à Biarritz", "Artisan couvreur à Biarritz, sur des toitures exposées au vent et aux embruns. Entreprise couvreur à Biarritz, devis couvreur à Biarritz gratuit et détaillé."),
            ("home", "Couvreur à Boucau", "Notre base. Couvreur à Boucau et à Tarnos : un artisan du quartier, joignable directement, qui connaît les toitures du secteur.")]),
    dict(t="Urgence toiture : fuite, infiltration, tuile cassée",
-    p="Une <strong>fuite de toiture</strong> n'attend pas. Appelez : Tonio vous rappelle sous 24 h et intervient en priorité, souvent sous 48 h.",
+    p="Une <strong>fuite de toiture</strong> n'attend pas. Appelez : Tonio intervient en priorité, sous 24 h.",
     items=[("drop", "Fuite toiture et infiltration d'eau", "Taches au plafond, goutte à goutte dans les combles : votre couvreur cherche d'où vient l'infiltration d'eau par la toiture (tuile, solin, faîtage, gouttière) et la répare. Une urgence fuite toiture passe en priorité."),
            ("alert", "Dépannage toiture et bâchage d'urgence", "Toiture en urgence après une tempête : bâchage pour mettre la maison hors d'eau, puis réparation de toiture en urgence dès que la météo le permet."),
            ("layers", "Tuile cassée, remplacement de tuiles", "Une tuile cassée ou glissée suffit à laisser passer l'eau. Remplacement de tuiles canal, de tuiles mécaniques ou d'ardoises, à l'identique."),
@@ -677,7 +686,7 @@ PAGES = [
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("tools", "Charpente et couverture"), ("check", "Prix du devis tenu"), ("image", "Photos du chantier"), ("search", "Réparer si ça suffit"), ("pin", "Intervention dans toute la Côte Basque")],
+  proof=[("tools", "Charpente et couverture"), ("check", "Prix du devis tenu"), ("shield-check", "Garantie décennale"), ("pin", "Intervention dans toute la Côte Basque")],
   offre_mois=True,
   # 23/11 : mêmes photos que la galerie du bas, charpente comprise.
   ring=[("img/ring/charpente-interieure.jpg", "Charpente bois neuve, vue de l'intérieur"), ("img/ring/toiture-couverture-neuve.jpg", "Couverture neuve en tuiles et faîtage"),
@@ -803,12 +812,12 @@ PAGES = [
   title="Peintre à Bayonne, Anglet, Biarritz — peinture intérieure · Tonio Rénov'",
   desc="Artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure de salon, chambre, appartement et maison. Entreprise de peinture, devis peintre gratuit, garantie décennale.",
   img='/img/galerie-real-peinture-sejour.jpg', pos='50% 30%', crop='30% 58%', alt="Séjour aux moulures repeint par Tonio Rénov'",
-  h1="<span class='h1-l'>Artisan peintre Côte Basque</span><span class='h1-sub'>Entreprise peinture intérieure</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
-  h1_label="Artisan peintre sur la Côte Basque, entreprise de peinture intérieure : −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True,
+  h1="<span class='h1-l'>Artisan peintre Côte Basque</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
+  h1_label="Artisan peintre sur la Côte Basque, peinture intérieure en reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("roller", "Tonio peint lui-même"), ("shield", "Meubles protégés"), ("check", "Propre chaque soir")],
+  proof=[("shield-check", "Garantie décennale"), ("shield", "Meubles protégés"), ("check", "Matériaux de qualité")],
   offre_mois=True,
   # 23/11 (Emrick) : gardées salon à moulures, dressing, chambre bleu clair ; retirées séjour et chambre avant/après ; + 7 chantiers.
   ring=[("img/ring/peinture-cheminee.jpg", "Mur de cheminée peint en anthracite"), ("img/ring/peinture-sejour.jpg", "Salon à moulures repeint par Tonio"),
@@ -1489,7 +1498,7 @@ if __name__ == '__main__':
         if d and d.get('desc'): p['desc'] = d['desc']
         target = os.path.join(ROOT, p['out'])
         os.makedirs(os.path.dirname(target), exist_ok=True)
-        open(target, 'w', encoding='utf-8').write(avec_dims(typo_fr(render(p))))
+        open(target, 'w', encoding='utf-8').write(avec_dims(typo_fr(mois_courant(render(p)))))
         print('écrit', p['out'], f'{os.path.getsize(target)//1024} Ko')
     fav = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#fff"/>'
            '<g transform="translate(4 15) scale(.0968)"><g transform="translate(-395 -438)">'
