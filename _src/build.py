@@ -274,7 +274,7 @@ PAGES = [
   sub="",
   ghost="Appeler Tonio",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("shield-check", "Produit DALEP 2100"), ("image", "Photos avant/après"), ("drop", "Tuiles préservées"), ("check", "Prix fixe au m²")],
+  proof=[("shield-check", "Produit DALEP 2100"), ("image", "Photos avant/après"), ("drop", "Tuiles préservées"), ("check", "Prix fixe au m²"), ("shield", "Garantie décennale")],
   fond='marine',  # TEST 18/11 : fond uni à la place de la photo
   ring_hero=True, form_titre_carte=True, h1_label="Nettoyage de toiture, démoussage + traitement hydrofuge : 9 € le m² au lieu de 17 € le m²",
   # 23/11 : avant / après voisins et étiquetés (« Après » en premier : l'anneau défile de droite à gauche), + 4 démoussages.
@@ -401,7 +401,7 @@ PAGES = [
   sub="",
   ghost="Appeler Tonio",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("image", "Photos avant/après"), ("check", "Prix du devis tenu"), ("shield-check", "Reprise gratuite")],
+  proof=[("image", "Photos avant/après"), ("check", "Prix du devis tenu"), ("shield-check", "Reprise gratuite"), ("shield", "Garantie décennale")],
   offre_mois=True,
   # 23/11 : avant / après voisins et étiquetés, + 3 chantiers de ravalement envoyés par Emrick.
   ring=[("img/ring/facade-apres.jpg", "La même façade après le ravalement de Tonio", "Après"), ("img/ring/facade-avant.jpg", "Façade encrassée et écaillée avant le ravalement de Tonio", "Avant"),
@@ -499,7 +499,7 @@ PAGES = [
   sub="",
   ghost="Appeler Tonio",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("image", "Photos avant/après"), ("layers", "Adapté au support"), ("check", "Prix du devis tenu")],
+  proof=[("image", "Photos avant/après"), ("layers", "Adapté au support"), ("check", "Prix du devis tenu"), ("shield", "Garantie décennale")],
   offre_mois=True,
   # 23/11 : mêmes photos que la galerie ; avant / après voisins et étiquetés (« Après » en premier : l'anneau défile de droite à gauche).
   ring=[("img/ring/facade-apres.jpg", "La même façade après le nettoyage de Tonio", "Après"), ("img/ring/facade-avant.jpg", "Façade encrassée avant l'intervention de Tonio", "Avant"),
@@ -597,7 +597,7 @@ PAGES = [
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("shield-check", "Réparation garantie à vie")],
+  proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("shield-check", "Réparation garantie à vie"), ("shield", "Garantie décennale")],
   offre_note="Réparation garantie à vie",
   # 23/11 : réparations uniquement, + 3 photos envoyées par Emrick (noue zinc, écran sous-toiture refait).
   ring=[("img/ring/toiture-noue-zinc.jpg", "Noue en zinc et tuiles reprises par Tonio"), ("img/ring/toiture-reparation-ecran.jpg", "Réparation en cours : écran sous-toiture et liteaux neufs"),
@@ -885,7 +885,7 @@ PAGES = [
   sub="",
   ghost="Appeler Tonio",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("check", "Devis gratuit"), ("phone", "Rappel sous 24 h"), ("shield-check", "Prix du devis tenu")],
+  proof=[("check", "Devis gratuit"), ("phone", "Rappel sous 24 h"), ("shield-check", "Prix du devis tenu"), ("shield", "Garantie décennale")],
   band=[("check", "Devis gratuit", "sur place")],
   fond='marine',
   ring=[("img/ring/toiture-refection.jpg", "Réfection de toiture par Tonio"), ("img/ring/facade-basque.jpg", "Façade basque après travaux"),
