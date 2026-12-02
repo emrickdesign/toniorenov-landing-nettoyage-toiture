@@ -650,6 +650,19 @@
           if (w1b) l1.style.fontSize = (k * w2 / w1b).toFixed(4) + 'em';
         }
       }
+      // 02/12/2026 (Emrick) : h1-justif = chaque ligne prend exactement la largeur dispo (mêmes bords à gauche et à droite).
+      if (h.classList.contains('h1-justif')) {
+        var plafond = bureau ? 60 : 44;
+        h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) {
+          l.style.fontSize = '100px';
+          for (var i = 0; i < 2; i++) {
+            var w = l.getBoundingClientRect().width;
+            if (w) l.style.fontSize = Math.min(plafond, parseFloat(l.style.fontSize) * dispo / w).toFixed(2) + 'px';
+          }
+        });
+        h.style.fontSize = '';
+        return;
+      }
       var large = 0;
       h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) { large = Math.max(large, l.getBoundingClientRect().width); });
       if (!large) { h.style.fontSize = ''; return; }
@@ -666,6 +679,9 @@
   }
   caler();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  // 02/12/2026 : la police web peut arriver après fonts.ready (chargement différé) : on recale à chaque police chargée et au load.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', caler);
+  window.addEventListener('load', caler);
   var larg = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth === larg) return; larg = window.innerWidth; caler(); });
 })();

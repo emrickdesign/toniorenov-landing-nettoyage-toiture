@@ -841,7 +841,7 @@ PAGES += [
   out='peinture-interieure-devis/index.html', path='/peinture-interieure-devis/',
   title="Devis peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Devis de peinture intérieure gratuit à Bayonne, Anglet, Biarritz et Boucau : Tonio vous rappelle sous 24 h, prix ferme et −30 % sur votre devis ce mois-ci.",
-  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;votre&nbsp;devis</mark></span><span class='h1-offre'><mark class='h1-prix'>ce&nbsp;mois-ci</mark></span>",
+  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;votre&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
   h1_label="Votre devis de peinture en 24 h : −30 % sur votre devis ce mois-ci",
   ghost="Appeler pour un devis",
   proof=[("check", "Devis gratuit"), ("shield-check", "Prix ferme"), ("shield", "Garantie décennale")],
@@ -862,11 +862,11 @@ PAGES += [
   out='peinture-interieure-artisan/index.html', path='/peinture-interieure-artisan/',
   title="Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
-  h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis</mark></span><span class='h1-offre'><mark class='h1-prix'>ce&nbsp;mois-ci</mark></span>",
+  h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
   h1_label="Vous cherchez un artisan peintre ? Reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
   ghost="Appelez-moi",
-  form=dict(_PEINT['form'], t="Je veux être rappelé", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
-            t2="Je veux être rappelé", sans_q_coord=True),
+  form=dict(_PEINT['form'], t="Demander un devis gratuit", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
+            t2="Demander un devis gratuit", sans_q_coord=True),
   faq=[("Qui vient peindre chez moi ?", "Tonio, l'artisan qui a fait la visite et le devis. Pas de sous-traitance ni d'équipe que vous n'avez jamais vue."),
        ("Reprise, neuf ou rénovation : vous faites tout ?", "Oui : reprise d'une peinture ancienne, peinture sur support neuf (plâtre, enduit frais) et rénovation complète avec rebouchage et sous-couche."),
        ("Comment marchent les −30 % ?", _FAQ_PEINT["Comment marchent les −30 % ?"]),
@@ -1223,7 +1223,9 @@ def render(p):
     offre = re.findall(r"<span class='h1-offre'>(.*?)</span>", p['h1'])
     n = max([len(x) for x in lignes] + [len(html.unescape(plain(re.sub(r'<s .*?</s>', '', o)))) * 1.4 for o in offre]) if lignes else 0
     h1_style = f' style="--n:{n:.0f}"' if n else ''
-    h1_cls = (' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
+    # 02/12/2026 (Emrick) : h1_justif = chaque ligne du H1 (offre comprise, sur une ligne, taille unique) prend toute la largeur :
+    # toutes les lignes commencent et finissent au même endroit (app.js cale la taille de chaque ligne).
+    h1_cls = (' class="h1-b h1-justif"' if p.get('h1_justif') else ' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
     h1 = f'<h1{h1_cls}{h1_style} aria-label="{p.get("h1_label") or plain(p["h1"])}">{h1_inner}</h1>'
     # 01/12/2026 : ni « 500 chantiers » ni « RGE » (promesses non prouvées, adspolicy 6020955), même en repli.
     trust = [("home", "Artisan depuis 2009", "basé à Boucau"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),

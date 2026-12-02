@@ -1068,6 +1068,11 @@ a.carte-lab{text-decoration:none}
 .sec-nuit .lead strong,.sec-nuit .lead a{color:#fff}
 .zone-sec .lead strong{color:var(--marine)}
 
+/* 02/12/2026 : H1 justifié (h1_justif) : l'offre fait une seule taille, la ligne entière est en jaune. */
+.hero h1.h1-b.h1-justif mark.h1-prix{font-size:1em}
+.hero h1.h1-b.h1-justif .h1-l,.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre,.hero h1.h1-b.h1-justif mark.h1-prix{letter-spacing:-.025em}
+.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre{margin-top:.08em}
+
 </style>
 </head>
 <body class="angles-droits"><!-- 25/11/2026 (Emrick) : modèle « ravalement » validé, angles droits + photos plus grandes sur toutes les pages -->
@@ -1872,6 +1877,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           if (w1b) l1.style.fontSize = (k * w2 / w1b).toFixed(4) + 'em';
         }
       }
+      // 02/12/2026 (Emrick) : h1-justif = chaque ligne prend exactement la largeur dispo (mêmes bords à gauche et à droite).
+      if (h.classList.contains('h1-justif')) {
+        var plafond = bureau ? 60 : 44;
+        h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) {
+          l.style.fontSize = '100px';
+          for (var i = 0; i < 2; i++) {
+            var w = l.getBoundingClientRect().width;
+            if (w) l.style.fontSize = Math.min(plafond, parseFloat(l.style.fontSize) * dispo / w).toFixed(2) + 'px';
+          }
+        });
+        h.style.fontSize = '';
+        return;
+      }
       var large = 0;
       h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) { large = Math.max(large, l.getBoundingClientRect().width); });
       if (!large) { h.style.fontSize = ''; return; }
@@ -1888,6 +1906,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   caler();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(caler);
+  // 02/12/2026 : la police web peut arriver après fonts.ready (chargement différé) : on recale à chaque police chargée et au load.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', caler);
+  window.addEventListener('load', caler);
   var larg = window.innerWidth;
   window.addEventListener('resize', function () { if (window.innerWidth === larg) return; larg = window.innerWidth; caler(); });
 })();
