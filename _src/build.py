@@ -862,11 +862,11 @@ PAGES += [
   out='peinture-interieure-artisan/index.html', path='/peinture-interieure-artisan/',
   title="Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
-  h1="<span class='h1-l'>Votre artisan peintre</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
-  h1_label="Votre artisan peintre, en reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
-  ghost="Appeler l'artisan peintre",
-  form=dict(_PEINT['form'], t="Se faire rappeler par l'artisan peintre", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
-            t2="Se faire rappeler par l'artisan peintre"),
+  h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis</mark></span><span class='h1-offre'><mark class='h1-prix'>ce&nbsp;mois-ci</mark></span>",
+  h1_label="Vous cherchez un artisan peintre ? Reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
+  ghost="Appelez-moi",
+  form=dict(_PEINT['form'], t="Je veux être rappelé", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
+            t2="Je veux être rappelé", sans_q_coord=True),
   faq=[("Qui vient peindre chez moi ?", "Tonio, l'artisan qui a fait la visite et le devis. Pas de sous-traitance ni d'équipe que vous n'avez jamais vue."),
        ("Reprise, neuf ou rénovation : vous faites tout ?", "Oui : reprise d'une peinture ancienne, peinture sur support neuf (plâtre, enduit frais) et rénovation complète avec rebouchage et sous-couche."),
        ("Comment marchent les −30 % ?", _FAQ_PEINT["Comment marchent les −30 % ?"]),
@@ -1315,7 +1315,9 @@ def render(p):
         if f.get('rappel'):
             q_coord = 'Vos coordonnées pour être rappelé'
             # 25/11/2026 (Emrick) : encadré « Être rappelé par Tonio pour profiter… » retiré : les champs et Envoyer remontent.
-        fsteps += f'<div class="fstep" data-step="{n_et}">{compte(n_et)}{rappel}<p class="fq" tabindex="-1" data-focus>{q_coord}</p>{champs}</div>\n        '
+        # 02/12/2026 (Emrick, page artisan) : form sans_q_coord=True retire la ligne « Vos coordonnées pour être rappelé ».
+        ligne_q = '' if f.get('sans_q_coord') else f'<p class="fq" tabindex="-1" data-focus>{q_coord}</p>'
+        fsteps += f'<div class="fstep" data-step="{n_et}">{compte(n_et)}{rappel}{ligne_q}{champs}</div>\n        '
         fsteps += f'<div class="fstep" data-step="{n_et + 1}" aria-live="polite">'
         carte_t = (f'<h2 class="fc-t">{plain(titre)}</h2>' + ((f'<p class="fc-sub">{f["sub_haut"]}</p>' if f.get('sub_haut') else '') if hero else f'<p class="fc-sub">{f["sub"]}</p>')) if p.get('form_titre_carte') else ''
         corps = f'''<div class="devis-shell">
