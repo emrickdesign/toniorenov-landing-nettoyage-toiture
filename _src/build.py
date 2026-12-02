@@ -841,7 +841,7 @@ PAGES += [
   out='peinture-interieure-devis/index.html', path='/peinture-interieure-devis/',
   title="Devis peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Devis de peinture intérieure gratuit à Bayonne, Anglet, Biarritz et Boucau : Tonio vous rappelle sous 24 h, prix ferme et −30 % sur votre devis ce mois-ci.",
-  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;votre&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
+  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;votre&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True, topbar_bleu=True,
   h1_label="Votre devis de peinture en 24 h : −30 % sur votre devis ce mois-ci",
   ghost="Appeler pour un devis",
   proof=[("check", "Devis gratuit"), ("shield-check", "Prix ferme"), ("shield", "Garantie décennale")],
@@ -862,7 +862,7 @@ PAGES += [
   out='peinture-interieure-artisan/index.html', path='/peinture-interieure-artisan/',
   title="Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
-  h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
+  h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True, topbar_bleu=True,
   h1_label="Vous cherchez un artisan peintre ? Reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
   ghost="Appelez-moi",
   form=dict(_PEINT['form'], t="Recevez un devis gratuit", sub_haut="En laissant vos coordonnées",
@@ -1426,7 +1426,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <!-- 25/11/2026 (Emrick) : l'entreprise dans une petite barre blanche en haut (non collante), pour séparer du hero. -->
 <!-- 01/12/2026 (audit niveau de qualité A5) : logo = lien vers la page « L'entreprise » (/tonio-renov/), + petites ancres de la page. À VALIDER PAR EMRICK. -->
-<header class="topbar"><div class="topbar-in"><a class="brand topbar-brand" href="/" aria-label="{s['name']}, artisan à Boucau depuis 2009">{mark(False)}<span><b>{s['name']}</b><small>Artisan à Boucau depuis 2009</small></span></a>{topnav}</div></header>
+<header class="topbar{' topbar-bleu' if p.get('topbar_bleu') else ''}"><div class="topbar-in"><a class="brand topbar-brand" href="/" aria-label="{s['name']}, artisan à Boucau depuis 2009">{mark(bool(p.get('topbar_bleu')))}<span><b>{s['name']}</b><small>Artisan à Boucau depuis 2009</small></span></a>{topnav}</div></header>
 
 <main id="top"{' class="form-bleu"' if p.get('form_bleu') else ''}>
 <section class="hero{(' fond-uni fond-' + p['fond']) if p.get('fond') else ''}">
