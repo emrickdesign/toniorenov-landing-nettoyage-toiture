@@ -164,7 +164,7 @@
     function validate() {
       if (cur === TOTAL) {
         next.disabled = !(val('nom').length > 1 && val('tel').replace(/\D/g, '').length >= 9);
-        lbl.textContent = 'Envoyer';
+        lbl.textContent = form.getAttribute('data-envoyer') || 'Envoyer';  // 02/12/2026 : libellé propre à la page (form envoyer=…)
       } else if (cur < TOTAL) {
         next.disabled = !reponses[fieldOf(cur)];
         lbl.textContent = 'Continuer';

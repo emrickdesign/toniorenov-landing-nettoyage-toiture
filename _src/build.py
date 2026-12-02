@@ -845,8 +845,8 @@ PAGES += [
   h1_label="Votre devis de peinture en 24 h : −30 % sur votre devis ce mois-ci",
   ghost="Appeler pour un devis",
   proof=[("check", "Devis gratuit"), ("shield-check", "Prix ferme"), ("shield", "Garantie décennale")],
-  form=dict(_PEINT['form'], t="Se faire recontacter pour le devis", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
-            t2="Se faire recontacter pour le devis"),
+  form=dict(_PEINT['form'], t="Recevez un devis gratuit", sub_haut="En laissant vos coordonnées",
+            t2="Recevez un devis gratuit", sans_q_coord=True, envoyer="Recevoir mon devis"),
   faq=[("Le devis est-il vraiment gratuit ?", "Oui. La visite et le devis sont gratuits et sans engagement. Vous signez si le prix vous convient, sinon on en reste là."),
        ("Quand Tonio me rappelle-t-il ?", "Sous 24 h après votre appel ou votre demande. Il cale alors la visite chez vous pour faire le devis."),
        ("Comment marchent les −30 % ?", "Toute demande de devis faite ce mois-ci a droit à 30 % de remise. Elle est déduite directement sur le devis, et vous payez le prix remisé."),
@@ -865,8 +865,8 @@ PAGES += [
   h1="<span class='h1-l'>Vous cherchez un artisan peintre&nbsp;?</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
   h1_label="Vous cherchez un artisan peintre ? Reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
   ghost="Appelez-moi",
-  form=dict(_PEINT['form'], t="Demander un devis gratuit", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
-            t2="Demander un devis gratuit", sans_q_coord=True),
+  form=dict(_PEINT['form'], t="Recevez un devis gratuit", sub_haut="En laissant vos coordonnées",
+            t2="Recevez un devis gratuit", sans_q_coord=True, envoyer="Recevoir mon devis"),
   faq=[("Qui vient peindre chez moi ?", "Tonio, l'artisan qui a fait la visite et le devis. Pas de sous-traitance ni d'équipe que vous n'avez jamais vue."),
        ("Reprise, neuf ou rénovation : vous faites tout ?", "Oui : reprise d'une peinture ancienne, peinture sur support neuf (plâtre, enduit frais) et rénovation complète avec rebouchage et sous-couche."),
        ("Comment marchent les −30 % ?", _FAQ_PEINT["Comment marchent les −30 % ?"]),
@@ -1324,7 +1324,7 @@ def render(p):
         carte_t = (f'<h2 class="fc-t">{plain(titre)}</h2>' + ((f'<p class="fc-sub">{f["sub_haut"]}</p>' if f.get('sub_haut') else '') if hero else f'<p class="fc-sub">{f["sub"]}</p>')) if p.get('form_titre_carte') else ''
         corps = f'''<div class="devis-shell">
       {carte_t}
-      <form class="devis-form form-simple" data-pos="{pos}" data-domaine="{DOMAINE_PAGE.get(p['out'].split('/')[0], f.get('domaine') or '')}" novalidate>
+      <form class="devis-form form-simple" data-pos="{pos}"{f' data-envoyer="{f["envoyer"]}"' if f.get('envoyer') else ''} data-domaine="{DOMAINE_PAGE.get(p['out'].split('/')[0], f.get('domaine') or '')}" novalidate>
         {fsteps}<div class="done"><div class="done-ic">{ic("check")}</div><h3 tabindex="-1" data-focus>Demande envoyée</h3><p>Merci ! Un artisan {s['name']} vous rappelle sous 24h pour affiner le devis.</p><a class="btn btn-call" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone")}<span>Ou appelez le {s['phone']}</span></a></div></div>
         <div class="factions">{next_btn}</div>
       </form>
