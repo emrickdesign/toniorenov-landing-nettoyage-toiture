@@ -1031,10 +1031,13 @@ a.carte-lab{text-decoration:none}
 
 /* 02/12/2026 : H1 justifié (h1_justif) : l'offre fait une seule taille, la ligne entière est en jaune. */
 .hero h1.h1-b.h1-justif mark.h1-prix{font-size:1em}
-.hero h1.h1-b.h1-justif .h1-l,.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre,.hero h1.h1-b.h1-justif mark.h1-prix{letter-spacing:-.025em}
+.hero h1.h1-b.h1-justif .h1-l,.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre{letter-spacing:-.025em}
+.hero h1.h1-b.h1-justif mark.h1-prix{letter-spacing:inherit}
 .hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre{margin-top:.08em}
 /* 02/12/2026 (Emrick, pages peinture) : barre du haut en bleu nuit, plus discrète (option topbar_bleu). */
-.topbar.topbar-bleu{background:var(--nuit);border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
+.topbar.topbar-bleu{background:linear-gradient(90deg,#18222e 0%,#242b38 50%,#323641 100%);border-bottom:0;box-shadow:none}
+/* 02/12/2026 : pas d'arrondi entre la barre et le haut de page (angles-droits mettait 2 px partout : petits points clairs dans les coins). */
+.angles-droits .topbar,.angles-droits main,.angles-droits .hero,.angles-droits .hero-bg,.angles-droits .hero-bg img,.angles-droits .hero-in,.angles-droits .hero::before,.angles-droits .hero::after{border-radius:0 !important}
 .topbar-bleu .topbar-brand{color:#fff}
 .topbar-bleu .topbar-brand small{color:rgba(255,255,255,.62)}
 .topbar-bleu .topnav a{color:rgba(255,255,255,.82)}

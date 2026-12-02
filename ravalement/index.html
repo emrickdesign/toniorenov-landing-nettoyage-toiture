@@ -1069,10 +1069,13 @@ a.carte-lab{text-decoration:none}
 
 /* 02/12/2026 : H1 justifié (h1_justif) : l'offre fait une seule taille, la ligne entière est en jaune. */
 .hero h1.h1-b.h1-justif mark.h1-prix{font-size:1em}
-.hero h1.h1-b.h1-justif .h1-l,.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre,.hero h1.h1-b.h1-justif mark.h1-prix{letter-spacing:-.025em}
+.hero h1.h1-b.h1-justif .h1-l,.hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre{letter-spacing:-.025em}
+.hero h1.h1-b.h1-justif mark.h1-prix{letter-spacing:inherit}
 .hero h1.h1-b.h1-justif .h1-sub,.hero h1.h1-b.h1-justif .h1-offre{margin-top:.08em}
 /* 02/12/2026 (Emrick, pages peinture) : barre du haut en bleu nuit, plus discrète (option topbar_bleu). */
-.topbar.topbar-bleu{background:var(--nuit);border-bottom-color:rgba(255,255,255,.08);box-shadow:none}
+.topbar.topbar-bleu{background:linear-gradient(90deg,#18222e 0%,#242b38 50%,#323641 100%);border-bottom:0;box-shadow:none}
+/* 02/12/2026 : pas d'arrondi entre la barre et le haut de page (angles-droits mettait 2 px partout : petits points clairs dans les coins). */
+.angles-droits .topbar,.angles-droits main,.angles-droits .hero,.angles-droits .hero-bg,.angles-droits .hero-bg img,.angles-droits .hero-in,.angles-droits .hero::before,.angles-droits .hero::after{border-radius:0 !important}
 .topbar-bleu .topbar-brand{color:#fff}
 .topbar-bleu .topbar-brand small{color:rgba(255,255,255,.62)}
 .topbar-bleu .topnav a{color:rgba(255,255,255,.82)}
@@ -1880,13 +1883,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }
       // 02/12/2026 (Emrick) : h1-justif = chaque ligne prend exactement la largeur dispo (mêmes bords à gauche et à droite).
       if (h.classList.contains('h1-justif')) {
-        var plafond = bureau ? 60 : 44;
-        h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) {
-          l.style.fontSize = '100px';
+        // Même taille de police pour toutes les lignes (celle qui fait tenir la ligne de référence, .h1-sub sinon .h1-l,
+        // pile dans la largeur) ; les autres lignes rattrapent l'écart en écartant ou resserrant TRÈS légèrement les
+        // lettres (±0,035 em max). Au-delà (phrase trop différente), la ligne prend sa propre taille, comme avant.
+        var plafond = bureau ? 60 : 44, lignes = [].slice.call(h.querySelectorAll('.h1-l, .h1-sub, .h1-offre'));
+        var ref = h.querySelector('.h1-sub') || h.querySelector('.h1-l');
+        function espace(l, px) { [l].concat([].slice.call(l.querySelectorAll('mark'))).forEach(function (e) { e.style.letterSpacing = px; }); }
+        function remplir(l) {
+          espace(l, ''); l.style.fontSize = '100px';
           for (var i = 0; i < 2; i++) {
             var w = l.getBoundingClientRect().width;
             if (w) l.style.fontSize = Math.min(plafond, parseFloat(l.style.fontSize) * dispo / w).toFixed(2) + 'px';
           }
+          return parseFloat(l.style.fontSize);
+        }
+        var fs = remplir(ref);
+        lignes.forEach(function (l) {
+          if (l === ref) return;
+          espace(l, ''); l.style.fontSize = fs + 'px';
+          var w = l.getBoundingClientRect().width, n = (l.textContent || '').length;
+          var delta = n ? (dispo - w) / n : 0;
+          if (Math.abs(delta) <= 0.035 * fs) espace(l, (-0.025 * fs + delta).toFixed(3) + 'px');
+          else remplir(l);
         });
         h.style.fontSize = '';
         return;

@@ -652,13 +652,28 @@
       }
       // 02/12/2026 (Emrick) : h1-justif = chaque ligne prend exactement la largeur dispo (mêmes bords à gauche et à droite).
       if (h.classList.contains('h1-justif')) {
-        var plafond = bureau ? 60 : 44;
-        h.querySelectorAll('.h1-l, .h1-sub, .h1-offre').forEach(function (l) {
-          l.style.fontSize = '100px';
+        // Même taille de police pour toutes les lignes (celle qui fait tenir la ligne de référence, .h1-sub sinon .h1-l,
+        // pile dans la largeur) ; les autres lignes rattrapent l'écart en écartant ou resserrant TRÈS légèrement les
+        // lettres (±0,035 em max). Au-delà (phrase trop différente), la ligne prend sa propre taille, comme avant.
+        var plafond = bureau ? 60 : 44, lignes = [].slice.call(h.querySelectorAll('.h1-l, .h1-sub, .h1-offre'));
+        var ref = h.querySelector('.h1-sub') || h.querySelector('.h1-l');
+        function espace(l, px) { [l].concat([].slice.call(l.querySelectorAll('mark'))).forEach(function (e) { e.style.letterSpacing = px; }); }
+        function remplir(l) {
+          espace(l, ''); l.style.fontSize = '100px';
           for (var i = 0; i < 2; i++) {
             var w = l.getBoundingClientRect().width;
             if (w) l.style.fontSize = Math.min(plafond, parseFloat(l.style.fontSize) * dispo / w).toFixed(2) + 'px';
           }
+          return parseFloat(l.style.fontSize);
+        }
+        var fs = remplir(ref);
+        lignes.forEach(function (l) {
+          if (l === ref) return;
+          espace(l, ''); l.style.fontSize = fs + 'px';
+          var w = l.getBoundingClientRect().width, n = (l.textContent || '').length;
+          var delta = n ? (dispo - w) / n : 0;
+          if (Math.abs(delta) <= 0.035 * fs) espace(l, (-0.025 * fs + delta).toFixed(3) + 'px');
+          else remplir(l);
         });
         h.style.fontSize = '';
         return;
