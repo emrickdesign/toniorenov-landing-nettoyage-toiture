@@ -829,6 +829,56 @@ PAGES = [
  ),
 ]
 
+# 02/12/2026 (Emrick) : la campagne « TONIO Hiver 26-27 PEINTURE » sépare deux intentions, chacune sa page.
+#  /peinture-interieure-devis/   ← groupe « Devis peinture intérieure » (je veux un devis)
+#  /peinture-interieure-artisan/ ← groupe « Artisan peinture intérieure » (je cherche un artisan, une entreprise)
+# Même gabarit que /peinture-interieure/ (avis, photos, zone) ; seuls le hero, le formulaire, la FAQ et les
+# sections du bas changent (sections dans _src/seo/peinture-interieure-devis.json et -artisan.json).
+_PEINT = next(p for p in PAGES if p['out'] == 'peinture-interieure/index.html')
+_FAQ_PEINT = dict(_PEINT['faq'])
+PAGES += [
+ dict(_PEINT,
+  out='peinture-interieure-devis/index.html', path='/peinture-interieure-devis/',
+  title="Devis peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
+  desc="Devis de peinture intérieure gratuit à Bayonne, Anglet, Biarritz et Boucau : Tonio vous rappelle sous 24 h, prix ferme et −30 % sur votre devis ce mois-ci.",
+  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;votre&nbsp;devis</mark></span><span class='h1-offre'><mark class='h1-prix'>ce&nbsp;mois-ci</mark></span>",
+  h1_label="Votre devis de peinture en 24 h : −30 % sur votre devis ce mois-ci",
+  ghost="Appeler pour un devis",
+  proof=[("check", "Devis gratuit"), ("shield-check", "Prix ferme"), ("shield", "Garantie décennale")],
+  form=dict(_PEINT['form'], t="Se faire recontacter pour le devis", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
+            t2="Se faire recontacter pour le devis"),
+  faq=[("Le devis est-il vraiment gratuit ?", "Oui. La visite et le devis sont gratuits et sans engagement. Vous signez si le prix vous convient, sinon on en reste là."),
+       ("Quand Tonio me rappelle-t-il ?", "Sous 24 h après votre appel ou votre demande. Il cale alors la visite chez vous pour faire le devis."),
+       ("Comment marchent les −30 % ?", "Toute demande de devis faite ce mois-ci a droit à 30 % de remise. Elle est déduite directement sur le devis, et vous payez le prix remisé."),
+       ("Le prix du devis peut-il bouger ?", "Non. Le prix du devis est celui que vous payez. En cas d'imprévu, Tonio vous le montre, et rien ne s'ajoute sans votre accord écrit."),
+       ("Pourquoi pas de prix au m² en ligne ?", "Deux murs de même surface ne demandent pas le même travail. Un mur sain se peint vite, un mur fissuré se prépare d'abord. Tonio chiffre après avoir vu."),
+       ("Le devis comprend-il la préparation des murs ?", "Oui. Rebouchage, ponçage et sous-couche sont écrits sur le devis, avant les deux couches de finition."),
+       ("Quelle peinture est prévue sur le devis ?", "Des peintures professionnelles Tollens. La finition, mate, satinée ou veloutée, se choisit avec vous selon la pièce."),
+       ("Si je signe, qui fait les travaux ?", "Tonio lui-même, sans sous-traitance. Ses travaux sont couverts par la garantie décennale et l'assurance RC Pro.")],
+  cta=dict(t="Votre devis de peinture, sans attendre", p="<strong>Rappel sous 24h</strong>, devis gratuit et sans engagement."),
+  zone_lead="<strong>Entreprise de peinture locale</strong> : le devis est fait par Tonio, qui peindra lui-même, de Boucau à Bayonne, Anglet et Biarritz, jusqu'à Hendaye et Capbreton.",
+ ),
+ dict(_PEINT,
+  out='peinture-interieure-artisan/index.html', path='/peinture-interieure-artisan/',
+  title="Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
+  desc="Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
+  h1="<span class='h1-l'>Votre artisan peintre</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>",
+  h1_label="Votre artisan peintre, en reprise, neuf ou rénovation : −30 % sur le devis ce mois-ci",
+  ghost="Appeler l'artisan peintre",
+  form=dict(_PEINT['form'], t="Se faire rappeler par l'artisan peintre", sub_haut="Profitez des −30&nbsp;% ce&nbsp;mois-ci",
+            t2="Se faire rappeler par l'artisan peintre"),
+  faq=[("Qui vient peindre chez moi ?", "Tonio, l'artisan qui a fait la visite et le devis. Pas de sous-traitance ni d'équipe que vous n'avez jamais vue."),
+       ("Reprise, neuf ou rénovation : vous faites tout ?", "Oui : reprise d'une peinture ancienne, peinture sur support neuf (plâtre, enduit frais) et rénovation complète avec rebouchage et sous-couche."),
+       ("Comment marchent les −30 % ?", _FAQ_PEINT["Comment marchent les −30 % ?"]),
+       ("Le devis est-il gratuit ?", _FAQ_PEINT["Le devis de peintre est-il gratuit ?"]),
+       ("Combien de couches posez-vous ?", _FAQ_PEINT["Combien de couches posez-vous ?"]),
+       ("Vous bougez les meubles ?", _FAQ_PEINT["Vous bougez les meubles ?"]),
+       ("Quelles peintures utilisez-vous ?", _FAQ_PEINT["Quelles peintures utilisez-vous ?"]),
+       ("Quelles garanties proposez-vous ?", _FAQ_PEINT["Quelles garanties proposez-vous ?"])],
+  cta=dict(t="Votre artisan peintre, du devis à la dernière couche", p="<strong>Devis gratuit sous 24h</strong>, aucun engagement."),
+ ),
+]
+
 # ----------------------------- Médias : photos d'illustration libres de droits (Unsplash) -----------------------------
 MEDIA = {
  'index.html': dict(mode='slider', b='demoussage-avant', a='demoussage-apres', tb='Avant', ta='Après',
@@ -861,6 +911,7 @@ MEDIA = {
                     ab="Mur à repeindre (photo d'illustration — à remplacer par chantier peinture intérieure réel)", aa="Mur repeint (photo d'illustration — à remplacer)",
                     bgm='peinture-bg-methode', bgc='peinture-bg-cta'),
 }
+MEDIA['peinture-interieure-devis/index.html'] = MEDIA['peinture-interieure-artisan/index.html'] = MEDIA['peinture-interieure/index.html']
 
 def dims(name):
     try:
@@ -1119,7 +1170,7 @@ def faq_html(items):
 # Données structurées (C1/G10) : aucun effet prouvé sur le niveau de qualité, cohérence entreprise + bonus SEO.
 # Pas d'aggregateRating : les avis viennent de la fiche Google (consignes Google : pas d'avis repris d'un autre site,
 # et les avis « sur soi-même » d'une LocalBusiness ne donnent pas d'étoiles).
-SCHEMA_TYPE = {'peinture-interieure': 'HousePainter', 'ravalement': 'HomeAndConstructionBusiness',
+SCHEMA_TYPE = {'peinture-interieure': 'HousePainter', 'peinture-interieure-devis': 'HousePainter', 'peinture-interieure-artisan': 'HousePainter', 'ravalement': 'HomeAndConstructionBusiness',
                'nettoyage-facade': 'HomeAndConstructionBusiness', 'devis': 'HomeAndConstructionBusiness'}
 def jsonld(p=None, url=None, faq=None):
     s = SITE
@@ -1140,7 +1191,7 @@ def jsonld(p=None, url=None, faq=None):
 # Pied de page et page « L'entreprise » : les pages de campagne publiées sous potentieel.fr/tonio-renov/.
 PRESTATIONS = [('couvreur', 'Fuite et réparation de toiture'), ('refection-toiture', 'Réfection de toiture et charpente'),
                ('entretien', 'Nettoyage de toiture'), ('ravalement', 'Ravalement et peinture de façade'),
-               ('nettoyage-facade', 'Nettoyage de façade'), ('peinture-interieure', 'Peinture intérieure')]
+               ('nettoyage-facade', 'Nettoyage de façade'), ('peinture-interieure-artisan', 'Peinture intérieure')]
 FOOT_TAG = "Toiture, façade &amp; peinture · Boucau"
 FOOT_TXT = ("Artisan couvreur et peintre basé à Boucau depuis 2009 : réparation, réfection et nettoyage de toiture, charpente, "
             "façade et peinture intérieure, sur la Côte Basque et le sud des Landes. Devis gratuit, garantie décennale.")
@@ -1233,6 +1284,7 @@ def render(p):
 
     DOMAINE_PAGE = {'entretien': 'Nettoyage de toiture', 'couvreur': 'Fuite / réparation de toiture', 'refection-toiture': 'Réfection de toiture',
                     'ravalement': 'Ravalement de façade', 'nettoyage-facade': 'Nettoyage de façade', 'peinture-interieure': 'Peinture intérieure',
+                    'peinture-interieure-devis': 'Peinture intérieure', 'peinture-interieure-artisan': 'Peinture intérieure',
                     'devis': 'Devis (toiture, façade ou peinture)'}
 
     def devis_bloc(pos, titre, ident, hero=False):
@@ -1265,7 +1317,7 @@ def render(p):
             # 25/11/2026 (Emrick) : encadré « Être rappelé par Tonio pour profiter… » retiré : les champs et Envoyer remontent.
         fsteps += f'<div class="fstep" data-step="{n_et}">{compte(n_et)}{rappel}<p class="fq" tabindex="-1" data-focus>{q_coord}</p>{champs}</div>\n        '
         fsteps += f'<div class="fstep" data-step="{n_et + 1}" aria-live="polite">'
-        carte_t = (f'<h2 class="fc-t">{plain(titre)}</h2>' + ('' if hero else f'<p class="fc-sub">{f["sub"]}</p>')) if p.get('form_titre_carte') else ''
+        carte_t = (f'<h2 class="fc-t">{plain(titre)}</h2>' + ((f'<p class="fc-sub">{f["sub_haut"]}</p>' if f.get('sub_haut') else '') if hero else f'<p class="fc-sub">{f["sub"]}</p>')) if p.get('form_titre_carte') else ''
         corps = f'''<div class="devis-shell">
       {carte_t}
       <form class="devis-form form-simple" data-pos="{pos}" data-domaine="{DOMAINE_PAGE.get(p['out'].split('/')[0], f.get('domaine') or '')}" novalidate>
@@ -1540,7 +1592,7 @@ Téléphone : {tel} · E-mail : {mail}</p>
 POTENTIEEL = os.path.join(os.path.expanduser('~'), 'Documents', 'Potentieel site ', 'tonio-renov')
 PREFIXE = '/tonio-renov'
 PAGES_POTENTIEEL = ['couvreur', 'refection-toiture', 'entretien', 'ravalement', 'nettoyage-facade',
-                    'peinture-interieure', 'devis', 'mentions-legales', 'confidentialite']
+                    'peinture-interieure', 'peinture-interieure-devis', 'peinture-interieure-artisan', 'devis', 'mentions-legales', 'confidentialite']
 
 def prefixer(page):
     page = re.sub(r'(\s(?:href|src|data-full|action|poster)=")/(?!/)', r'\1' + PREFIXE + '/', page)
@@ -1582,7 +1634,7 @@ def sitemap_potentieel():
     if not os.path.exists(SITEMAP): print('sitemap.xml absent, sauté'); return
     import datetime
     jour = datetime.date.today().isoformat()
-    urls = [''] + [d + '/' for d, _ in PRESTATIONS] + ['devis/']
+    urls = [''] + [d + '/' for d, _ in PRESTATIONS] + ['peinture-interieure-devis/', 'devis/']
     bloc = '  <!-- tonio-renov:debut -->\n' + ''.join(
         f'  <url>\n    <loc>{SITE["base"]}/{u}</loc>\n    <lastmod>{jour}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{"0.5" if u else "0.4"}</priority>\n  </url>\n' for u in urls) + '  <!-- tonio-renov:fin -->\n'
     sm = open(SITEMAP, encoding='utf-8').read()

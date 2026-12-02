@@ -1,0 +1,164 @@
+{
+ "title": "Devis peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
+ "desc": "Devis de peinture intérieure gratuit à Bayonne, Anglet, Biarritz et Boucau : Tonio vous rappelle sous 24 h, prix ferme et −30 % sur votre devis ce mois-ci.",
+ "sections": [
+  {
+   "h2": "Ce que contient votre devis de peinture",
+   "lead": "Un <strong>devis d'artisan peintre</strong> écrit après la visite, pas un prix lancé au téléphone. Voici ce que Tonio y met.",
+   "items": [
+    {
+     "q": "Chaque pièce, chaque surface",
+     "a": "Murs, plafonds, boiseries, cage d'escalier : le devis liste ce qui est à peindre, pièce par pièce, avec les surfaces mesurées chez vous.",
+     "ic": "search"
+    },
+    {
+     "q": "La préparation des murs",
+     "a": "Rebouchage, ponçage, sous-couche : dans un devis de rénovation de peinture, la remise en état des murs a sa propre ligne. Vous savez ce que vous payez.",
+     "ic": "layers"
+    },
+    {
+     "q": "La peinture et la finition",
+     "a": "Peinture professionnelle Tollens, finition mate, satinée ou veloutée selon la pièce : une sous-couche, puis deux couches.",
+     "ic": "roller"
+    },
+    {
+     "q": "Un prix ferme",
+     "a": "Le montant du devis est celui de la facture. Si un mur cache une mauvaise surprise, Tonio vous la montre, et rien ne s'ajoute sans votre accord écrit.",
+     "ic": "shield-check"
+    },
+    {
+     "q": "Les −30&nbsp;% déjà déduits",
+     "a": "Pour une demande faite ce mois-ci, la remise de 30 % est écrite sur le devis. Le prix remisé est celui que vous payez.",
+     "ic": "check"
+    }
+   ],
+   "mode": "liste",
+   "id": "devis-peintre"
+  },
+  {
+   "h2": "Votre devis de peinture en 4 étapes",
+   "lead": "Pas de plateforme ni d'intermédiaire : l'artisan peintre qui chiffre est celui qui peint.",
+   "items": [
+    {
+     "q": "Vous appelez ou laissez votre numéro",
+     "a": "Au 05 25 68 01 58, ou avec votre prénom et votre téléphone dans le formulaire. Deux informations, rien d'autre."
+    },
+    {
+     "q": "Tonio vous rappelle sous 24 h",
+     "a": "Il fait le point avec vous sur les pièces à peindre et cale un passage chez vous."
+    },
+    {
+     "q": "La visite",
+     "a": "Tonio regarde l'état des murs et des plafonds, mesure, et vous conseille sur la finition. La visite ne coûte rien."
+    },
+    {
+     "q": "Le devis",
+     "a": "Vous recevez un devis détaillé, gratuit et sans engagement. Vous signez si vous voulez, quand vous voulez."
+    }
+   ],
+   "mode": "etapes",
+   "id": "methode"
+  },
+  {
+   "h2": "Devis peintre à Bayonne, Anglet, Biarritz et Boucau",
+   "lead": "Tonio Rénov' est une <strong>entreprise de peinture</strong> de Boucau. Le peintre qui fait votre devis est celui qui viendra peindre.",
+   "items": [
+    {
+     "q": "Devis peintre à Bayonne",
+     "a": "Appartement du centre ou maison, Tonio vient de Boucau en quelques minutes. Peintre en bâtiment à Bayonne ou peintre intérieur pour une seule pièce : le devis se fait chez vous, gratuitement.",
+     "ville": "Bayonne"
+    },
+    {
+     "q": "Devis peinture à Anglet",
+     "a": "Entreprise de peinture à Anglet ou artisan peintre, vous parlez à Tonio du premier appel jusqu'au chantier. Le séjour à moulures des photos de cette page a été repeint à Anglet.",
+     "ville": "Anglet"
+    },
+    {
+     "q": "Devis peintre à Biarritz",
+     "a": "L'air marin finit par marquer les murs intérieurs. Sur le devis, Tonio prévoit la préparation nécessaire avant de peindre, pour que la finition tienne. Même artisan et même prix ferme qu'à Bayonne.",
+     "ville": "Biarritz"
+    },
+    {
+     "q": "Devis peintre à Boucau et à Tarnos",
+     "a": "Boucau, c'est là que Tonio est installé. Pour un peintre à Boucau ou à Tarnos, la visite se cale vite et le devis de peinture est gratuit.",
+     "ville": "Boucau",
+     "ic": "home"
+    },
+    {
+     "q": "Capbreton, Saint-Jean-de-Luz, Hendaye",
+     "a": "Entreprise de peinture à Capbreton ou à Saint-Jean-de-Luz, peintre en bâtiment à Hendaye : Tonio se déplace aussi, avec le même devis gratuit et le même rappel sous 24 h."
+    }
+   ],
+   "mode": "carte",
+   "id": "villes"
+  },
+  {
+   "h2": "Ce que Tonio chiffre dans un devis de peinture",
+   "lead": "<strong>Peinture intérieure</strong> en reprise, sur support neuf ou en rénovation complète, pour une pièce ou tout le logement.",
+   "items": [
+    {
+     "q": "Un appartement ou une maison entière",
+     "a": "Avant une vente, une location ou un emménagement, le devis couvre toutes les pièces, avec un planning annoncé à l'avance.",
+     "img": "img/galerie-real-peinture-appartement-blanc.jpg",
+     "alt": "Appartement entièrement repeint en blanc",
+     "tag": "Logement complet",
+     "ic": "home"
+    },
+    {
+     "q": "Une seule pièce à rafraîchir",
+     "a": "Un salon, une chambre, un couloir : un petit chantier a droit au même devis détaillé qu'un grand.",
+     "img": "img/galerie-real-peinture-mur-vert.jpg",
+     "alt": "Mur de salon repeint en vert sauge",
+     "tag": "Une pièce",
+     "ic": "roller"
+    },
+    {
+     "q": "Murs fissurés, jaunis ou qui s'écaillent",
+     "a": "Le devis prévoit le rebouchage et la sous-couche avant la finition. Si une tache d'humidité revient, Tonio vous en parle avant de chiffrer la peinture.",
+     "img": "img/galerie-real-peinture-salle-de-bain.jpg",
+     "alt": "Salle de bain, mur repeint en terracotta",
+     "tag": "Murs abîmés",
+     "ic": "crack"
+    },
+    {
+     "q": "Plâtre ou enduit neufs",
+     "a": "Sur un support neuf, la sous-couche compte autant que la finition. Elle est écrite sur le devis, avec les deux couches qui suivent.",
+     "img": "img/galerie-real-peinture-soubassement-vert.jpg",
+     "alt": "Soubassement, porte et escalier peints en vert",
+     "tag": "Support neuf",
+     "ic": "layers"
+    }
+   ],
+   "mode": "cartes",
+   "id": "prestations"
+  },
+  {
+   "h2": "Trouver un peintre quand on est un particulier",
+   "lead": "Vous cherchez un peintre autour de chez vous et vous voulez comparer les devis ? Quelques repères avant de choisir.",
+   "items": [
+    {
+     "q": "Ce qu'un devis sérieux doit indiquer",
+     "a": "Un devis écrit après visite, le détail de la préparation, le nom de la peinture et la garantie décennale. Celui de Tonio indique les quatre.",
+     "ic": "search"
+    },
+    {
+     "q": "Artisan peintre ou entreprise de peinture ?",
+     "a": "Chez Tonio Rénov', c'est la même chose : une entreprise installée à Boucau depuis 2009, et un artisan qui peint lui-même, sans sous-traitance.",
+     "ic": "award"
+    },
+    {
+     "q": "Un peintre en bâtiment à proximité",
+     "a": "Entre Capbreton et Hendaye, Tonio se déplace pour la visite et le devis sans rien vous facturer.",
+     "ic": "pin"
+    },
+    {
+     "q": "Des avis à lire avant d'appeler",
+     "a": "Ses 7 avis Google sont notés 5/5. Vous les trouvez plus haut sur cette page.",
+     "ic": "check"
+    }
+   ],
+   "mode": "liste-sombre",
+   "id": "particulier"
+  }
+ ]
+}
