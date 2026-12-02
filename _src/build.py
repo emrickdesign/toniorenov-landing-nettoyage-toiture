@@ -752,7 +752,8 @@ PAGES = [
         ("img/ring/peinture-soubassement-vert.jpg", "Soubassement, porte et escalier peints en vert"), ("img/ring/peinture-bleu.jpg", "Tonio peint une chambre en bleu clair"),
         ("img/ring/peinture-appartement-blanc.jpg", "Appartement entièrement repeint en blanc"), ("img/ring/peinture-mur-vert.jpg", "Mur de salon repeint en vert sauge"),
         ("img/ring/peinture-dressing.jpg", "Dressing et murs repeints par Tonio"), ("img/ring/peinture-couloir-bleu.jpg", "Couloir avec un mur bleu canard"),
-        ("img/ring/peinture-salle-de-bain.jpg", "Salle de bain, mur repeint en terracotta"), ("img/ring/peinture-salon-creme.jpg", "Salon repeint en crème")],
+        ("img/ring/peinture-salle-de-bain.jpg", "Salle de bain, mur repeint en terracotta"), ("img/ring/peinture-salon-creme.jpg", "Salon repeint en crème"),
+        ("img/ring/peinture-chambre-apres.jpg", "La même chambre après le passage de Tonio : mur bleu et parquet", "Après"), ("img/ring/peinture-chambre-avant.jpg", "Chambre avant les travaux de peinture", "Avant")],
   band=[("check", "Devis gratuit", "sur place")],
   signs=dict(t="", p="", items=[]),
   method_steps=[],
@@ -1244,9 +1245,17 @@ def render(p):
         def anneau_attrs(c, k):
             if c == 0 and k == 0: return ('fetchpriority="high" ' if p.get('fond') else '') + 'decoding="async" draggable="false"'
             return ('' if c == 0 else 'loading="lazy" ') + 'decoding="async" draggable="false"'
+        # 02/12/2026 (Emrick : photos répétées) : la case i de l'anneau est à 90° + 30°×i. Avec moins de 12 photos,
+        # chaque case restante reprend la photo la plus éloignée de ses autres apparitions (à l'opposé, 180°),
+        # pour qu'une même photo ne soit jamais visible deux fois à l'écran.
+        ordre = list(range(min(len(ph), 12)))
+        while len(ordre) < 12:
+            s_ = len(ordre)
+            def ecart(j): return min(min(abs(s_ - t), 12 - abs(s_ - t)) for t, x in enumerate(ordre) if x == j)
+            ordre.append(max(range(len(ph)), key=lambda j: (ecart(j), -ordre.count(j))))
         cols = ''.join(
             f'<div class="ring3d-col" style="--a:{c * 30}deg">'
-            + ''.join(f'<div class="ring3d-v">{pic(ph[(c + 6 * k) % len(ph)][0], ph[(c + 6 * k) % len(ph)][1], TAILLES_ANNEAU, attrs=anneau_attrs(c, k), extra=grand(ph[(c + 6 * k) % len(ph)][0]))}' + (f'<span class="ba-tag">{ph[(c + 6 * k) % len(ph)][2]}</span>' if ph[(c + 6 * k) % len(ph)][2] else '') + '</div>' for k in (0, 1))
+            + ''.join(f'<div class="ring3d-v">{pic(ph[ordre[c + 6 * k]][0], ph[ordre[c + 6 * k]][1], TAILLES_ANNEAU, attrs=anneau_attrs(c, k), extra=grand(ph[ordre[c + 6 * k]][0]))}' + (f'<span class="ba-tag">{ph[ordre[c + 6 * k]][2]}</span>' if ph[ordre[c + 6 * k]][2] else '') + '</div>' for k in (0, 1))
             + '</div>' for c in range(6))
         ring_in = f'<div class="ring3d"><div class="ring3d-scene"><div class="ring3d-rot">{cols}</div></div></div>'
         band_html = '' if p.get('ring_hero') else f'<section class="ring-sec" aria-label="Chantiers réalisés par Tonio">{ring_in}</section>'
