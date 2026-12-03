@@ -1,6 +1,6 @@
 {
  "title": "Artisan couvreur Bayonne et Côte Basque · Tonio Rénov'",
- "desc": "Artisan couvreur zingueur à Boucau pour Bayonne, Anglet et Biarritz : réparation, rénovation, toiture neuve, urgence sous 24 h. −30 % sur le devis ce mois-ci.",
+ "desc": "Artisan couvreur zingueur à Boucau pour Bayonne, Anglet et Biarritz : réparation, rénovation, toiture neuve, urgence 24 h 7j/7. −30 % sur le devis ce mois-ci.",
  "sections": [
   {
    "id": "prestations",
@@ -67,7 +67,7 @@
   {
    "h2": "Couvreur urgence : fuite, coup de vent, tuiles envolées",
    "mode": "liste-sombre",
-   "lead": "Quand l'eau rentre, <strong>Tonio intervient sous 24 h</strong> à Bayonne et sur la Côte Basque.",
+   "lead": "Quand l'eau rentre, <strong>Tonio intervient sous 24 h, 7j/7</strong>, à Bayonne et sur la Côte Basque.",
    "items": [
     {
      "q": "Dépannage couvreur : d'abord mettre la maison hors d'eau",
@@ -76,7 +76,7 @@
     },
     {
      "q": "Couvreur urgence ou réparation qui peut attendre",
-     "a": "Fuite active ou tuiles envolées après un coup de vent : Tonio intervient sous 24 h. Pour une réparation qui peut attendre, il vous rappelle et cale la visite avec vous. Dans les deux cas, c'est le même couvreur, sans plateforme.",
+     "a": "Fuite active ou tuiles envolées après un coup de vent : Tonio intervient sous 24 h, 7 jours sur 7, week-end compris. Pour une réparation qui peut attendre, il vous rappelle et cale la visite avec vous. Dans les deux cas, c'est le même couvreur, sans plateforme.",
      "ic": "zap"
     },
     {
