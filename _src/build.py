@@ -141,6 +141,12 @@ def gallery_photos(path):
                 (G + 'toiture-reparation-egout.jpg', "Tuiles déposées pour reprendre l'écran sous-toiture", '', "Bas de toiture découvert le long de la gouttière, tuiles empilées sur l'échafaudage"),
                 (R + 'toiture-refection.jpg', 'Tuiles reposées sur écran sous-toiture', '', "Tuiles neuves posées rang par rang sur liteaux et écran sous-toiture"),
                 (G + 'toiture-chantier.jpg', 'Tonio sur une toiture de la Côte Basque', '', "Tonio debout sur la toiture d'une maison blanche, à côté de la cheminée")]
+    # 03/12 : page /couvreur-bayonne/ (groupe « Couvreur ») = les mêmes photos que son anneau : 4 réfection/charpente + 4 réparations.
+    if '/couvreur-bayonne' in path:
+        return [(G + 'charpente-interieure.jpg', 'Charpente bois neuve, vue de l\'intérieur'),
+                (G + 'toiture-couverture-neuve.jpg', 'Couverture neuve en tuiles et faîtage'),
+                (R + 'toiture-refection.jpg', 'Réfection en cours : écran sous-toiture, liteaux et tuiles neuves'),
+                (G + 'charpente-preau.jpg', 'Charpente bois d\'une construction neuve')] + couvreur[:4]
     if '/couvreur' in path: return couvreur
     # Réfection : même règle, les photos de l'anneau (aucune photo de démoussage).
     if '/refection-toiture' in path:
@@ -880,6 +886,38 @@ PAGES += [
  ),
 ]
 
+# 03/12/2026 (Emrick) : groupe d'annonces « Couvreur » à part dans « TONIO Hiver 26-27 TOITURE », copié du tunnel couvreur
+# de Sud-Ouest Couverture (Jason). Les recherches « couvreur… » (couvreur + ville, artisan couvreur, entreprise de couverture,
+# couvreur urgence…) ne savaient pas où aller entre Fuite et Réfection : elles ont leur page. Du mot-clé à la page, tout parle
+# de couvreur : réparer, rénover, construire, avec l'offre de la réfection (−30 % sur le devis ce mois-ci).
+# Gabarit = page réfection de Tonio (hero, anneau, avis, photos, zone, formulaire court). Sections du bas : _src/seo/couvreur-bayonne.json.
+_REF_T = next(p for p in PAGES if p['out'] == 'refection-toiture/index.html')
+_FUI_T = next(p for p in PAGES if p['out'] == 'couvreur/index.html')
+PAGES.append(dict(_REF_T,
+  out='couvreur-bayonne/index.html', path='/couvreur-bayonne/',
+  topbar_bleu=True,
+  title="Artisan couvreur Bayonne et Côte Basque · Tonio Rénov'",
+  desc="Artisan couvreur zingueur à Boucau pour Bayonne, Anglet et Biarritz : réparation, rénovation, toiture neuve, urgence sous 24 h. −30 % sur le devis ce mois-ci.",
+  alt="Toiture en tuiles canal sur la Côte Basque, couvreur Tonio Rénov'",
+  h1="<span class='h1-l'>Votre couvreur en Côte Basque</span><span class='h1-sub'>Réparer, rénover, construire</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
+  h1_label="Votre couvreur en Côte Basque : réparation, rénovation et construction de toiture, −30 % sur le devis ce mois-ci",
+  ghost="Appeler le couvreur",
+  proof=[("home", "Couvreur basé à Boucau"), ("check", "Prix du devis tenu"), ("image", "Photos avant/après"), ("shield", "Garantie décennale")],
+  ring=_REF_T['ring'][:4] + _FUI_T['ring'][:4],
+  reviews=tous_avis('g_vp', 'g_ml', 'g_lpp'), gal_t="Les derniers chantiers de votre couvreur",
+  form=dict(_REF_T['form'], t="Recevez un devis gratuit", t2="Recevez un devis gratuit",
+            sub_haut="Profitez des <strong>−30&nbsp;%</strong> ce mois-ci", envoyer="Recevoir mon devis gratuit"),
+  faq=[("Que fait votre couvreur ?", "Tonio est artisan couvreur, et aussi charpentier et zingueur. Il répare les toitures (fuite, tuiles cassées ou déplacées, faîtage, solins), il les rénove (réfection complète ou d'un pan de toit) et il construit des toitures neuves, de la charpente aux tuiles. Il reprend aussi gouttières, chéneaux et noues en zinc."),
+       ("Comment marchent les −30 % ce mois-ci ?", dict(_REF_T['faq'])["Comment marchent les −30 % ce mois-ci ?"]),
+       ("J'ai une fuite, le couvreur peut venir vite ?", "Oui. Les fuites passent en priorité : Tonio vous rappelle et intervient sous 24 h à Bayonne, Anglet, Biarritz et sur la Côte Basque. Si la pluie approche, il bâche d'abord pour mettre la maison hors d'eau, puis il répare."),
+       ("Le prix du devis peut-il changer pendant les travaux ?", "Le prix du devis est celui que vous payez. Si Tonio découvre autre chose une fois sur le toit, il vous envoie la photo et vous décidez. Rien n'est fait en plus sans votre accord écrit."),
+       ("Réparer ou tout refaire, comment savoir ?", "Tonio monte, contrôle la couverture et la charpente, et vous dit, photos à l'appui, si une réparation suffit. Vous ne payez pas une toiture neuve pour rien."),
+       ("Combien coûte un couvreur ?", "Ça dépend du chantier : une tuile à remplacer n'a rien à voir avec une toiture à refaire. Tonio vous donne le prix sur place, dans un devis gratuit, avant de commencer. Ce prix est celui que vous payez."),
+       ("Jusqu'où vous déplacez-vous ?", "Tonio part de Boucau. Côté Pays basque, il intervient à Bayonne, Anglet, Biarritz, Bidart, Guéthary, Saint-Jean-de-Luz, Arbonne et Arcangues. Côté Landes, à Tarnos, Ondres, Saint-Martin-de-Seignanx, Labenne et Capbreton."),
+       ("Quelles garanties avez-vous ?", "Les travaux sont couverts par la garantie décennale et l'assurance RC Pro de Tonio Rénov'. Une fuite réparée par Tonio est garantie à vie : si elle revient, il revient la reprendre gratuitement. Vous recevez aussi les photos de votre toit avant et après.")],
+  foot_p="Tonio Rénov', artisan couvreur à Boucau depuis 2009 : réparation, rénovation et construction de toiture, zinguerie et charpente à Bayonne, Anglet, Biarritz et dans le Sud-Landes. Devis gratuit, garantie décennale.",
+))
+
 # ----------------------------- Médias : photos d'illustration libres de droits (Unsplash) -----------------------------
 MEDIA = {
  'index.html': dict(mode='slider', b='demoussage-avant', a='demoussage-apres', tb='Avant', ta='Après',
@@ -913,6 +951,7 @@ MEDIA = {
                     bgm='peinture-bg-methode', bgc='peinture-bg-cta'),
 }
 MEDIA['peinture-interieure-devis/index.html'] = MEDIA['peinture-interieure-artisan/index.html'] = MEDIA['peinture-interieure/index.html']
+MEDIA['couvreur-bayonne/index.html'] = MEDIA['refection-toiture/index.html']
 
 def dims(name):
     try:
@@ -1190,7 +1229,7 @@ def jsonld(p=None, url=None, faq=None):
     return ''.join('<script type="application/ld+json">' + json.dumps(b, ensure_ascii=False).replace('</', '<\\/') + '</script>\n' for b in blocs)
 
 # Pied de page et page « L'entreprise » : les pages de campagne publiées sous potentieel.fr/tonio-renov/.
-PRESTATIONS = [('couvreur', 'Fuite et réparation de toiture'), ('refection-toiture', 'Réfection de toiture et charpente'),
+PRESTATIONS = [('couvreur-bayonne', 'Couvreur à Bayonne et sur la Côte Basque'), ('couvreur', 'Fuite et réparation de toiture'), ('refection-toiture', 'Réfection de toiture et charpente'),
                ('entretien', 'Nettoyage de toiture'), ('ravalement', 'Ravalement et peinture de façade'),
                ('nettoyage-facade', 'Nettoyage de façade'), ('peinture-interieure-artisan', 'Peinture intérieure')]
 FOOT_TAG = "Toiture, façade &amp; peinture · Boucau"
@@ -1293,7 +1332,7 @@ def render(p):
     call_btn = lambda label, extra='': f'''<a class="btn btn-call {extra}" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span><svg class="ic ring" viewBox="0 0 24 24" aria-hidden="true">{ICONS["phone"]}</svg><span>{label}</span></a>'''
     next_btn = f'''<button type="button" class="btn btn-next" disabled><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span><span class="lbl">Continuer</span>{ic("arrow","arr")}</button>'''
 
-    DOMAINE_PAGE = {'entretien': 'Nettoyage de toiture', 'couvreur': 'Fuite / réparation de toiture', 'refection-toiture': 'Réfection de toiture',
+    DOMAINE_PAGE = {'entretien': 'Nettoyage de toiture', 'couvreur': 'Fuite / réparation de toiture', 'couvreur-bayonne': 'Couvreur', 'refection-toiture': 'Réfection de toiture',
                     'ravalement': 'Ravalement de façade', 'nettoyage-facade': 'Nettoyage de façade', 'peinture-interieure': 'Peinture intérieure',
                     'peinture-interieure-devis': 'Peinture intérieure', 'peinture-interieure-artisan': 'Peinture intérieure',
                     'devis': 'Devis (toiture, façade ou peinture)'}
@@ -1604,7 +1643,7 @@ Téléphone : {tel} · E-mail : {mail}</p>
 # chemins absolus préfixés. index.html, urgence/ et zinguerie/ (hors campagne) ne sont pas publiés là-bas.
 POTENTIEEL = os.path.join(os.path.expanduser('~'), 'Documents', 'Potentieel site ', 'tonio-renov')
 PREFIXE = '/tonio-renov'
-PAGES_POTENTIEEL = ['couvreur', 'refection-toiture', 'entretien', 'ravalement', 'nettoyage-facade',
+PAGES_POTENTIEEL = ['couvreur', 'couvreur-bayonne', 'refection-toiture', 'entretien', 'ravalement', 'nettoyage-facade',
                     'peinture-interieure', 'peinture-interieure-devis', 'peinture-interieure-artisan', 'devis', 'mentions-legales', 'confidentialite']
 
 def prefixer(page):

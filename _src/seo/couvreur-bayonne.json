@@ -1,0 +1,145 @@
+{
+ "title": "Artisan couvreur Bayonne et Côte Basque · Tonio Rénov'",
+ "desc": "Artisan couvreur zingueur à Boucau pour Bayonne, Anglet et Biarritz : réparation, rénovation, toiture neuve, urgence sous 24 h. −30 % sur le devis ce mois-ci.",
+ "sections": [
+  {
+   "id": "prestations",
+   "h2": "Tonio, votre artisan couvreur : Bayonne et toute la Côte Basque",
+   "mode": "liste",
+   "lead": "Tonio Rénov', c'est Tonio, <strong>artisan couvreur basé à Boucau depuis 2009</strong>. Couvreur Pays basque et sud des Landes, il fait lui-même chaque étape, du premier appel à la fin du chantier.",
+   "items": [
+    {
+     "q": "Un artisan couvreur qui vous rappelle vite",
+     "a": "Vous appelez ou laissez votre numéro dans le formulaire : Tonio vous rappelle, puis passe voir votre toiture, souvent le soir même ou le lendemain. Vous parlez directement au couvreur qui fera les travaux, sans commercial entre vous. La visite et le devis sont gratuits.",
+     "ic": "clock"
+    },
+    {
+     "q": "Couvreur : toiture contrôlée et prise en photo",
+     "a": "Tonio monte sur le toit, contrôle les tuiles, le faîtage, la zinguerie et la charpente, et prend tout en photo. Il vous montre ce qu'il a vu et vous dit ce qu'il faut faire, et ce qui peut attendre. Le devis est gratuit, et son prix est celui que vous payez.",
+     "ic": "search"
+    },
+    {
+     "q": "Les travaux, faits par l'artisan couvreur lui-même",
+     "a": "Réparation, rénovation ou toiture neuve : c'est Tonio qui travaille sur votre toit, sans sous-traitance. Si une surprise apparaît, il vous envoie la photo et rien n'est ajouté sans votre accord écrit. Le chantier est nettoyé avant son départ et couvert par la garantie décennale.",
+     "ic": "tools"
+    }
+   ]
+  },
+  {
+   "h2": "Votre couvreur toiture : réparer, rénover, construire",
+   "mode": "cartes",
+   "lead": "Un seul couvreur : toiture, zinguerie et charpente. <strong>−30 % sur le devis</strong> pour toute demande faite ce mois-ci.",
+   "items": [
+    {
+     "q": "Couvreur réparation toiture : trouver d'où vient l'eau",
+     "a": "Fuite, tuiles cassées ou qui glissent, faîtage qui s'effrite, solin de cheminée qui laisse passer l'eau : Tonio cherche d'où vient le problème et répare, photos à l'appui. Il vous dit franchement si une réparation suffit, et une fuite qu'il a réparée est garantie à vie.",
+     "img": "img/ring/toiture-faitage.jpg",
+     "alt": "Faîtage en cours de reprise, tuiles faîtières posées une à une",
+     "tag": "Réparation",
+     "ic": "drop"
+    },
+    {
+     "q": "Couvreur toiture : réfection d'un pan ou de tout le toit",
+     "a": "Réfection d'un pan de toit quand le reste tient, réfection complète quand la couverture est à bout : Tonio vous dit laquelle convient à votre toit avant de chiffrer. Tuiles, liteaux et écran sous-toiture sont détaillés poste par poste sur le devis.",
+     "img": "img/ring/toiture-refection.jpg",
+     "alt": "Tuiles neuves posées rang par rang sur liteaux et écran sous-toiture",
+     "tag": "Rénovation",
+     "ic": "layers"
+    },
+    {
+     "q": "Construire une toiture neuve, charpente comprise",
+     "a": "Maison neuve, extension, préau : Tonio est aussi charpentier. Il fait la charpente, l'écran sous-toiture, les liteaux, les tuiles et le faîtage. Un seul artisan couvreur, un seul devis, avec −30 % pour une demande faite ce mois-ci. Il chiffre sur plan ou sur place.",
+     "img": "img/ring/charpente-preau.jpg",
+     "alt": "Charpente bois d'une construction neuve montée par Tonio",
+     "tag": "Construction",
+     "ic": "home"
+    },
+    {
+     "q": "Couvreur zingueur : gouttières, noues, solins",
+     "a": "Tonio est couvreur zingueur : gouttières, chéneaux, noues en zinc et solins. Il les reprend pendant une réparation ou avec une toiture refaite, et chaque pièce de zinc est écrite sur le devis. Une gouttière qui déborde suffit parfois à faire entrer l'eau sous les tuiles.",
+     "img": "img/ring/toiture-noue-zinc.jpg",
+     "alt": "Noue en zinc refaite entre deux pans de tuiles",
+     "tag": "Zinguerie",
+     "ic": "waves"
+    }
+   ]
+  },
+  {
+   "h2": "Couvreur urgence : fuite, coup de vent, tuiles envolées",
+   "mode": "liste-sombre",
+   "lead": "Quand l'eau rentre, <strong>Tonio intervient sous 24 h</strong> à Bayonne et sur la Côte Basque.",
+   "items": [
+    {
+     "q": "Dépannage couvreur : d'abord mettre la maison hors d'eau",
+     "a": "Le dépannage commence par arrêter l'eau : tuile remise en place, bâche posée si la pluie continue. Tonio vous envoie les photos de ce qu'il a trouvé, puis vous propose la réparation durable sur un devis gratuit. Rien n'est fait sans votre accord.",
+     "ic": "drop"
+    },
+    {
+     "q": "Couvreur urgence ou réparation qui peut attendre",
+     "a": "Fuite active ou tuiles envolées après un coup de vent : Tonio intervient sous 24 h. Pour une réparation qui peut attendre, il vous rappelle et cale la visite avec vous. Dans les deux cas, c'est le même couvreur, sans plateforme.",
+     "ic": "zap"
+    },
+    {
+     "q": "Devis couvreur urgent : le prix annoncé est tenu",
+     "a": "Vous cherchez un devis couvreur urgent, ou un « devis couvreur urgence fuite » ? Même en urgence, le devis est gratuit et écrit : Tonio vous donne le prix sur place avant de réparer, et ce prix ne bouge plus. Si une pièce de charpente abîmée apparaît sous les tuiles, il vous envoie la photo et vous décidez.",
+     "ic": "shield-check"
+    }
+   ]
+  },
+  {
+   "h2": "Couvreur Bayonne, Anglet, Biarritz, Boucau : votre couvreur Pays basque",
+   "mode": "carte",
+   "lead": "Basé à Boucau, Tonio se déplace lui-même dans chaque commune, sans sous-traitance. Devis gratuit et prix tenu partout.",
+   "items": [
+    {
+     "q": "Couvreur Bayonne, à quelques minutes de Boucau",
+     "a": "Bayonne est à quelques minutes de la base de Tonio. Votre couvreur passe voir la toiture sans longue route, monte, prend les photos et vous remet le devis sur place. Tuiles, faîtage, solins ou zinc : c'est le même artisan qui chiffre et qui répare. Pour un couvreur à Bayonne, une fuite passe en priorité."
+    },
+    {
+     "q": "Couvreur Anglet, sans intermédiaire",
+     "a": "Maison individuelle ou petite résidence : votre artisan couvreur vient lui-même contrôler la toiture avant de chiffrer. Pour un couvreur à Anglet, mêmes conditions qu'à Bayonne : devis détaillé poste par poste, prix tenu, et les photos du toit avant et après les travaux."
+    },
+    {
+     "q": "Couvreur Biarritz, des toits exposés au vent",
+     "a": "Les toitures de Biarritz prennent le vent et les embruns de plein fouet, et une tuile déplacée suffit à faire entrer l'eau. Tonio regarde l'ensemble de la couverture, tuiles, zinguerie et charpente, avant de vous dire ce qu'il faut faire. Pour un couvreur à Biarritz, le devis est gratuit."
+    },
+    {
+     "q": "Couvreur Boucau, la base de Tonio",
+     "a": "Tonio est un couvreur du quartier, joignable directement, qui connaît les toitures du secteur. Pour un couvreur à Boucau, c'est le plus court : il passe voir le toit, prend les photos et vous remet le devis gratuit. C'est aussi d'ici qu'il part vers Tarnos et Ondres."
+    },
+    {
+     "q": "Couvreur Pays basque : les autres communes du 64",
+     "a": "Votre couvreur intervient aussi à Bidart, Guéthary, Saint-Jean-de-Luz, Arbonne et Arcangues. Vous avez cherché « couvreur 64 » ou « couvreur pays basque » ? Même devis gratuit, même prix tenu, même couvreur sur le toit. Dites votre commune au téléphone, Tonio vous dit quand il peut passer.",
+     "ic": "pin"
+    },
+    {
+     "q": "Côté Landes : Tarnos, Ondres, Labenne, Capbreton",
+     "a": "Juste de l'autre côté de la limite des Landes, Tonio intervient à Tarnos, Ondres, Saint-Martin-de-Seignanx, Labenne et Capbreton. Les aiguilles de pin y bouchent souvent gouttières et noues : votre couvreur les dégage et reprend le zinc si besoin et vous montre les photos.",
+     "ic": "pin"
+    }
+   ]
+  },
+  {
+   "h2": "Artisan couvreur ou grosse entreprise : qui monte sur votre toit ?",
+   "mode": "liste",
+   "lead": "Votre couvreur, Bayonne ou ailleurs sur la Côte Basque : celui qui contrôle votre toit est celui qui signe le devis et qui travaille sur le chantier.",
+   "items": [
+    {
+     "q": "Une entreprise de couverture, un seul interlocuteur",
+     "a": "Tonio Rénov' est une entreprise de couverture à taille d'artisan, depuis 2009 : Tonio est couvreur, zingueur et charpentier. Pas de commercial ni de plateforme qui revend votre demande : la personne qui vous rappelle est celle qui fait les travaux, du devis au nettoyage du chantier.",
+     "ic": "home"
+    },
+    {
+     "q": "Comment choisir son couvreur ?",
+     "a": "Que vous ayez tapé « entreprise couverture », « devis artisan couvreur » ou « couvreur réparation toiture », posez trois questions : qui monte sur le toit, si le prix du devis est le prix payé, si vous recevez des photos. Chez votre couvreur de Boucau, c'est Tonio, oui et oui.",
+     "ic": "help"
+    },
+    {
+     "q": "Ce que disent les clients",
+     "a": "Les avis Google de Tonio Rénov' sont à 5/5. Vous les lisez plus haut sur cette page, tels qu'ils sont publiés sur sa fiche Google. Lisez-les avant d'appeler : c'est le meilleur moyen de savoir à quel artisan couvreur vous avez affaire.",
+     "ic": "check"
+    }
+   ]
+  }
+ ]
+}
