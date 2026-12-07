@@ -1,5 +1,5 @@
 {
- "title": "Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
+ "title": "Artisan peintre à Bayonne, peinture intérieure · Tonio Rénov'",
  "desc": "Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
  "sections": [
   {
@@ -31,7 +31,7 @@
    "items": [
     {
      "q": "Une entreprise de peinture intérieure près de chez vous",
-     "a": "Tonio intervient de Boucau jusqu'à Capbreton au nord et Hendaye au sud, en passant par Bayonne, Anglet et Biarritz. Vous appelez ou vous laissez votre prénom et votre numéro, il vous rappelle sous 24 h et passe voir les pièces à peindre. Pas de plateforme ni de mise en relation : vous parlez à l'artisan peintre qui fera le travail.",
+     "a": "Tonio intervient de Boucau jusqu'à Capbreton au nord et Hendaye au sud, en passant par Bayonne, Anglet et Biarritz. Vous appelez ou vous laissez votre prénom et votre numéro, il vous rappelle et passe voir les pièces à peindre sous 24 h. Pas de plateforme ni de mise en relation : vous parlez à l'artisan peintre qui fera le travail.",
      "ic": "pin"
     },
     {
@@ -80,7 +80,7 @@
     },
     {
      "q": "Hendaye, Saint-Jean-de-Luz, Capbreton",
-     "a": "Tonio intervient aussi au sud jusqu'à Hendaye et Saint-Jean-de-Luz, et au nord jusqu'à Capbreton. Peintre en bâtiment à Hendaye, entreprise de peinture à Saint-Jean-de-Luz ou artisan peintre à Capbreton : les conditions sont les mêmes qu'à Bayonne, avec un devis gratuit sur place, un prix ferme et un rappel sous 24 h."
+     "a": "Tonio intervient aussi au sud jusqu'à Hendaye et Saint-Jean-de-Luz, et au nord jusqu'à Capbreton. Peintre en bâtiment à Hendaye, entreprise de peinture à Saint-Jean-de-Luz ou artisan peintre à Capbreton : les conditions sont les mêmes qu'à Bayonne, avec un devis gratuit sur place, un prix ferme, un rappel et une visite sous 24 h."
     }
    ],
    "mode": "carte",
@@ -132,7 +132,7 @@
    "items": [
     {
      "q": "Vous appelez",
-     "a": "Ou vous laissez votre prénom et votre numéro. Tonio vous rappelle sous 24 h et cale une visite chez vous."
+     "a": "Ou vous laissez votre prénom et votre numéro. Tonio vous rappelle et passe chez vous sous 24 h."
     },
     {
      "q": "Visite et devis gratuit",
@@ -156,7 +156,7 @@
    "items": [
     {
      "q": "Comment obtenir un devis de peintre",
-     "a": "Vous appelez le 05 25 68 01 58 ou vous laissez votre prénom et votre numéro dans le formulaire. Tonio vous rappelle sous 24 h, passe voir les pièces et vous laisse un devis d'artisan peintre gratuit et sans engagement, à Bayonne comme dans toute la zone.",
+     "a": "Vous appelez le 05 25 68 01 58 ou vous laissez votre prénom et votre numéro dans le formulaire. Tonio vous rappelle et passe voir les pièces sous 24 h, et vous laisse un devis d'artisan peintre gratuit et sans engagement, à Bayonne comme dans toute la zone.",
      "img": "img/ring/peinture-cheminee.jpg",
      "alt": "Mur de cheminée peint en anthracite",
      "tag": "Le devis",

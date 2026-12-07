@@ -605,12 +605,13 @@ PAGES = [
   title="Couvreur Bayonne, Anglet, Biarritz, Boucau : fuite et réparation de toiture · Tonio Rénov'",
   desc="Couvreur à Boucau pour Bayonne, Anglet et Biarritz : fuite, tuile cassée, gouttière. Intervention sous 24 h, réparation garantie à vie. Photos avant/après, garantie décennale.",
   img='/roof.jpg', pos='60% 40%', crop='40% 70%', alt="Couvreur sur toiture en tuiles canal, intervention Tonio Rénov' sur la Côte Basque",
-  h1="<span class='h1-l'>Artisan couvreur Côte Basque</span><span class='h1-sub'>Fuite ou réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Intervention en moins de 24&nbsp;h</mark></span>",
-  h1_label="Artisan couvreur sur la Côte Basque, fuite ou réparation de toiture : intervention en moins de 24 h, réparation garantie à vie", ring_hero=True, form_titre_carte=True, h1_justif=True,
+  # 07/12/2026 (Emrick, niveau de qualité) : le H1 porte la recherche « couvreur Bayonne / fuite / réparation toiture ».
+  h1="<span class='h1-l'>Couvreur à Bayonne</span><span class='h1-sub'>Fuite et réparation de toiture</span><span class='h1-offre'><mark class='h1-prix'>Intervention sous 24&nbsp;h, 7j/7</mark></span>",
+  h1_label="Couvreur à Bayonne, fuite et réparation de toiture : intervention sous 24 h, 7j/7", ring_hero=True, form_titre_carte=True, h1_justif=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
-  proof=[("image", "Photos avant/après"), ("clock", "Rappel sous 24 h"), ("shield-check", "Réparation garantie à vie"), ("shield", "Garantie décennale")],
+  proof=[("image", "Photos avant/après"), ("clock", "Intervention sous 24 h"), ("shield-check", "Réparation garantie à vie"), ("shield", "Garantie décennale")],
   offre_note="Réparation garantie à vie",
   # 23/11 : réparations uniquement, + 3 photos envoyées par Emrick (noue zinc, écran sous-toiture refait).
   ring=[("img/ring/toiture-noue-zinc.jpg", "Noue en zinc et tuiles reprises par Tonio"), ("img/ring/toiture-reparation-ecran.jpg", "Réparation en cours : écran sous-toiture et liteaux neufs"),
@@ -637,7 +638,9 @@ PAGES = [
     "Une réparation suffit ? Il vous le dit, photos à l'appui, au lieu de vous vendre une toiture neuve",
     "Un seul numéro, du devis jusqu'après les travaux"]),
   reviews=tous_avis('g_vp', 'g_ml', 'g_m'), gal_t="Nos dernières réparations de toiture",
-  form=dict(t="Une intervention sous 24 h", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
+  # 07/12/2026 : la promesse est l'intervention sous 24 h ; « rappel sous 24 h » l'affaiblissait.
+  cartes_sans_pied=True, merci="Merci ! Tonio vous rappelle rapidement et intervient sous 24&nbsp;h, 7j/7.", note_rappel="Tonio vous rappelle lui-même rapidement et intervient sous 24 h, 7j/7",
+  form=dict(t="Une intervention sous 24 h", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle rapidement et <strong>intervient sous 24&nbsp;h, 7j/7</strong>",
     t2="Intervention sous 24 h, Tonio vous rappelle", q1="Quel est votre besoin ?", q_coord="Où Tonio peut vous rappeler ?", rappel="de l’<mark>intervention sous 24&nbsp;h</mark>",
     # 19/11 (Emrick) : « Quel type de toiture ? » retiré.
     etapes=[('probleme', "Quel est votre besoin ?", [("Fuite active / infiltration", "Fuite / infiltration", "drop"), ("Tuiles déplacées / cassées", "Tuiles déplacées / cassées", "layers"), ("Faîtage ou solins à reprendre", "Faîtage / solins", "waves"), ("Contrôle complet de toiture", "Contrôle complet", "search")]),
@@ -669,11 +672,13 @@ PAGES = [
   desc="Entreprise de rénovation de toiture à Boucau : charpente, couverture ou toiture complète à Bayonne, Anglet, Biarritz. Devis gratuit, −30 % ce mois-ci.",
   # 01/12 (C2) : alt neutre, la provenance de roof.jpg n'est pas documentée dans CREDITS.md.
   img='/roof.jpg', pos='58% 40%', crop='50% 60%', alt="Toiture en tuiles canal sur la Côte Basque",
-  h1="<span class='h1-l'>Artisan charpentier et couvreur</span><span class='h1-sub'>Réparation, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
+  # 07/12/2026 (Emrick, niveau de qualité) : le H1 porte la recherche « réfection toiture » ; le −30 % passe sous le titre (accroche).
+  h1="<span class='h1-l'>Réfection de toiture à Bayonne</span><span class='h1-sub'>Charpentier et couvreur</span><span class='h1-offre'><mark class='h1-prix'>Rénovation complète ou neuf</mark></span>", h1_justif=True,
+  accroche="−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci", cartes_sans_pied=True,
   # 30/11 (Emrick) : « Artisan charpentier couvreur / Réparation, construction ou rénovation », bouton « Appeler »,
   # petites lignes centrées sous le bouton (proof_centre) + « Intervention dans toute la Côte Basque ».
   # 23/11 (Emrick) : « Artisan couvreur » en 1re ligne, pour les gens venus de « couvreur… » ou « toiture neuve ».
-  h1_label="Artisan charpentier et couvreur : réparation, neuf ou rénovation de toiture, −30 % sur le devis ce mois-ci", ring_hero=True, form_titre_carte=True, proof_centre=True,
+  h1_label="Réfection de toiture à Bayonne, charpentier et couvreur : rénovation complète ou neuf", ring_hero=True, form_titre_carte=True, proof_centre=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
@@ -692,7 +697,9 @@ PAGES = [
   signs=dict(t="", items=[]), method_steps=[], real=dict(t="", items=[]), cta=dict(t="", p=""),
   reviews=tous_avis('g_vp', 'g_lpp', 'g_m'), gal_t="Nos dernières toitures et charpentes refaites",
   # 24/11 : formulaire court (prénom + téléphone). Les anciennes questions (q1, o1, q2, o2, q3, o3, etapes) ne sont plus lues.
-  form=dict(t="Profitez des −30&nbsp;%", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle <strong>sous 24h</strong>",
+  # 07/12/2026 : hors urgence, la promesse est « rappel et visite sous 24 h » (jamais « intervention sous 24 h » ni « 7j/7 » ici).
+  merci="Merci ! Tonio vous rappelle et passe voir le toit sous 24&nbsp;h, puis vous remet le devis.", note_rappel="Tonio vous rappelle lui-même et passe voir le toit sous 24 h",
+  form=dict(t="Profitez des −30&nbsp;%", sub="<strong>30 secondes</strong>, sans engagement. Tonio vous rappelle et <strong>passe voir le toit sous 24&nbsp;h</strong>",
     t2="Profitez des −30&nbsp;%, Tonio vous rappelle", q_coord="Où Tonio peut vous rappeler ?", rappel="des <mark>−30&nbsp;% sur le devis</mark>"),
   # 01/12/2026 (audit niveau de qualité, B1/A4) : 8 questions propres à la page, toutes visibles. Doublons avec les
   # sections du bas retirés, « reprise gratuite » retirée (non validée), communes écrites en phrases (FAQ_ZONE retirée).
@@ -852,29 +859,37 @@ PAGES += [
   out='peinture-interieure-devis/index.html', path='/peinture-interieure-devis/',
   title="Devis peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Devis de peinture intérieure gratuit à Bayonne, Anglet, Biarritz et Boucau : Tonio vous rappelle sous 24 h, prix ferme et −30 % sur votre devis ce mois-ci.",
-  h1="<span class='h1-l'>Votre devis de peinture en 24&nbsp;h</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True, topbar_bleu=True,
-  h1_label="Votre devis de peinture en 24 h : −30 % sur le devis ce mois-ci",
+  # 07/12/2026 (Emrick, niveau de qualité) : le H1 porte la recherche « devis peinture intérieure » ; le −30 % passe sous le titre.
+  h1="<span class='h1-l'>Devis peinture intérieure</span><span class='h1-sub'>à Bayonne et sur la Côte Basque</span><span class='h1-offre'><mark class='h1-prix'>Votre devis en 24&nbsp;h</mark></span>", h1_justif=True, topbar_bleu=True,
+  h1_label="Devis peinture intérieure à Bayonne et sur la Côte Basque : votre devis en 24 h",
+  accroche="−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci", cartes_sans_pied=True,
+  merci="Merci ! Tonio vous rappelle et passe voir le chantier sous 24&nbsp;h.", note_rappel="Tonio vous rappelle lui-même et passe voir le chantier sous 24 h",
+  foot_txt="Artisan basé à Boucau depuis 2009 : peinture intérieure, toiture et façade à Bayonne, Anglet, Biarritz, sur la Côte Basque et dans le Sud-Landes. Devis gratuit, rappel et visite sous 24 h, garantie décennale.",
   ghost="Appeler pour un devis",
   proof=[("check", "Devis gratuit"), ("shield-check", "Prix ferme"), ("shield", "Garantie décennale")],
   form=dict(_PEINT['form'], t="Recevez un devis gratuit", sub_haut="En laissant vos coordonnées",
             t2="Recevez un devis gratuit", sans_q_coord=True, envoyer="Recevoir mon devis"),
   faq=[("Le devis est-il vraiment gratuit ?", "Oui. La visite et le devis sont gratuits et sans engagement. Vous signez si le prix vous convient, sinon on en reste là."),
-       ("Quand Tonio me rappelle-t-il ?", "Sous 24 h après votre appel ou votre demande. Il cale alors la visite chez vous pour faire le devis."),
+       ("Quand Tonio me rappelle-t-il ?", "Tonio vous rappelle et passe voir le chantier sous 24 h après votre appel ou votre demande, pour faire le devis."),
        ("Comment marchent les −30 % ?", "Toute demande de devis faite ce mois-ci a droit à 30 % de remise. Elle est déduite directement sur le devis, et vous payez le prix remisé."),
        ("Le prix du devis peut-il bouger ?", "Non. Le prix du devis est celui que vous payez. En cas d'imprévu, Tonio vous le montre, et rien ne s'ajoute sans votre accord écrit."),
        ("Pourquoi pas de prix au m² en ligne ?", "Deux murs de même surface ne demandent pas le même travail. Un mur sain se peint vite, un mur fissuré se prépare d'abord. Tonio chiffre après avoir vu."),
        ("Le devis comprend-il la préparation des murs ?", "Oui. Rebouchage, ponçage et sous-couche sont écrits sur le devis, avant les deux couches de finition."),
        ("Quelle peinture est prévue sur le devis ?", "Des peintures professionnelles Tollens. La finition, mate, satinée ou veloutée, se choisit avec vous selon la pièce."),
        ("Si je signe, qui fait les travaux ?", "Tonio lui-même, sans sous-traitance. Ses travaux sont couverts par la garantie décennale et l'assurance RC Pro.")],
-  cta=dict(t="Votre devis de peinture, sans attendre", p="<strong>Rappel sous 24h</strong>, devis gratuit et sans engagement."),
+  cta=dict(t="Votre devis de peinture, sans attendre", p="<strong>Rappel et visite sous 24&nbsp;h</strong>, devis gratuit et sans engagement."),
   zone_lead="<strong>Entreprise de peinture locale</strong> : le devis est fait par Tonio, qui peindra lui-même, de Boucau à Bayonne, Anglet et Biarritz, jusqu'à Hendaye et Capbreton.",
  ),
  dict(_PEINT,
   out='peinture-interieure-artisan/index.html', path='/peinture-interieure-artisan/',
   title="Artisan peintre à Bayonne, Anglet, Biarritz · Tonio Rénov'",
   desc="Votre artisan peintre à Bayonne, Anglet, Biarritz et Boucau : peinture intérieure en reprise, neuf ou rénovation, devis gratuit sur place, prix ferme et −30 % ce mois-ci.",
-  h1="<span class='h1-l'>Tonio, votre artisan peintre</span><span class='h1-sub'>Reprise, neuf ou rénovation</span><span class='h1-offre'><mark class='h1-prix'>Devis&nbsp;à&nbsp;−30&nbsp;%&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True, topbar_bleu=True,
-  h1_label="Tonio, votre artisan peintre : reprise, neuf ou rénovation, devis à −30 % ce mois-ci",
+  # 07/12/2026 (Emrick, niveau de qualité) : le H1 porte la recherche « artisan peintre Bayonne » ; le −30 % passe sous le titre.
+  h1="<span class='h1-l'>Artisan peintre à Bayonne</span><span class='h1-sub'>Peinture intérieure</span><span class='h1-offre'><mark class='h1-prix'>Reprise, neuf ou rénovation</mark></span>", h1_justif=True, topbar_bleu=True,
+  h1_label="Artisan peintre à Bayonne, peinture intérieure : reprise, neuf ou rénovation",
+  accroche="−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci", cartes_sans_pied=True,
+  merci="Merci ! Tonio vous rappelle et passe voir le chantier sous 24&nbsp;h.", note_rappel="Tonio vous rappelle lui-même et passe voir le chantier sous 24 h",
+  foot_txt="Artisan basé à Boucau depuis 2009 : peinture intérieure, toiture et façade à Bayonne, Anglet, Biarritz, sur la Côte Basque et dans le Sud-Landes. Devis gratuit, rappel et visite sous 24 h, garantie décennale.",
   ghost="Appelez-moi",
   form=dict(_PEINT['form'], t="Recevez un devis gratuit", sub_haut="En laissant vos coordonnées",
             t2="Recevez un devis gratuit", sans_q_coord=True, envoyer="Recevoir mon devis"),
@@ -903,13 +918,17 @@ PAGES.append(dict(_REF_T,
   title="Artisan couvreur Bayonne et Côte Basque · Tonio Rénov'",
   desc="Artisan couvreur zingueur à Boucau pour Bayonne, Anglet et Biarritz : réparation, rénovation, toiture neuve, urgence sous 24 h. −30 % sur le devis ce mois-ci.",
   alt="Toiture en tuiles canal sur la Côte Basque, couvreur Tonio Rénov'",
-  h1="<span class='h1-l'>Votre couvreur en Côte Basque</span><span class='h1-sub'>Réparer, rénover, construire</span><span class='h1-offre'><mark class='h1-prix'>−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci</mark></span>", h1_justif=True,
-  h1_label="Votre couvreur en Côte Basque : réparation, rénovation et construction de toiture, −30 % sur le devis ce mois-ci",
+  # 07/12/2026 (Emrick, niveau de qualité) : le H1 porte la recherche « couvreur Bayonne » ; le −30 % passe sous le titre.
+  h1="<span class='h1-l'>Couvreur à Bayonne</span><span class='h1-sub'>et sur toute la Côte Basque</span><span class='h1-offre'><mark class='h1-prix'>Réparer, rénover, construire</mark></span>", h1_justif=True,
+  h1_label="Couvreur à Bayonne et sur toute la Côte Basque : réparer, rénover, construire",
+  accroche="−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci", cartes_sans_pied=True,
+  merci="Merci ! Tonio vous rappelle rapidement pour affiner le devis.", note_rappel="Tonio vous rappelle lui-même rapidement",
   ghost="Appeler le couvreur",
   proof=[("home", "Couvreur basé à Boucau"), ("check", "Prix du devis tenu"), ("image", "Photos avant/après"), ("shield", "Garantie décennale")],
   ring=_REF_T['ring'][:4] + _FUI_T['ring'][:4],
   reviews=tous_avis('g_vp', 'g_ml', 'g_lpp'), gal_t="Les derniers chantiers de votre couvreur",
   form=dict(_REF_T['form'], t="Recevez un devis gratuit", t2="Recevez un devis gratuit",
+            sub="<strong>30 secondes</strong>, sans engagement. Tonio vous <strong>rappelle rapidement</strong>",
             sub_haut="Profitez des <strong>−30&nbsp;%</strong> ce mois-ci", envoyer="Recevoir mon devis gratuit"),
   faq=[("Que fait votre couvreur ?", "Tonio est artisan couvreur, et aussi charpentier et zingueur. Il répare les toitures (fuite, tuiles cassées ou déplacées, faîtage, solins), il les rénove (réfection complète ou d'un pan de toit) et il construit des toitures neuves, de la charpente aux tuiles. Il reprend aussi gouttières, chéneaux et noues en zinc."),
        ("Comment marchent les −30 % ce mois-ci ?", dict(_REF_T['faq'])["Comment marchent les −30 % ce mois-ci ?"]),
@@ -1046,6 +1065,15 @@ def _sec_carte(b, k, defaut_id=''):
 </section>
 '''
 
+# 07/12/2026 (Emrick) : sur les 5 LP Ads (cartes_sans_pied=True), « Devis gratuit sur place » ne se répète plus sous chaque
+# carte : il reste sous la 1re carte de la page seulement. render() règle ce compteur page par page (None = sous toutes).
+CARTE_FOOT_RESTE = None
+def _pied_carte():
+    global CARTE_FOOT_RESTE
+    if CARTE_FOOT_RESTE is None: return "Devis gratuit sur place"
+    if CARTE_FOOT_RESTE > 0:
+        CARTE_FOOT_RESTE -= 1; return "Devis gratuit sur place"
+    return ''
 def _sec_cartes(b, defaut_id=''):
     """Cartes à faire défiler : photo en haut avec une étiquette, le texte (H3 + paragraphe, visible) dessous, pied avec le logo.
     "alt" du JSON = description de la photo (01/12 : ne plus recopier le H3)."""
@@ -1054,9 +1082,10 @@ def _sec_cartes(b, defaut_id=''):
     for it in b['items']:
         img = pic('/' + it['img'], it.get('alt', plain(it['q'])), TAILLES_CARTE) if it.get('img') else ''
         tag = f'<span class="co-tag">{ic(it.get("ic", "check"))}{it["tag"]}</span>' if it.get('tag') else ''
+        pied = it.get("foot") or _pied_carte()
         lis += (f'<li class="co"><div class="co-img">{img}{tag}</div><div class="co-body"><h3>{it["q"]}</h3><p>{it["a"]}</p></div>'
                 f'<div class="co-foot"><span class="co-logo">{mark(False)}</span>'
-                f'<span><b>{SITE["name"]}</b><small>{it.get("foot", "Devis gratuit sur place")}</small></span>'
+                f'<span><b>{SITE["name"]}</b>{"<small>" + pied + "</small>" if pied else ""}</span>'
                 f'<a class="co-go" href="{tel}" aria-label="Appeler Tonio au {SITE["phone"]}">{ic("phone")}</a></div></li>')
     return f'''<section class="sec sec-light kw kw-cartes"{_sec_attrs(b, defaut_id)}>
   <div class="wrap">
@@ -1275,6 +1304,8 @@ def gal_li(g):
     return f'      <li>{pic("/" + g[0], alt, TAILLES_GAL, extra=_full("/" + g[0]))}{tag}<figcaption>{g[1]}</figcaption></li>' + chr(10)
 
 def render(p):
+    global CARTE_FOOT_RESTE
+    CARTE_FOOT_RESTE = 1 if p.get('cartes_sans_pied') else None
     s = SITE
     M = MEDIA[p['out']]
     h1_inner, _ = split_words(p['h1'])
@@ -1287,6 +1318,8 @@ def render(p):
     h1_cls = (' class="h1-b h1-justif"' if p.get('h1_justif') else ' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
     h1 = f'<h1{h1_cls}{h1_style} aria-label="{p.get("h1_label") or plain(p["h1"])}">{h1_inner}</h1>'
     if h1_cls: h1 += f'<script>{JS_H1.strip()}</script>'
+    # 07/12/2026 (Emrick) : l'offre −30 % sort du H1 et s'affiche juste dessous, en ligne d'accroche (le mois : mois_courant + app.js).
+    if p.get('accroche'): h1 += f'<p class="hero-accroche fade" style="--d:1.6"><mark>{p["accroche"]}</mark></p>'
     # 01/12/2026 : ni « 500 chantiers » ni « RGE » (promesses non prouvées, adspolicy 6020955), même en repli.
     trust = [("home", "Artisan depuis 2009", "basé à Boucau"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),
              ("shield", "Assurance RC Pro", "artisan assuré")] + ([p['last_trust']] if p.get('last_trust') else [])
@@ -1393,7 +1426,7 @@ def render(p):
         corps = f'''<div class="devis-shell">
       {carte_t}
       <form class="devis-form form-simple" data-pos="{pos}"{f' data-envoyer="{f["envoyer"]}"' if f.get('envoyer') else ''} data-domaine="{DOMAINE_PAGE.get(p['out'].split('/')[0], f.get('domaine') or '')}" novalidate>
-        {fsteps}<div class="done"><div class="done-ic">{ic("check")}</div><h3 tabindex="-1" data-focus>Demande envoyée</h3><p>Merci ! Un artisan {s['name']} vous rappelle sous 24h pour affiner le devis.</p><a class="btn btn-call" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone")}<span>Ou appelez le {s['phone']}</span></a></div></div>
+        {fsteps}<div class="done"><div class="done-ic">{ic("check")}</div><h3 tabindex="-1" data-focus>Demande envoyée</h3><p>{p.get('merci') or f"Merci ! Un artisan {s['name']} vous rappelle sous 24h pour affiner le devis."}</p><a class="btn btn-call" href="{tel}"><span class="sh-spark" aria-hidden="true"><span class="sh-slide"><span class="sh-spin"></span></span></span><span class="sh-back" aria-hidden="true"></span>{ic("phone")}<span>Ou appelez le {s['phone']}</span></a></div></div>
         <div class="factions">{next_btn}</div>
       </form>
     </div>'''
@@ -1411,7 +1444,7 @@ def render(p):
             return f'''<section class="sec sec-light devis" id="{ident}">
   <div class="wrap">
     {corps}
-    <p class="alt-call form-note">{s['prenom_rappel']} vous rappelle lui-même sous 24 h, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
+    <p class="alt-call form-note">{p.get('note_rappel') or s['prenom_rappel'] + ' vous rappelle lui-même sous 24 h'}, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
     <p class="alt-call">Vous préférez en parler ? Appelez-nous au <a href="{tel}">{s['phone']}</a></p>
   </div>
 </section>'''
@@ -1424,7 +1457,7 @@ def render(p):
   <div class="wrap">
     <div class="sec-head center">{titre}<p class="lead">{f['sub']}{f'<br><span class="offre-fin">Offre valable jusqu’au {fin}.</span>' if p.get('offre_mois') else ''}</p></div>
     {corps}
-    <p class="alt-call form-note">{s['prenom_rappel']} vous rappelle lui-même sous 24 h, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
+    <p class="alt-call form-note">{p.get('note_rappel') or s['prenom_rappel'] + ' vous rappelle lui-même sous 24 h'}, gratuitement et sans engagement. Votre prénom et votre numéro servent uniquement à ce rappel (<a href="/confidentialite/">confidentialité</a>).</p>
     <p class="alt-call">Vous préférez en parler ? Appelez-nous au <a href="{tel}">{s['phone']}</a></p>
   </div>
 </section>'''
