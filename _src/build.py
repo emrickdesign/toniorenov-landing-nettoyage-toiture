@@ -7,6 +7,10 @@ import re, html, os, json
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS = open(os.path.join(ROOT, '_src', 'style.css'), encoding='utf-8').read()
 JS = open(os.path.join(ROOT, '_src', 'app.js'), encoding='utf-8').read()
+# 07/12/2026 : le calage du H1 « modèle B » tourne en ligne juste après le H1, avant le premier affichage
+# (en bas de page, sur connexion lente, il agrandissait le titre après coup et décalait tout le hero).
+_d = JS.index('/* H1 « modèle B »'); _f = JS.index('/* ---------- Avis')
+JS_H1, JS = JS[_d:_f], JS[:_d] + JS[_f:]
 
 SITE = dict(
     # Numéro de suivi Zadarma (pas le 06 direct) : les appels sont transférés à Tonio
@@ -1151,6 +1155,21 @@ TAILLES_GAL = '(max-width:759px) 88vw, (max-width:1180px) 48vw, 560px'
 TAILLES_PAIRE = '(max-width:759px) 44vw, (max-width:1180px) 24vw, 280px'
 TAILLES_ANNEAU = '(max-width:1059px) 150px, 240px'
 TAILLES_CARTE = '(max-width:899px) 80vw, 320px'
+def gtag_differe(aw, gtm=None):
+    """07/12/2026 (vitesse, même code que sud-ouest-couverture) : gtag.js (~170 Ko) ne part plus avec la page.
+    La file gtag() est créée tout de suite (config + conversions attendent dedans) ; le script est chargé au 1er geste
+    (toucher, défilement, touche) ou 1,5 s après le chargement. Le gclid est lu dans l'URL au chargement : rien de perdu."""
+    # gtm : conteneur GTM gardé (consigne : ne pas toucher aux balises), son horodatage part tout de suite, son script avec gtag.js.
+    g1 = ("dataLayer.push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});") if gtm else ''
+    g2 = ("var t=document.createElement(\'script\');t.async=true;t.src=\'https://www.googletagmanager.com/gtm.js?id=" + gtm + "\';document.head.appendChild(t);") if gtm else ''
+    return ('<script>window.dataLayer=window.dataLayer||[];' + g1 + 'function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'' + aw + '\');'
+            '(function(){var f=0;function go(){if(f)return;f=1;var s=document.createElement(\'script\');s.async=true;'
+            's.src=\'https://www.googletagmanager.com/gtag/js?id=' + aw + '\';document.head.appendChild(s);' + g2 + '}window.gtagCharger=go;'
+            '[\'pointerdown\',\'touchstart\',\'keydown\',\'scroll\'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});'
+            'addEventListener(\'load\',function(){setTimeout(go,1500);});})();</script>')
+
+QUALITE_WEBP = 70            # 07/12/2026 : 78 → 70, ~25 % plus léger, différence invisible sur photos de chantier
+WEBP_DEPUIS = 1796652000     # 07/12/2026 : les WebP plus vieux sont refaits à la nouvelle qualité
 _WEBP = {}
 def webp_variantes(src):
     """src = '/img/ring/x.jpg' → [(url, largeur)] des versions WebP, créées si absentes ou plus vieilles que l'original."""
@@ -1166,9 +1185,9 @@ def webp_variantes(src):
                 W, H = im.size
                 for w in [x for x in LARGEURS if x < W * 0.92] + [W]:
                     nom = f'{base}-{w}.webp'; dst = os.path.join(WEBP_DIR, nom)
-                    if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(f):
+                    if not os.path.exists(dst) or os.path.getmtime(dst) < max(os.path.getmtime(f), WEBP_DEPUIS):
                         os.makedirs(WEBP_DIR, exist_ok=True)
-                        (im if w == W else im.resize((w, round(H * w / W)), Image.LANCZOS)).save(dst, 'WEBP', quality=78, method=6)
+                        (im if w == W else im.resize((w, round(H * w / W)), Image.LANCZOS)).save(dst, 'WEBP', quality=QUALITE_WEBP, method=6)
                     out.append((f'/img/webp/{nom}', w))
         except Exception as e:
             print('webp ignoré pour', src, ':', e); out = []
@@ -1267,6 +1286,7 @@ def render(p):
     # toutes les lignes commencent et finissent au même endroit (app.js cale la taille de chaque ligne).
     h1_cls = (' class="h1-b h1-justif"' if p.get('h1_justif') else ' class="h1-b h1-egal"' if p.get('h1_egal') else ' class="h1-b"') if lignes else ''
     h1 = f'<h1{h1_cls}{h1_style} aria-label="{p.get("h1_label") or plain(p["h1"])}">{h1_inner}</h1>'
+    if h1_cls: h1 += f'<script>{JS_H1.strip()}</script>'
     # 01/12/2026 : ni « 500 chantiers » ni « RGE » (promesses non prouvées, adspolicy 6020955), même en repli.
     trust = [("home", "Artisan depuis 2009", "basé à Boucau"), ("shield-check", "Garantie décennale", "sur tous nos travaux"),
              ("shield", "Assurance RC Pro", "artisan assuré")] + ([p['last_trust']] if p.get('last_trust') else [])
@@ -1428,22 +1448,8 @@ def render(p):
 <html lang="fr">
 <head>
 <script>document.documentElement.classList.add('js')</script>
-<!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-}})(window,document,'script','dataLayer','{s["gtm"]}');</script>
-<!-- End Google Tag Manager -->
-<!-- Google Ads Conversion Tag (direct, backup de GTM) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18220615555"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js', new Date());
-gtag('config', 'AW-18220615555');
-</script>
-<!-- End Google Ads Conversion Tag -->
+<!-- 07/12/2026 (vitesse) : GTM et gtag direct gardés tels quels, mais chargés après la photo du haut (1er geste ou 1,5 s). -->
+{gtag_differe('AW-18220615555', s['gtm'])}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']}</title>
@@ -1455,10 +1461,7 @@ gtag('config', 'AW-18220615555');
 <meta property="og:image" content="{s['base']}{p['img']}">
 <link rel="canonical" href="{s['base']}{p['path']}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-{preload_hero}{jsonld(p, s['base'] + p['path'], p['faq'])}
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+{preload_hero}<link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 {CSS}
 </style>
@@ -1548,6 +1551,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 {JS}
 </script>
+{jsonld(p, s['base'] + p['path'], p['faq'])}
 </body>
 </html>
 '''
@@ -1651,6 +1655,7 @@ def prefixer(page):
     # srcset / imagesrcset : chaque URL de la liste
     page = re.sub(r'(\s(?:srcset|imagesrcset)=")([^"]*)"',
                   lambda m: m.group(1) + re.sub(r'(^|,\s*)/(?!/)', lambda n: n.group(1) + PREFIXE + '/', m.group(2)) + '"', page)
+    page = re.sub(r'url\(/(?!/)', 'url(' + PREFIXE + '/', page)   # 07/12/2026 : polices du CSS en ligne
     # 01/12/2026 : /tonio-renov/ n'est plus redirigé vers /devis/ : c'est la page « L'entreprise » (page_entreprise()).
     return page
 
@@ -1727,6 +1732,7 @@ def publier_potentieel():
     for f in ('favicon.svg', 'roof.jpg', 'facade.jpg'):
         shutil.copy2(os.path.join(ROOT, f), os.path.join(POTENTIEEL, f))
     shutil.copytree(os.path.join(ROOT, 'img'), os.path.join(POTENTIEEL, 'img'), dirs_exist_ok=True)
+    shutil.copytree(os.path.join(ROOT, 'fonts'), os.path.join(POTENTIEEL, 'fonts'), dirs_exist_ok=True)
     print('copié sous', POTENTIEEL, ':', ', '.join(PAGES_POTENTIEEL), "+ index.html (L'entreprise)")
 
 if __name__ == '__main__':
