@@ -1061,6 +1061,12 @@ a.carte-lab{text-decoration:none}
 .topbar-bleu .topnav a{color:rgba(255,255,255,.82)}
 .topbar-bleu .topnav a:hover{color:#fff}
 
+/* 07/12/2026 (Emrick) : l'offre −30 % sort du H1 et s'affiche juste dessous, en ligne d'accroche (pastille jaune, même jaune que la dernière ligne du titre). */
+.hero-accroche{margin:clamp(10px,1.6vh,14px) 0 0;line-height:1.2}
+.hero-accroche mark{display:inline-block;background:rgba(255,207,74,.13);border:1px solid rgba(255,207,74,.6);color:#ffcf4a;border-radius:999px;padding:.32em .95em;font-weight:800;font-size:clamp(1.0625rem,.95rem + .6vw,1.3125rem);letter-spacing:-.01em;white-space:nowrap;text-shadow:0 0 .4em rgba(255,191,71,.35)}
+.hero.fond-blanc .hero-accroche mark{color:var(--tuile);background:rgba(201,64,43,.07);border-color:rgba(201,64,43,.45);text-shadow:none}
+.hero-accroche+.hero-cta{margin-top:clamp(12px,1.8vh,16px)}
+
 </style>
 </head>
 <body>

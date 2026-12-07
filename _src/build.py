@@ -1184,18 +1184,26 @@ TAILLES_GAL = '(max-width:759px) 88vw, (max-width:1180px) 48vw, 560px'
 TAILLES_PAIRE = '(max-width:759px) 44vw, (max-width:1180px) 24vw, 280px'
 TAILLES_ANNEAU = '(max-width:1059px) 150px, 240px'
 TAILLES_CARTE = '(max-width:899px) 80vw, 320px'
-def gtag_differe(aw, gtm=None):
-    """07/12/2026 (vitesse, même code que sud-ouest-couverture) : gtag.js (~170 Ko) ne part plus avec la page.
-    La file gtag() est créée tout de suite (config + conversions attendent dedans) ; le script est chargé au 1er geste
-    (toucher, défilement, touche) ou 1,5 s après le chargement. Le gclid est lu dans l'URL au chargement : rien de perdu."""
-    # gtm : conteneur GTM gardé (consigne : ne pas toucher aux balises), son horodatage part tout de suite, son script avec gtag.js.
-    g1 = ("dataLayer.push({\'gtm.start\':new Date().getTime(),event:\'gtm.js\'});") if gtm else ''
-    g2 = ("var t=document.createElement(\'script\');t.async=true;t.src=\'https://www.googletagmanager.com/gtm.js?id=" + gtm + "\';document.head.appendChild(t);") if gtm else ''
-    return ('<script>window.dataLayer=window.dataLayer||[];' + g1 + 'function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'' + aw + '\');'
-            '(function(){var f=0;function go(){if(f)return;f=1;var s=document.createElement(\'script\');s.async=true;'
-            's.src=\'https://www.googletagmanager.com/gtag/js?id=' + aw + '\';document.head.appendChild(s);' + g2 + '}window.gtagCharger=go;'
-            '[\'pointerdown\',\'touchstart\',\'keydown\',\'scroll\'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});'
-            'addEventListener(\'load\',function(){setTimeout(go,1500);});})();</script>')
+def balises(aw, gtm=None, clarity=''):
+    """07/12/2026 (Emrick) : balises Google chargées DÈS l'ouverture, comme le code officiel (gtag async dans le head,
+    GTM s'il y en a un). Le chargement différé (1er geste / 1,5 s) a été essayé puis refusé : le suivi passe avant la vitesse.
+    clarity = ID du projet Microsoft Clarity DU CLIENT (un par client) : lui reste chargé au 1er geste ou 1,5 s après
+    le chargement (ce n'est pas une balise de conversion, il ne doit pas freiner la photo du haut). Vide = rien d'ajouté."""
+    out = ''
+    if gtm:
+        out += ("<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});"
+                "var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;"
+                "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})"
+                "(window,document,'script','dataLayer','" + gtm + "');</script>\n")
+    out += ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + aw + '"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + aw + "');</script>")
+    if clarity:
+        out += ("\n<script>window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};"
+                "(function(){var f=0;function go(){if(f)return;f=1;var k=document.createElement('script');k.async=true;"
+                "k.src='https://www.clarity.ms/tag/" + clarity + "';document.head.appendChild(k);}"
+                "['pointerdown','touchstart','keydown','scroll'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});"
+                "addEventListener('load',function(){setTimeout(go,1500);});})();</script>")
+    return out
 
 QUALITE_WEBP = 70            # 07/12/2026 : 78 → 70, ~25 % plus léger, différence invisible sur photos de chantier
 WEBP_DEPUIS = 1796652000     # 07/12/2026 : les WebP plus vieux sont refaits à la nouvelle qualité
@@ -1481,8 +1489,8 @@ def render(p):
 <html lang="fr">
 <head>
 <script>document.documentElement.classList.add('js')</script>
-<!-- 07/12/2026 (vitesse) : GTM et gtag direct gardés tels quels, mais chargés après la photo du haut (1er geste ou 1,5 s). -->
-{gtag_differe('AW-18220615555', s['gtm'])}
+<!-- Balises Google chargées dès l'ouverture (07/12/2026, Emrick) ; Clarity zhq6m9ic49 au 1er geste ou 1,5 s. -->
+{balises('AW-18220615555', s['gtm'], 'zhq6m9ic49')}
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{p['title']}</title>
