@@ -11,6 +11,11 @@ JS = open(os.path.join(ROOT, '_src', 'app.js'), encoding='utf-8').read()
 # (en bas de page, sur connexion lente, il agrandissait le titre après coup et décalait tout le hero).
 _d = JS.index('/* H1 « modèle B »'); _f = JS.index('/* ---------- Avis')
 JS_H1, JS = JS[_d:_f], JS[:_d] + JS[_f:]
+# 07/12/2026 : l'échelle de l'anneau du hero (--e) est posée en ligne juste après l'anneau. Posée seulement par app.js en bas
+# de page, l'anneau s'affichait d'abord à 300 px de haut puis rétrécissait : tout le bas du hero bougeait (CLS 0,5).
+# Même fonction qu'app.js (lue dedans, une seule source).
+ECHELLE_HERO = ('<script>(function(s){' + re.search(r'function echelleHero\(el\) \{.*?\}(?=\n)', JS).group(0)
+                + "var e=echelleHero(s);s.style.setProperty('--e',e);s._e=e;})(document.currentScript.previousElementSibling)</script>")
 
 SITE = dict(
     # Numéro de suivi Zadarma (pas le 06 direct) : les appels sont transférés à Tonio
@@ -1359,7 +1364,7 @@ def render(p):
             + '</div>' for c in range(6))
         ring_in = f'<div class="ring3d"><div class="ring3d-scene"><div class="ring3d-rot">{cols}</div></div></div>'
         band_html = '' if p.get('ring_hero') else f'<section class="ring-sec" aria-label="Chantiers réalisés par Tonio">{ring_in}</section>'
-    ring_hero = f'<div class="ring-hero fade" style="--d:4" aria-label="Chantiers réalisés par Tonio">{ring_in}</div>' if p.get('ring') and p.get('ring_hero') else ''
+    ring_hero = f'<div class="ring-hero fade" style="--d:4" aria-label="Chantiers réalisés par Tonio">{ring_in}</div>' + ECHELLE_HERO if p.get('ring') and p.get('ring_hero') else ''
     # Offre limitée au mois en cours : date de fin écrite par app.js (dernier jour du mois).
     fin = '<span data-fin-mois>la fin du mois</span>'
     signs = ''.join(f'<li class="sign reveal" style="--d:{k}"><span class="sign-ic">{ic(i)}</span><div><h3>{t}</h3><p>{d}</p></div></li>' for k, (i, t, d) in enumerate(p['signs']['items']))
