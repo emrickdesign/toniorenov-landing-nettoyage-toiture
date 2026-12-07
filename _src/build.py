@@ -1428,7 +1428,8 @@ def render(p):
             # 25/11/2026 (Emrick) : encadré « Être rappelé par Tonio pour profiter… » retiré : les champs et Envoyer remontent.
         # 02/12/2026 (Emrick, page artisan) : form sans_q_coord=True retire la ligne « Vos coordonnées pour être rappelé ».
         ligne_q = '' if f.get('sans_q_coord') else f'<p class="fq" tabindex="-1" data-focus>{q_coord}</p>'
-        fsteps += f'<div class="fstep" data-step="{n_et}">{compte(n_et)}{rappel}{ligne_q}{champs}</div>\n        '
+        # 07/12/2026 : étape coordonnées seule = visible dès le HTML (sinon le formulaire s'ouvrait au passage d'app.js : décalage du hero, CLS 0,58).
+        fsteps += f'<div class="fstep{" active" if n_et == 1 else ""}" data-step="{n_et}">{compte(n_et)}{rappel}{ligne_q}{champs}</div>\n        '
         fsteps += f'<div class="fstep" data-step="{n_et + 1}" aria-live="polite">'
         carte_t = (f'<h2 class="fc-t">{plain(titre)}</h2>' + ((f'<p class="fc-sub">{f["sub_haut"]}</p>' if f.get('sub_haut') else '') if hero else f'<p class="fc-sub">{f["sub"]}</p>')) if p.get('form_titre_carte') else ''
         corps = f'''<div class="devis-shell">
