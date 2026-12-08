@@ -682,12 +682,12 @@ PAGES = [
   # sort du H1 (groupe Charpentier couvreur depuis le 07/12) ; « réparation » aussi (exclue du groupe, va à Fuite).
   # ⚠ Les retouches du 07/12 (ancres, barre bleue, cadre −30 %) ont été faites directement dans Potentieel site/tonio-renov,
   # pas ici : NE PAS relancer ce build sans les reporter d'abord.
-  h1="<span class='h1-l'>Entreprise de rénovation de toiture</span><span class='h1-sub'>Réfection ou toiture neuve à Bayonne</span><span class='h1-offre'><mark class='h1-prix'>Prix du devis tenu</mark></span>", h1_justif=True,
+  h1="<span class='h1-l'>Entreprise de rénovation de toiture</span><span class='h1-sub'>Réfection ou toiture neuve à Bayonne</span>", h1_justif=True,
   accroche="−30&nbsp;%&nbsp;sur&nbsp;le&nbsp;devis&nbsp;ce&nbsp;mois-ci", cartes_sans_pied=True,
   # 30/11 (Emrick) : « Artisan charpentier couvreur / Réparation, construction ou rénovation », bouton « Appeler »,
   # petites lignes centrées sous le bouton (proof_centre) + « Intervention dans toute la Côte Basque ».
   # 23/11 (Emrick) : « Artisan couvreur » en 1re ligne, pour les gens venus de « couvreur… » ou « toiture neuve ».
-  h1_label="Entreprise de rénovation de toiture : réfection ou toiture neuve à Bayonne, prix du devis tenu", ring_hero=True, form_titre_carte=True, proof_centre=True,
+  h1_label="Entreprise de rénovation de toiture : réfection ou toiture neuve à Bayonne", ring_hero=True, form_titre_carte=True, proof_centre=True,
   sub="",
   ghost="Appeler",
   avis='7', rev_sum='7 avis Google', rarete=False, marquee=True,
