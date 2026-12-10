@@ -131,7 +131,10 @@
       source: 'landing-ads' + page + ' (formulaire ' + pos + ')',
       campagne: param('utm_campaign'),
       publicite: param('utm_term') || param('utm_content'),
-      gclid: param('gclid'),
+      gclid: (window.potClic ? potClic('gclid') : param('gclid')),
+      gbraid: (window.potClic ? potClic('gbraid') : param('gbraid')),
+      wbraid: (window.potClic ? potClic('wbraid') : param('wbraid')),
+      params_url: (window.potParams ? potParams() : null),
       fields_filled: Object.keys(reponses).length
     };
     return fetch(LEAD.url, {
@@ -283,7 +286,10 @@
   var EXIT_SENT = false;
 
   var UTM = {
-    gclid: param('gclid'),
+    gclid: param('gclid'), gclid_garde: (window.potGarde ? potGarde('gclid') : null),
+    gbraid: param('gbraid'), wbraid: param('wbraid'), gad_source: param('gad_source'),
+    gbraid_garde: (window.potGarde ? potGarde('gbraid') : null), wbraid_garde: (window.potGarde ? potGarde('wbraid') : null),
+    params: (window.potUrl ? potUrl() : null),   /* paramètres de CETTE visite ; le gardé est dans *_garde */
     utm_source: param('utm_source'),
     utm_medium: param('utm_medium'),
     utm_campaign: param('utm_campaign'),

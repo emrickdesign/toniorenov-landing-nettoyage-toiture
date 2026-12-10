@@ -1193,6 +1193,7 @@ TAILLES_GAL = '(max-width:759px) 88vw, (max-width:1180px) 48vw, 560px'
 TAILLES_PAIRE = '(max-width:759px) 44vw, (max-width:1180px) 24vw, 280px'
 TAILLES_ANNEAU = '(max-width:1059px) 150px, 240px'
 TAILLES_CARTE = '(max-width:899px) 80vw, 320px'
+CLIC_JS = 'clic.js'   # 10/12/2026 : identifiants de clic gardés + téléphone donné à la balise (conversions améliorées)
 def balises(aw, gtm=None, clarity=''):
     """07/12/2026 (Emrick) : balises Google chargées DÈS l'ouverture, comme le code officiel (gtag async dans le head,
     GTM s'il y en a un). Le chargement différé (1er geste / 1,5 s) a été essayé puis refusé : le suivi passe avant la vitesse.
@@ -1205,7 +1206,8 @@ def balises(aw, gtm=None, clarity=''):
                 "j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})"
                 "(window,document,'script','dataLayer','" + gtm + "');</script>\n")
     out += ('<script async src="https://www.googletagmanager.com/gtag/js?id=' + aw + '"></script>\n'
-            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + aw + "');</script>")
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" + aw + "',{allow_enhanced_conversions:true});</script>\n"
+            "<script>" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), CLIC_JS), encoding='utf-8').read().strip().replace('__AW__', aw) + "</script>")
     if clarity:
         out += ("\n<script>window.clarity=window.clarity||function(){(clarity.q=clarity.q||[]).push(arguments)};"
                 "(function(){var f=0;function go(){if(f)return;f=1;var k=document.createElement('script');k.async=true;"
